@@ -4,3 +4,6 @@ data/interim/
 __pycache__/
 .Rproj.user/
 *.pyc
+.Rhistory
+.RData
+.Ruserdata
