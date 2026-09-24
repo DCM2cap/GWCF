@@ -15,7 +15,7 @@ Working thesis (not yet a conclusion): the award process is two stages with diff
 
 | | |
 |---|---|
-| Files | `data/raw/deidScholarship22.csv` … `26.csv`, one per application cycle, 36 identical columns |
+| Files | `deidScholarship22.csv` … `26.csv`, one per application cycle, 36 identical columns. **Not in the repo** — see Quick start. |
 | Raw grain | one row per **student × process** — a student has one general-application row plus one row per named scholarship they were matched to |
 | Students per year | 718 / 724 / 976 / 822 / 870 (submitted applications, drafts removed) |
 | Applicant fields | populated for **2025–26 only**; 2022–23 have none, 2024 is 87% blank |
@@ -25,6 +25,8 @@ Working thesis (not yet a conclusion): the award process is two stages with diff
 Full structure, quirks, and caveats: `docs/data-notes.md`. Questions we have asked or need to ask the client: `docs/client-questions.md`.
 
 ## Quick start
+
+Client data is not committed. Get the five CSVs from the group's shared drive and put them in `data/raw/`. Everything else, including `data/processed/`, is regenerated:
 
 ```bash
 pip3 install -r requirements.txt
@@ -60,9 +62,9 @@ gwcf/
 ├── CLEANING.md              generated — one row per cleaning rule
 ├── README.md
 ├── data/
-│   ├── raw/                 the five CSVs; never modified; git-ignored
-│   ├── interim/             output of load.py; git-ignored
-│   └── processed/           output of clean.py — analysis reads ONLY this
+│   ├── raw/                 the five CSVs; never modified; NOT in repo
+│   ├── interim/             output of load.py; NOT in repo
+│   └── processed/           output of clean.py — analysis reads ONLY this; NOT in repo
 ├── crosswalks/
 │   └── fund_names.csv       hand-edited: scholarship name changes across years
 ├── docs/
@@ -123,6 +125,7 @@ gwcf/
 
 ## Conventions
 
+- **No client data in the repo.** `data/raw`, `data/interim`, and `data/processed` are all git-ignored. Aggregated tables in `output/` are fine; row-level data is not.
 - **Never edit `data/raw/`.** If the client sends new files, replace them and rerun.
 - **Change thresholds in `config.py`, not in scripts.** `CLEANING.md` regenerates with the new counts.
 - **Never overwrite a reported column.** Add `_clean` and `_flag`.

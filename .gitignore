@@ -7,3 +7,5 @@ __pycache__/
 .Rhistory
 .RData
 .Ruserdata
+data/raw/
+data/processed/
