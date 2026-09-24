@@ -15,7 +15,7 @@ Working thesis (not yet a conclusion): the award process is two stages with diff
 
 | | |
 |---|---|
-| Files | `deidScholarship22.csv` … `26.csv`, one per application cycle, 36 identical columns. **Not in the repo** — see Quick start. |
+| Files | `deidScholarship22.csv` … `26.csv`, one per application cycle, 36 identical columns |
 | Raw grain | one row per **student × process** — a student has one general-application row plus one row per named scholarship they were matched to |
 | Students per year | 718 / 724 / 976 / 822 / 870 (submitted applications, drafts removed) |
 | Applicant fields | populated for **2025–26 only**; 2022–23 have none, 2024 is 87% blank |
@@ -26,14 +26,16 @@ Full structure, quirks, and caveats: `docs/data-notes.md`. Questions we have ask
 
 ## Quick start
 
-Client data is not committed. Get the five CSVs from the group's shared drive and put them in `data/raw/`. Everything else, including `data/processed/`, is regenerated:
-
 ```bash
+git clone https://github.com/DCM2cap/GWCF.git
+cd GWCF
 pip3 install -r requirements.txt
 python3 run_all.py
 ```
 
-Runs load → checks → clean → checks → analysis, in about 20 seconds. Regenerates:
+**Data status:** `data/raw/` and `data/processed/` are **temporarily committed** so the group can clone and run immediately. They will be removed from the repo (and its history) before it goes public. Do not commit anything under `data/` — if `git status` shows changes there, leave them out of your commit.
+
+`run_all.py` runs load → checks → clean → checks → analysis, in about 20 seconds. Regenerates:
 
 - `data/processed/students_clean.csv`, `matches_clean.csv` — the analysis tables
 - `output/figures/*.png`, `output/tables/*.csv` — every figure and table
@@ -62,9 +64,9 @@ gwcf/
 ├── CLEANING.md              generated — one row per cleaning rule
 ├── README.md
 ├── data/
-│   ├── raw/                 the five CSVs; never modified; NOT in repo
-│   ├── interim/             output of load.py; NOT in repo
-│   └── processed/           output of clean.py — analysis reads ONLY this; NOT in repo
+│   ├── raw/                 the five CSVs; never modified; temporarily in repo (see Quick start)
+│   ├── interim/             output of load.py; never in repo
+│   └── processed/           output of clean.py — analysis reads ONLY this; temporarily in repo
 ├── crosswalks/
 │   └── fund_names.csv       hand-edited: scholarship name changes across years
 ├── docs/
@@ -98,9 +100,21 @@ gwcf/
 
 **`explore_*.py` — analysis.** Read `data/processed/` only. Write to `output/`. One script per question.
 
+## The two tables
+
+They are the same data at two different grains. Pick the table by what a row should mean.
+
+**`students_clean.csv` — one row per student per year (4,110 rows).** Who applied. Everything the student wrote on their application (GPA, income, school, town, demographics, with cleaned versions and flags) plus a summary of what happened to them: `n_matched` (funds they were considered for), `n_awarded` (funds that paid), `total_awarded` (dollars), `any_award` (yes/no). Use this for anything about **people**: share of low-income applicants who got money, who applies and gets nothing, the logit.
+
+**`matches_clean.csv` — one row per student × scholarship (26,709 rows).** Which funds each student was considered for. Only the student's name, the `fund`, workflow statuses, and whether that specific fund paid that student and how much. No demographics — join to `students_clean` on `(year, fake_first, fake_last)` when you need them. Use this for anything about **funds**: which scholarships select on need, how many students a fund considers, dollars per fund per year.
+
+How they relate: `students.n_matched` is the count of that student's rows in `matches`; `students.total_awarded` is the sum of their `amount_awarded` in `matches`. An invariant in `checks.py` verifies this every run.
+
+Why two tables: in the raw export the demographics were copied onto every match row, so a student matched to 13 funds appeared 13 times. Counting from that gives "13 women applied" when it was one woman. Separating the grains makes that mistake impossible to make by accident.
+
 ## Key columns
 
-`students_clean.csv` (4,110 rows)
+`students_clean.csv`
 
 | column | meaning |
 |---|---|
@@ -113,19 +127,20 @@ gwcf/
 | `agi_bin`, `match_bin` | standard bins used in every table |
 | original column names | untouched reported values |
 
-`matches_clean.csv` (26,709 rows)
+`matches_clean.csv`
 
 | column | meaning |
 |---|---|
+| `year`, `fake_first`, `fake_last` | join key to `students_clean` |
 | `fund` | stable fund name across years (158 funds) |
-| `awarded`, `amount_awarded` | outcome |
+| `awarded`, `amount_awarded` | outcome for this student at this fund |
 | `multi_year_fund` | fund's name says it does not award every cycle |
 | `cycle_year_in_name` | year embedded in the process name; not always the file year |
 | `request_status`, `submission_status` | workflow fields, kept for reference |
 
 ## Conventions
 
-- **No client data in the repo.** `data/raw`, `data/interim`, and `data/processed` are all git-ignored. Aggregated tables in `output/` are fine; row-level data is not.
+- **Don't commit data.** `data/raw` and `data/processed` are in the repo only as a one-time bootstrap; never commit changes to them, and never commit `data/interim`. Aggregated tables in `output/` are fine; row-level data is not.
 - **Never edit `data/raw/`.** If the client sends new files, replace them and rerun.
 - **Change thresholds in `config.py`, not in scripts.** `CLEANING.md` regenerates with the new counts.
 - **Never overwrite a reported column.** Add `_clean` and `_flag`.
@@ -138,4 +153,5 @@ gwcf/
 - Pipeline runs end to end; all invariants hold.
 - First exploration pass done (Q1, Q2, geography). See `docs/exploration-findings.md`.
 - Waiting on client for fund eligibility criteria, award multi-year status, pseudonym stability, and an applicant ID. See `docs/client-questions.md`.
+- Data is temporarily committed for team setup; to be purged from history before the repo goes public.
 - Toolchain note: the seminar description says R. The pipeline is Python; final figures can be rebuilt in R from `students_clean.csv` if required.
