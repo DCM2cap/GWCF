@@ -1,0 +1,11 @@
+col,n,min,p50,max
+gpa,1692,0.0,3.96,6.96
+current_age,1692,16.0,17.0,55.0
+your_sat_score,1031,0.0,1200.0,1600.0
+your_act_score,79,10.0,30.0,43.0
+adjusted_household_gross_income,1692,-246919.0,134449.0,1866833.0
+family_household_size,1692,0.0,4.0,52.0
+household_members_currently_in_college,1692,0.0,1.0,7.0
+class_rank,729,0.0,26.0,457.0
+ap_courses,1531,0.0,3.0,495.0
+out_of_pocket_costs,346,0.0,22000.0,124000.0

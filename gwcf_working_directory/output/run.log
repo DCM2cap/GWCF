@@ -1,0 +1,588 @@
+## 1. load
+load: raw (32066, 40), students (4110, 39), matches (26705, 8)
+
+## 2. checks on interim
+
+======== Grain: rows vs students ===============================================
+      rows  general_rows  drafts  students  named_processes  matches_per_student
+year                                                                            
+2022  4083           718       0       718              116                 4.69
+2023  4697           724       0       724              118                 5.49
+2024  7328           979       0       976              132                 6.51
+2025  7512           824       0       822              123                 8.14
+2026  8446          1958    1242       870              124                 7.46
+  WARN 135 student-years have match rows but no general-application row
+2022    45
+2023    42
+2024    48
+
+======== Missingness on students (share NA), by year ===========================
+year                                    2022  2023  2024  2025  2026
+submission_status                       0.00  0.00  0.00  0.00  0.00
+request_status                          0.00  0.00  0.00  0.00  0.00
+student_status                          1.00  1.00  0.87  0.00  0.00
+gender                                  1.00  1.00  0.87  0.00  0.00
+gpa                                     1.00  1.00  0.87  0.00  0.00
+high_school_name                        1.00  1.00  0.87  0.00  0.00
+high_school_name_other                  1.00  1.00  1.00  1.00  0.91
+state_of_residence                      1.00  1.00  0.87  0.00  0.00
+state_of_residence_other                1.00  1.00  1.00  0.98  0.96
+city_town_of_residence                  1.00  1.00  0.87  0.00  0.00
+other_city_town                         1.00  1.00  1.00  0.96  0.92
+residence_zip_code                      1.00  1.00  1.00  1.00  0.00
+current_age                             1.00  1.00  0.87  0.00  0.00
+race_ethnicity                          1.00  1.00  0.87  0.00  0.00
+hispanic_latino                         1.00  1.00  0.87  0.00  0.00
+intended_field_of_study                 1.00  1.00  0.87  0.00  0.00
+intended_major                          1.00  1.00  0.87  0.00  0.00
+other_major                             1.00  1.00  0.94  0.62  0.61
+career_industry                         1.00  1.00  0.87  0.00  0.00
+top_choice_college                      1.00  1.00  0.87  0.00  0.00
+ap_courses                              1.00  1.00  0.87  0.07  0.12
+class_rank                              1.00  1.00  0.95  0.56  0.57
+your_act_score                          1.00  1.00  0.99  0.95  0.96
+your_sat_score                          1.00  1.00  0.90  0.36  0.42
+adjusted_household_gross_income         1.00  1.00  0.87  0.00  0.00
+family_household_size                   1.00  1.00  0.87  0.00  0.00
+household_members_currently_in_college  1.00  1.00  0.87  0.00  0.00
+public_benefits                         1.00  1.00  0.87  0.00  0.00
+college_university_attending            0.93  0.90  0.92  0.79  0.80
+other_college_university                1.00  0.99  0.99  0.97  0.97
+major                                   1.00  1.00  1.00  0.79  0.80
+out_of_pocket_costs                     1.00  1.00  1.00  0.79  0.80
+n_matched                               0.00  0.00  0.00  0.00  0.00
+n_awarded                               0.00  0.00  0.00  0.00  0.00
+total_awarded                           0.00  0.00  0.00  0.00  0.00
+any_award                               0.00  0.00  0.00  0.00  0.00
+
+======== request_status vocabulary, by year ====================================
+request_status   Application Complete  Application Draft  Application Submitted  Approval Draft  Approved  Closed  Denied  Evaluations Assigned  Evaluations Closed  Follow Up(s) Assigned
+year is_general                                                                                                                                                                           
+2022 general                        0                  0                    718               0         0       0       0                     0                   0                      0
+     named                          0                  0                      0               0         0     190    3112                     0                   0                     63
+2023 general                        0                  0                    724               0         0       0       0                     0                   0                      0
+     named                          0                  0                      0               0         2     174    3712                     0                   0                     85
+2024 general                        0                  0                    979               0         0       0       0                     0                   0                      0
+     named                       4774                  0                    336               1         5       0    1005                     0                   0                    228
+2025 general                        0                  0                    824               0         0       0       0                     0                   0                      0
+     named                          0                  0                      0               0         0       0    6503                     0                   0                    185
+2026 general                        0               1084                    874               0         0       0       0                     0                   0                      0
+     named                         47                158                   5729               0         1       0       4                   351                   1                    197
+  OK   amount_awarded and request_status are consistent
+
+======== Process-name year vs file year ========================================
+  WARN 274 match rows whose process name carries a different year than the file
+year  process_name                                                  
+2024  Carrick Foundation Scholarship 2025                               11
+      Catherine Burgholzer Memorial Scholarship 2025                    87
+      Charles & Louise Hugo Community Service Award 2025                25
+      Debbie Anne Johnson Memorial Scholarship 2023                      1
+2025  George W. Hanson Memorial Scholarship 2025- NEXT AWARD in 2029    20
+      Judge and Mrs. William Garbose Scholarship - NEXT AWARD  2029     57
+      Marilyn M. and Russell J. Fox Scholarship- NEXT AWARD IN 2029     71
+2026  Lincoln Village Scholarship- AWARD AGAIN in 2027                   1
+      Tobin Family Fund Scholarship- AWARD AGAIN in 2027                 1
+
+======== Awards by year ========================================================
+      awards  dollars  median     max  students_awarded  students_applied  award_rate
+year                                                                                 
+2022     253   634300  1500.0   15000               172               718       0.240
+2023     261   550550  1600.0   20000               193               724       0.267
+2024     234   454000  1000.0   20000               182               976       0.186
+2025     185   894692  4000.0   20000               174               822       0.212
+2026     198  1360550  4000.0  104000               175               870       0.201
+
+largest fund share of year:
+  2022  15%  Harold R. Jensen Scholarship 2022  ($94,000)
+  2023  13%  Harold R. Jensen Memorial Scholarship 2023  ($70,000)
+  2024  10%  Middlesex Savings Charitable Foundation Scholarship 2024  ($45,500)
+  2025  10%  Mary T. Cocaine Scholarship 2025  ($89,900)
+  2026  31%  Becker Scholarship 2026  ($418,000)
+
+======== Numeric ranges on students, raw columns (2025-26) =====================
+                                           n       min        p50         max
+col                                                                          
+gpa                                     1692       0.0       3.96        6.96
+current_age                             1692      16.0      17.00       55.00
+your_sat_score                          1031       0.0    1200.00     1600.00
+your_act_score                            79      10.0      30.00       43.00
+adjusted_household_gross_income         1692 -246919.0  134449.00  1866833.00
+family_household_size                   1692       0.0       4.00       52.00
+household_members_currently_in_college  1692       0.0       1.00        7.00
+class_rank                               729       0.0      26.00      457.00
+ap_courses                              1531       0.0       3.00      495.00
+out_of_pocket_costs                      346       0.0   22000.00   124000.00
+
+======== Categorical vocab, by year (students) =================================
+
+student_status
+year                         2022  2023  2024  2025  2026
+student_status                                           
+<NA>                          718   724   848     0     0
+Current college student         0     0     0    56    99
+Current high school senior      0     0   128   764   767
+I'm not currently a student     0     0     0     2     4
+
+gender
+year                     2022  2023  2024  2025  2026
+gender                                               
+<NA>                      718   724   848     0     0
+I prefer not to respond     0     0     1     3     7
+Intersex                    0     0     0     0     1
+Man                         0     0    41   285   317
+Non-binary                  0     0     2    10     7
+Transgender                 0     0     0     5     4
+Woman                       0     0    84   519   534
+
+hispanic_latino
+year             2022  2023  2024  2025  2026
+hispanic_latino                              
+<NA>              718   724   848     0     0
+No                  0     0   115   718   741
+Yes                 0     0    13   104   129
+
+state_of_residence
+year                2022  2023  2024  2025  2026
+state_of_residence                              
+<NA>                 718   724   848     0     0
+Connecticut            0     0     0     0     3
+Massachusetts          0     0   128   817   838
+New Jersey             0     0     0     0     2
+New York               0     0     0     0     4
+Not Listed Here        0     0     0     4    23
+Rhode Island           0     0     0     1     0
+
+======== Names across years ====================================================
+year
+1    3673
+2     190
+3      19
+  WARN pseudonym stability across years is unknown — ask the client
+
+======== Invariants ============================================================
+  all invariants hold
+
+## 3. clean
+clean: students (4110, 69), matches (26705, 11); 20 rules logged to CLEANING.md
+
+## 4. checks on processed
+
+======== Grain: rows vs students ===============================================
+      rows  general_rows  drafts  students  named_processes  matches_per_student
+year                                                                            
+2022  4083           718       0       718              116                 4.69
+2023  4697           724       0       724              118                 5.49
+2024  7328           979       0       976              132                 6.51
+2025  7512           824       0       822              123                 8.14
+2026  8446          1958    1242       870              124                 7.46
+  WARN 135 student-years have match rows but no general-application row
+2022    45
+2023    42
+2024    48
+
+======== Missingness on students (share NA), by year ===========================
+year                                          2022  2023  2024  2025  2026
+submission_status                             0.00  0.00  0.00  0.00  0.00
+request_status                                0.00  0.00  0.00  0.00  0.00
+student_status                                1.00  1.00  0.87  0.00  0.00
+gender                                        1.00  1.00  0.87  0.00  0.00
+gpa                                           1.00  1.00  0.87  0.00  0.00
+high_school_name                              1.00  1.00  0.87  0.00  0.00
+high_school_name_other                        1.00  1.00  1.00  1.00  0.91
+state_of_residence                            1.00  1.00  0.87  0.00  0.00
+state_of_residence_other                      1.00  1.00  1.00  0.98  0.96
+city_town_of_residence                        1.00  1.00  0.87  0.00  0.00
+other_city_town                               1.00  1.00  1.00  0.96  0.92
+residence_zip_code                            1.00  1.00  1.00  1.00  0.00
+current_age                                   1.00  1.00  0.87  0.00  0.00
+race_ethnicity                                1.00  1.00  0.87  0.00  0.00
+hispanic_latino                               1.00  1.00  0.87  0.00  0.00
+intended_field_of_study                       1.00  1.00  0.87  0.00  0.00
+intended_major                                1.00  1.00  0.87  0.00  0.00
+other_major                                   1.00  1.00  0.94  0.62  0.61
+career_industry                               1.00  1.00  0.87  0.00  0.00
+top_choice_college                            1.00  1.00  0.87  0.00  0.00
+ap_courses                                    1.00  1.00  0.87  0.07  0.12
+class_rank                                    1.00  1.00  0.95  0.56  0.57
+your_act_score                                1.00  1.00  0.99  0.95  0.96
+your_sat_score                                1.00  1.00  0.90  0.36  0.42
+adjusted_household_gross_income               1.00  1.00  0.87  0.00  0.00
+family_household_size                         1.00  1.00  0.87  0.00  0.00
+household_members_currently_in_college        1.00  1.00  0.87  0.00  0.00
+public_benefits                               1.00  1.00  0.87  0.00  0.00
+college_university_attending                  0.93  0.90  0.92  0.79  0.80
+other_college_university                      1.00  0.99  0.99  0.97  0.97
+major                                         1.00  1.00  1.00  0.79  0.80
+out_of_pocket_costs                           1.00  1.00  1.00  0.79  0.80
+n_matched                                     0.00  0.00  0.00  0.00  0.00
+n_awarded                                     0.00  0.00  0.00  0.00  0.00
+total_awarded                                 0.00  0.00  0.00  0.00  0.00
+any_award                                     0.00  0.00  0.00  0.00  0.00
+zip5                                          1.00  1.00  1.00  1.00  0.00
+gpa_clean                                     1.00  1.00  0.87  0.01  0.02
+gpa_flag                                      0.00  0.00  0.00  0.00  0.00
+adjusted_household_gross_income_clean         1.00  1.00  0.88  0.04  0.03
+adjusted_household_gross_income_flag          0.00  0.00  0.00  0.00  0.00
+family_household_size_clean                   1.00  1.00  0.87  0.00  0.01
+family_household_size_flag                    0.00  0.00  0.00  0.00  0.00
+household_members_currently_in_college_clean  1.00  1.00  0.87  0.00  0.01
+household_members_currently_in_college_flag   0.00  0.00  0.00  0.00  0.00
+your_sat_score_clean                          1.00  1.00  0.90  0.36  0.43
+your_sat_score_flag                           0.00  0.00  0.00  0.00  0.00
+your_act_score_clean                          1.00  1.00  0.99  0.95  0.96
+your_act_score_flag                           0.00  0.00  0.00  0.00  0.00
+ap_courses_clean                              1.00  1.00  0.87  0.08  0.13
+ap_courses_flag                               0.00  0.00  0.00  0.00  0.00
+current_age_flag                              0.00  0.00  0.00  0.00  0.00
+agi                                           1.00  1.00  0.88  0.04  0.03
+agi_flag                                      0.00  0.00  0.00  0.00  0.00
+gpa_c                                         1.00  1.00  0.87  0.01  0.02
+high_school                                   1.00  1.00  0.87  0.00  0.00
+town                                          1.00  1.00  0.87  0.00  0.00
+state                                         1.00  1.00  0.87  0.00  0.00
+major_intended                                1.00  1.00  0.87  0.00  0.00
+college_attending                             0.93  0.90  0.92  0.79  0.80
+hs_senior                                     0.00  0.00  0.00  0.00  0.00
+benefits_any                                  0.00  0.00  0.00  0.00  0.00
+race_grouped                                  1.00  1.00  0.87  0.00  0.00
+worcester                                     1.00  1.00  0.87  0.00  0.00
+agi_bin                                       1.00  1.00  0.88  0.04  0.03
+match_bin                                     0.00  0.00  0.00  0.00  0.00
+
+======== request_status vocabulary, by year ====================================
+request_status   Application Complete  Application Draft  Application Submitted  Approval Draft  Approved  Closed  Denied  Evaluations Assigned  Evaluations Closed  Follow Up(s) Assigned
+year is_general                                                                                                                                                                           
+2022 general                        0                  0                    718               0         0       0       0                     0                   0                      0
+     named                          0                  0                      0               0         0     190    3112                     0                   0                     63
+2023 general                        0                  0                    724               0         0       0       0                     0                   0                      0
+     named                          0                  0                      0               0         2     174    3712                     0                   0                     85
+2024 general                        0                  0                    979               0         0       0       0                     0                   0                      0
+     named                       4774                  0                    336               1         5       0    1005                     0                   0                    228
+2025 general                        0                  0                    824               0         0       0       0                     0                   0                      0
+     named                          0                  0                      0               0         0       0    6503                     0                   0                    185
+2026 general                        0               1084                    874               0         0       0       0                     0                   0                      0
+     named                         47                158                   5729               0         1       0       4                   351                   1                    197
+  OK   amount_awarded and request_status are consistent
+
+======== Process-name year vs file year ========================================
+  WARN 274 match rows whose process name carries a different year than the file
+year  process_name                                                  
+2024  Carrick Foundation Scholarship 2025                               11
+      Catherine Burgholzer Memorial Scholarship 2025                    87
+      Charles & Louise Hugo Community Service Award 2025                25
+      Debbie Anne Johnson Memorial Scholarship 2023                      1
+2025  George W. Hanson Memorial Scholarship 2025- NEXT AWARD in 2029    20
+      Judge and Mrs. William Garbose Scholarship - NEXT AWARD  2029     57
+      Marilyn M. and Russell J. Fox Scholarship- NEXT AWARD IN 2029     71
+2026  Lincoln Village Scholarship- AWARD AGAIN in 2027                   1
+      Tobin Family Fund Scholarship- AWARD AGAIN in 2027                 1
+
+======== Awards by year ========================================================
+      awards    dollars  median       max  students_awarded  students_applied  award_rate
+year                                                                                     
+2022     253   634300.0  1500.0   15000.0               172               718       0.240
+2023     261   550550.0  1600.0   20000.0               193               724       0.267
+2024     234   454000.0  1000.0   20000.0               182               976       0.186
+2025     185   894692.0  4000.0   20000.0               174               822       0.212
+2026     198  1360550.0  4000.0  104000.0               175               870       0.201
+
+largest fund share of year:
+  2022  15%  Harold R. Jensen Scholarship 2022  ($94,000)
+  2023  13%  Harold R. Jensen Memorial Scholarship 2023  ($70,000)
+  2024  10%  Middlesex Savings Charitable Foundation Scholarship 2024  ($45,500)
+  2025  10%  Mary T. Cocaine Scholarship 2025  ($89,900)
+  2026  31%  Becker Scholarship 2026  ($418,000)
+
+======== Numeric ranges on students, raw columns (2025-26) =====================
+                                           n       min        p50         max
+col                                                                          
+gpa                                     1692       0.0       3.96        6.96
+current_age                             1692      16.0      17.00       55.00
+your_sat_score                          1031       0.0    1200.00     1600.00
+your_act_score                            79      10.0      30.00       43.00
+adjusted_household_gross_income         1692 -246919.0  134449.00  1866833.00
+family_household_size                   1692       0.0       4.00       52.00
+household_members_currently_in_college  1692       0.0       1.00        7.00
+class_rank                               729       0.0      26.00      457.00
+ap_courses                              1531       0.0       3.00      495.00
+out_of_pocket_costs                      346       0.0   22000.00   124000.00
+
+======== Categorical vocab, by year (students) =================================
+
+student_status
+year                         2022  2023  2024  2025  2026
+student_status                                           
+<NA>                          718   724   848     0     0
+Current college student         0     0     0    56    99
+Current high school senior      0     0   128   764   767
+I'm not currently a student     0     0     0     2     4
+
+gender
+year                     2022  2023  2024  2025  2026
+gender                                               
+<NA>                      718   724   848     0     0
+I prefer not to respond     0     0     1     3     7
+Intersex                    0     0     0     0     1
+Man                         0     0    41   285   317
+Non-binary                  0     0     2    10     7
+Transgender                 0     0     0     5     4
+Woman                       0     0    84   519   534
+
+hispanic_latino
+year             2022  2023  2024  2025  2026
+hispanic_latino                              
+<NA>              718   724   848     0     0
+No                  0     0   115   718   741
+Yes                 0     0    13   104   129
+
+state_of_residence
+year                2022  2023  2024  2025  2026
+state_of_residence                              
+<NA>                 718   724   848     0     0
+Connecticut            0     0     0     0     3
+Massachusetts          0     0   128   817   838
+New Jersey             0     0     0     0     2
+New York               0     0     0     0     4
+Not Listed Here        0     0     0     4    23
+Rhode Island           0     0     0     1     0
+
+======== Names across years ====================================================
+year
+1    3673
+2     190
+3      19
+  WARN pseudonym stability across years is unknown — ask the client
+
+======== Invariants ============================================================
+  all invariants hold
+
+## 5. explore_01_income
+AGI flags: {'ok': 1591, 'below_range': 55, 'high_kept': 46}
+
+=== AGI: applicants vs winners ===
+                count      10%      25%       50%       75%       90%
+year any_award                                                       
+2025 False      623.0  38710.0  77661.0  150000.0  216211.0  307533.0
+     True       169.0  27432.0  54436.0  110000.0  167500.0  239276.0
+2026 False      676.0  40000.0  77234.0  148536.0  213970.0  324630.0
+     True       169.0  35024.0  66365.0  108000.0  167069.0  241177.0
+
+=== award rate and dollar share by AGI bin ===
+                  n  awarded  dollars   rate  share_applicants  share_dollars
+year agi_bin                                                                
+2025 <50K      131       38   236110  0.290             0.165          0.276
+     50–100K   147       36   181020  0.245             0.186          0.212
+     100–150K  169       44   270320  0.260             0.213          0.316
+     150–250K  228       38   141190  0.167             0.288          0.165
+     250K+     117       13    25470  0.111             0.148          0.030
+2026 <50K      137       32   317210  0.234             0.162          0.252
+     50–100K   176       47   353950  0.267             0.208          0.281
+     100–150K  158       37   338200  0.234             0.187          0.268
+     150–250K  239       38   182010  0.159             0.283          0.144
+     250K+     135       15    69450  0.111             0.160          0.055
+
+=== funds: winner AGI vs pool AGI (top 20 by dollars) ===
+                                                     awards   dollars  winner_agi_med  winner_gpa_med  matched  pool_agi_med  agi_ratio
+fund                                                                                                                                  
+Becker Scholarship                                       9  418000.0        78119.50            3.98       67       55709.0       1.40
+Mary T. Cocaine Scholarship                             13  183100.0        66365.00            4.30      444      119176.0       0.56
+Sumner B. Tilton Memorial Scholarship                   13  150000.0        93806.00            4.68      471      137501.0       0.68
+Harold R. Jensen Memorial Scholarship                   17  144882.0        91669.00            4.10      626      118825.0       0.77
+December 3rd Scholarship                                 9   95000.0       120000.00            3.57       23      142660.0       0.84
+Mary Olive Wood Scholarship                              7   79000.0       125000.00            4.09       18      137500.0       0.91
+Arno and Roberta E. Wagner Scholarship                   8   74000.0       129500.00            4.00       20      180793.0       0.72
+Leonard F. Leamy Scholarship                             7   65600.0       127000.00            4.38        8      150000.0       0.85
+Richard W. Pierce Scholarship                            9   59400.0        92031.00            4.00       23      144000.0       0.64
+Sarah Daniels Pettit and William O. Pettit Scho...       7   54000.0        70000.00            4.44      244       83040.5       0.84
+Howard W. Dunbar Scholarship                             9   46300.0       150000.00            4.07       18      180000.0       0.83
+Carrick Foundation Scholarship                           2   40000.0       251823.00            4.10       43      184000.0       1.37
+Carvill Moore Scholarship                                2   40000.0        46286.64            3.30       19      120000.0       0.39
+William P. and Carolyn C. Cannon Scholarship             2   40000.0       153767.00            4.05        5      141303.0       1.09
+Alexander G. Simonatis Scholarship                       3   36000.0       140923.00            4.00        4      173000.0       0.81
+Vaughn Kaprelian Memorial Scholarship                    4   30000.0       158065.00            4.08       24      168130.0       0.94
+Nichols Academy Marilyn T. and Gerald Fels Scho...       8   30000.0        82356.00            4.00       16       87621.0       0.94
+L.W.V.O. Memorial Scholarship                            3   24000.0       225000.00            4.20       11      152866.0       1.47
+Janet Fraser Scholarship                                 2   24000.0       138587.00            3.60       16      189000.0       0.73
+Margaret G. Wolcott Scholarship                          6   23400.0       153500.00            4.15       51      200000.0       0.77
+
+=== award rate by n_matched (all years) ===
+              n                       rate                            
+year      2022 2023 2024 2025 2026   2022   2023   2024   2025   2026
+match_bin                                                            
+0           37    9   12   29   53  0.000  0.000  0.000  0.000  0.000
+1–2        162  122  186   43   62  0.111  0.090  0.022  0.070  0.097
+3–4        181  181  112  103  114  0.166  0.122  0.080  0.068  0.070
+5–7        215  257  310  218  261  0.279  0.288  0.168  0.165  0.138
+8–10        89  107  205  207  198  0.494  0.467  0.293  0.251  0.268
+11+         34   48  151  222  182  0.588  0.750  0.377  0.342  0.396
+
+=== award rate by applicant characteristics (pooled demographic years) ===
+
+student_status
+                                   variable     n   rate
+student_status                                         
+Current high school senior  student_status  1531  0.217
+Current college student     student_status   155  0.103
+
+gpa_q
+         variable    n   rate
+gpa_q                       
+Q4 high    gpa_q  411  0.304
+Q3         gpa_q  315  0.213
+Q2         gpa_q  522  0.180
+Q1 low     gpa_q  419  0.141
+
+benefits_any
+                   variable     n   rate
+benefits_any                           
+True          benefits_any   261  0.268
+False         benefits_any  1431  0.195
+
+hispanic_latino
+                         variable     n   rate
+hispanic_latino                              
+No               hispanic_latino  1459  0.208
+Yes              hispanic_latino   233  0.193
+
+gender
+        variable     n   rate
+gender                      
+Woman    gender  1053  0.217
+Man      gender   602  0.191
+
+race_grouped
+                                      variable     n   rate
+race_grouped                                              
+Middle Eastern or North African  race_grouped    24  0.292
+Black or African American        race_grouped   231  0.255
+Two or more                      race_grouped   104  0.231
+White                            race_grouped  1078  0.200
+Asian                            race_grouped   148  0.189
+I prefer not to respond          race_grouped   100  0.150
+
+intended_field_of_study
+                                                     variable    n   rate
+intended_field_of_study                                                 
+Arts, Music or Theater               intended_field_of_study   63  0.270
+Social Services                      intended_field_of_study   49  0.265
+Law                                  intended_field_of_study   77  0.234
+Engineering                          intended_field_of_study  216  0.222
+Sciences                             intended_field_of_study  199  0.221
+Education                            intended_field_of_study   85  0.212
+Healthcare                           intended_field_of_study  405  0.202
+Business                             intended_field_of_study  296  0.196
+Humanities                           intended_field_of_study   46  0.196
+Other                                intended_field_of_study  120  0.183
+Technology or Computer Sciences      intended_field_of_study   56  0.161
+Criminal Justice or Law Enforcement  intended_field_of_study   56  0.125
+
+=== exploratory logit: P(any award), HS seniors, n=1464 ===
+             Coef.  Std.Err.      z  P>|z|  [0.025  0.975]  odds_ratio
+Intercept  -0.841     1.007 -0.835  0.404  -2.815   1.133        0.43
+yr[T.2026] -0.019     0.137 -0.139  0.889  -0.288   0.250        0.98
+log_agi    -0.389     0.080 -4.856  0.000  -0.545  -0.232        0.68
+gpa_c       0.718     0.151  4.746  0.000   0.421   1.014        2.05
+n_matched   0.137     0.017  8.265  0.000   0.105   0.170        1.15
+ben        -0.015     0.205 -0.071  0.943  -0.416   0.387        0.99
+
+=== Q3: field — applicants vs winners ===
+                                      applicants  winners   rate  share_applicants  share_winners
+intended_field_of_study                                                                         
+Healthcare                                  405       82  0.202             0.239          0.235
+Business                                    296       58  0.196             0.175          0.166
+Engineering                                 216       48  0.222             0.128          0.138
+Sciences                                    199       44  0.221             0.118          0.126
+Other                                       120       22  0.183             0.071          0.063
+Education                                    85       18  0.212             0.050          0.052
+Law                                          77       18  0.234             0.046          0.052
+Arts, Music or Theater                       63       17  0.270             0.037          0.049
+Technology or Computer Sciences              56        9  0.161             0.033          0.026
+Criminal Justice or Law Enforcement          56        7  0.125             0.033          0.020
+Social Services                              49       13  0.265             0.029          0.037
+Humanities                                   46        9  0.196             0.027          0.026
+
+=== Q3: town — applicants vs winners ===
+               applicants  winners   rate  share_applicants  share_winners
+town                                                                     
+Worcester            408    126.0  0.309             0.241          0.361
+Shrewsbury            69     12.0  0.174             0.041          0.034
+Sutton                60     15.0  0.250             0.035          0.043
+Leominster            59      6.0  0.102             0.035          0.017
+Auburn                54     11.0  0.204             0.032          0.032
+Northborough          54      3.0  0.056             0.032          0.009
+Westborough           49      7.0  0.143             0.029          0.020
+Grafton               47      9.0  0.191             0.028          0.026
+Holden                46     11.0  0.239             0.027          0.032
+Webster               42     12.0  0.286             0.025          0.034
+Southborough          41      2.0  0.049             0.024          0.006
+Oxford                34      8.0  0.235             0.020          0.023
+Charlton              34      6.0  0.176             0.020          0.017
+Westminster           28      3.0  0.107             0.017          0.009
+Fitchburg             27      2.0  0.074             0.016          0.006
+
+explore_01 done
+
+## 6. explore_02_geography
+=== Worcester vs elsewhere (HS seniors with usable AGI and GPA) ===
+              n  award_rate  median_agi  mean_matched  median_gpa
+elsewhere  1141       0.182    157665.0         6.884         4.0
+Worcester   323       0.337     72722.0        12.938         4.0
+
+=== does the income effect survive a Worcester control? ===
+            no town control  with Worcester dummy  Worcester only  elsewhere only
+Intercept            -0.872                -0.399          -1.226          -0.160
+gpa_c                 0.719                 0.713           0.798           0.702
+log_agi              -0.386                -0.442          -0.393          -0.469
+n_matched             0.137                 0.172           0.126           0.190
+worc                    NaN                -0.520             NaN             NaN
+yr[T.2026]           -0.019                -0.004           0.089          -0.041
+
+Worcester dummy, conditional on matches: OR = 0.59  (p = 0.011)
+
+=== where does income enter — matching or selection? ===
+            n  mean_matched  award_rate
+agi_bin                                
+<50K      229          9.48        0.29
+50–100K   274          8.52        0.29
+100–150K  300          8.28        0.26
+150–250K  419          7.84        0.16
+250K+     242          7.26        0.10
+
+=== award rate by match count x Worcester ===
+                  n                rate          
+          elsewhere Worcester elsewhere Worcester
+match_bin                                        
+0                61         2     0.000     0.000
+1–2              39         3     0.128     0.000
+3–4             135         1     0.044     0.000
+5–7             430        21     0.149     0.095
+8–10            340        50     0.265     0.220
+11+             136       246     0.316     0.390
+
+=== town: matches and award rate (towns with enough applicants) ===
+              applicants  award_rate  mean_matched  median_agi
+town                                                          
+Worcester            408        0.31         11.52    73615.82
+Shrewsbury            69        0.17          7.91   200000.00
+Sutton                60        0.25          9.00   183315.50
+Leominster            59        0.10          5.42   118537.00
+Northborough          54        0.06          5.09   192625.00
+Auburn                54        0.20          8.76   146435.00
+Westborough           49        0.14          6.31   200000.00
+Grafton               47        0.19          8.19   200000.00
+Holden                46        0.24          9.61   163677.00
+Webster               42        0.29          7.33    91000.00
+Southborough          41        0.05          5.24   190000.00
+Charlton              34        0.18          6.79   160936.50
+Oxford                34        0.24          6.53   122500.00
+Westminster           28        0.11          6.50   194657.00
+Fitchburg             27        0.07          5.74   107408.00
+Dudley                27        0.44          6.70    95185.00
+Douglas               23        0.43          6.57   180793.00
+Milford               23        0.09          5.52   149000.00
+Rutland               23        0.17          7.17   183073.00
+Spencer               22        0.41          8.32   150000.00
+
+explore_02 done
+
+done. figures -> output/figures, tables -> output/tables, log -> output/run.log, rules -> CLEANING.md

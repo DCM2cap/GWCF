@@ -1,0 +1,31 @@
+variable,level,n,rate
+student_status,Current college student,155,0.103
+student_status,Current high school senior,1531,0.217
+gpa_q,Q1 low,419,0.141
+gpa_q,Q2,522,0.18
+gpa_q,Q3,315,0.213
+gpa_q,Q4 high,411,0.304
+benefits_any,False,1431,0.195
+benefits_any,True,261,0.268
+hispanic_latino,No,1459,0.208
+hispanic_latino,Yes,233,0.193
+gender,Man,602,0.191
+gender,Woman,1053,0.217
+race_grouped,Asian,148,0.189
+race_grouped,Black or African American,231,0.255
+race_grouped,I prefer not to respond,100,0.15
+race_grouped,Middle Eastern or North African,24,0.292
+race_grouped,Two or more,104,0.231
+race_grouped,White,1078,0.2
+intended_field_of_study,"Arts, Music or Theater",63,0.27
+intended_field_of_study,Business,296,0.196
+intended_field_of_study,Criminal Justice or Law Enforcement,56,0.125
+intended_field_of_study,Education,85,0.212
+intended_field_of_study,Engineering,216,0.222
+intended_field_of_study,Healthcare,405,0.202
+intended_field_of_study,Humanities,46,0.196
+intended_field_of_study,Law,77,0.234
+intended_field_of_study,Other,120,0.183
+intended_field_of_study,Sciences,199,0.221
+intended_field_of_study,Social Services,49,0.265
+intended_field_of_study,Technology or Computer Sciences,56,0.161
