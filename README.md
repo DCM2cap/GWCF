@@ -53,6 +53,7 @@ python3 src/clean.py
 python3 src/checks.py processed
 python3 src/explore_01_income.py
 python3 src/explore_02_geography.py
+python3 src/explore_03_agi_channel.py
 ```
 
 ## Layout
@@ -84,7 +85,8 @@ gwcf/
     ├── clean.py             judgment calls: adds <col>_clean + <col>_flag, never overwrites; writes CLEANING.md
     ├── plotstyle.py         chart chrome
     ├── explore_01_income.py     Q2 income, Q1 non-recipients
-    └── explore_02_geography.py  matching vs selection; Worcester vs elsewhere
+    ├── explore_02_geography.py  matching vs selection; Worcester vs elsewhere
+    └── explore_03_agi_channel.py  does income act at matching or at selection?
 ```
 
 ## Pipeline

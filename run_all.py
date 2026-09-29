@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 import config as C  # noqa: E402
 import load, checks, clean  # noqa: E402
-import explore_01_income, explore_02_geography  # noqa: E402
+import explore_01_income, explore_02_geography, explore_03_agi_channel  # noqa: E402
 
 
 class Tee(io.TextIOBase):
@@ -39,6 +39,7 @@ def main(explore=True):
         if explore:
             print("\n## 5. explore_01_income"); explore_01_income.main()
             print("\n## 6. explore_02_geography"); explore_02_geography.main()
+            print("\n## 7. explore_03_agi_channel"); explore_03_agi_channel.main()
         print("\ndone. figures -> output/figures, tables -> output/tables, log -> output/run.log, rules -> CLEANING.md")
     return 0
 

@@ -39,3 +39,34 @@ Self-reported unverified AGI; GPA scales inconsistent across schools; logit is d
 3. Repeat town analysis at school level.
 4. Profile the zero-match students.
 5. Look at Dudley / Douglas / Spencer funds.
+
+## 2026-09-29 — income: matching or selection? (`explore_03_agi_channel.py`)
+
+Scope: 2025–26 students with usable AGI (n=1,637, all statuses). Tables `output/tables/e03_*.csv`, figure `e03_rate_by_agi_within_matches.png`.
+
+Question: the award rate falls with income (26% below $150K → 11% above $250K). Is that because high-income students are matched to fewer funds (income caps at stage 1), or because they win less often per match (stage 2)?
+
+### Answer: selection, not matching
+- Matches barely move with income. Median `n_matched` = 7 in every bin from $50K up; mean 8.5 (<$50K) → 7.1 ($250K+); zero-match rate flat at 4–6%. Income caps at the matching stage cannot explain the award-rate gap.
+- Within a match stratum the income gradient persists. 11+ matches: 44% / 41% / 47% / 19% / 26% across the five AGI bins (n = 95/87/76/95/34). 8–10 matches: 35/33/28/24/16. Same pattern for HS seniors only.
+- Decomposition: if each AGI bin faced the pooled per-stratum award rates (i.e. only match counts differed), predicted rates would run 22% → 19%. Actual: 26% → 11%. Of the 15-point gap between <$50K and $250K+, matching accounts for ~3 points; ~12 points arise after matching.
+- Direction holds outside Worcester (11+: 62/33/57/17/22). Inside Worcester cells are 6–82 and too noisy to read separately.
+
+### It is a gradient, not a step at $150K
+The 5-bin table made it look like a cliff at $150K. At $25K bins it is flat ~25–29% up to $125K, then declines steadily: 22% (125–150K), 21%, 16%, 13%, 11% (225–250K), ~8% above $300K. Mean matches are flat across all of these (7.2–8.6). The earlier "possibly fund income caps" reading in the 09-22 entry is not supported. Do not report a $150K threshold.
+
+### Heaping in reported AGI
+47% of AGIs are round thousands, 25% round ten-thousands. The single most common values are exactly $150,000 (45 students) and $200,000 (44). Any bin edge at a round number puts a heap on one side arbitrarily (`pd.cut` is right-closed, so $150,000 lands in 100–150K). Use bins with edges at non-round values, or report a smoothed curve, before showing this to the client.
+
+### What this does not tell us
+- Whether the selection-stage income effect is a written rubric, an unwritten committee norm, or per-fund income rules applied at award time rather than at matching. Client question #3 (who decides, is there a rubric) is now the key one for Q2. Question #1 (how matching works) matters less for income than it does for geography.
+- AGI is self-reported and unverified; the heaping is consistent with people entering a guess. Client question #4.
+- 34 students in the $250K+ / 11+ cell; don't read the 26% as a rebound.
+
+### Working thesis, updated
+Geography acts at stage 1 (matching); income acts at stage 2 (selection). Both halves of the two-stage picture now have direct support, but the mechanism behind stage 2 (rule vs judgment) is unknown until the client answers.
+
+### Next
+1. Client questions #3 and #4 are now the priority for the AGI question, alongside #1 and #2 for geography.
+2. Redo the AGI curve with non-round bin edges (or a loess on log AGI) and a sensitivity check that drops exact-round-number reporters.
+3. Fund-level: for the 10 largest funds, award rate by AGI bin within the fund's own matched pool. If a few funds carry the whole income gradient, that points to fund rules; if it's diffuse, that points to committee norms.
