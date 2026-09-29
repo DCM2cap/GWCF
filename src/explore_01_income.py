@@ -93,7 +93,7 @@ def main():
     ax.set_yticks([3e3, 1e4, 3e4, 1e5, 3e5]); ax.set_yticklabels(["$3K", "$10K", "$30K", "$100K", "$300K"])
     ax.set_xlabel("median winner AGI ÷ median AGI of the fund's matched pool   (left of 1 = winners poorer than pool)")
     ax.set_ylabel(f"dollars awarded {C.DEMOGRAPHIC_YEARS[0]}–{C.DEMOGRAPHIC_YEARS[-1] % 100}")
-    ax.set_title("Which funds select on need?  (funds with ≥3 awards; marker size = number of awards)")
+    ax.set_title("Which funds select on need?\n(funds with ≥3 awards; marker size = number of awards)")
     fig.tight_layout(); fig.savefig(C.FIG_DIR / "e01_fund_need_vs_dollars.png", dpi=160); plt.close(fig)
 
     # ---------------------------------------------------------------- Q1: who gets nothing
