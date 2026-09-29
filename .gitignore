@@ -9,3 +9,4 @@ __pycache__/
 .Ruserdata
 data/raw/
 data/processed/
+*.code-workspace
