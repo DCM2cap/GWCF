@@ -77,7 +77,7 @@ def main():
                                              winner_agi_med=("agi", "median"), winner_gpa_med=("gpa_c", "median")))
     pool = m.groupby("fund").agg(matched=("awarded", "size"), pool_agi_med=("agi", "median"))
     fund = fund.join(pool); fund["agi_ratio"] = (fund.winner_agi_med / fund.pool_agi_med).round(2)
-    fund = fund.sort_values("dollars", ascending=False)
+    fund = fund.sort_index().sort_values("dollars", ascending=False, kind="stable")  # ties -> by name, reproducible
     print("\n=== funds: winner AGI vs pool AGI (top 20 by dollars) ===\n", fund.head(20).round(2)); T("fund_need", fund)
 
     # fig 3
@@ -132,7 +132,8 @@ def main():
         t = pd.concat([a, w], axis=1).fillna(0); t = t[t.applicants >= C.SMALL_CELL * 4]
         t["rate"] = (t.winners / t.applicants).round(3)
         t["share_applicants"] = (t.applicants / a.sum()).round(3); t["share_winners"] = (t.winners / w.sum()).round(3)
-        print(f"\n=== Q3: {name} — applicants vs winners ===\n", t.sort_values("applicants", ascending=False).head(15))
+        t = t.sort_index().sort_values("applicants", ascending=False, kind="stable")  # ties -> by name, reproducible
+        print(f"\n=== Q3: {name} — applicants vs winners ===\n", t.head(15))
         T(f"q3_{name}", t)
     print("\nexplore_01 done")
 

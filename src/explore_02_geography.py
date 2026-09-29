@@ -54,7 +54,7 @@ def main():
     print("\n=== town: matches and award rate (towns with enough applicants) ===")
     t = s.groupby("town").agg(applicants=("any_award", "size"), award_rate=("any_award", "mean"),
                               mean_matched=("n_matched", "mean"), median_agi=("agi", "median")).round(2)
-    t = t[t.applicants >= C.SMALL_CELL * 4].sort_values("applicants", ascending=False)
+    t = t[t.applicants >= C.SMALL_CELL * 4].sort_index().sort_values("applicants", ascending=False, kind="stable")
     print(t.head(20)); T("town_table", t)
 
     # figure: award rate vs mean matches, one dot per town

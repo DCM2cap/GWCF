@@ -75,7 +75,7 @@ def main():
     print("\n=== 5. heaping in reported AGI ===")
     for k in (1_000, 5_000, 10_000, 25_000, 50_000):
         print(f"  share divisible by {k:>6,}: {(s.agi % k == 0).mean():.2f}")
-    top = s.agi.value_counts().head(10)
+    top = s.agi.value_counts().sort_index().sort_values(ascending=False, kind="stable").head(10)
     print("  most common exact values:\n" + top.to_string())
     T("agi_heaping_top_values", top.rename("n").to_frame())
 
