@@ -91,6 +91,28 @@ def main():
     r = pd.crosstab(hs.agi_bin, hs.match_bin, values=hs.y, aggfunc="mean"); n = pd.crosstab(hs.agi_bin, hs.match_bin)
     print(r.where(n >= C.SMALL_CELL).round(2)); T("rate_by_agi_x_matches_hs", r.where(n >= C.SMALL_CELL).round(3))
 
+    # ---- 7. does the choice of GPA measure change the income result? ----------------
+    print("\n=== 7. GPA measure sensitivity (HS seniors, same n for all three) ===")
+    import statsmodels.formula.api as smf
+    d = s[s.hs_senior].copy()
+    d["log_agi"] = np.log(d.agi); d["yr"] = d.year.astype(str)
+    for col in ("gpa_c", "gpa_100", "gpa_pct_school"):
+        d[col + "_z"] = (d[col] - d[col].mean()) / d[col].std()
+    common = d.dropna(subset=["gpa_c_z", "gpa_100_z", "gpa_pct_school_z"])
+    rows = []
+    for col in ("gpa_c", "gpa_100", "gpa_pct_school"):
+        fit = smf.logit(f"y ~ log_agi + {col}_z + n_matched + yr", common).fit(disp=0)
+        rows.append({"merit_measure": col, "n": len(common),
+                     "agi_or_per_doubling": np.exp(fit.params.log_agi * np.log(2)), "agi_p": fit.pvalues.log_agi,
+                     "gpa_or_per_sd": np.exp(fit.params[f"{col}_z"]), "gpa_p": fit.pvalues[f"{col}_z"],
+                     "pseudo_r2": fit.prsquared})
+    t = pd.DataFrame(rows).set_index("merit_measure").round(3); print(t); T("gpa_measure_sensitivity", t)
+    g = d.groupby("high_school").agg(n=("gpa_c", "size"), median_gpa=("gpa_c", "median"),
+                                     median_gpa_100=("gpa_100", "median")).query("n >= @C.SMALL_CELL * 4")
+    rho = g[["median_gpa", "median_gpa_100"]].corr("spearman").iloc[0, 1]
+    print(f"\nschool ranking by median raw GPA vs median gpa_100: Spearman = {rho:.2f}  (n = {len(g)} schools)")
+    T("school_gpa_medians", g.sort_index().sort_values("median_gpa", ascending=False, kind="stable").round(2))
+
     # ---- figure: award rate by AGI, one line per match stratum -----------------------
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     x = np.arange(len(C.AGI_LABELS))

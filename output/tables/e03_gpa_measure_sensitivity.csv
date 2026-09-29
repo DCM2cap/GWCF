@@ -1,0 +1,4 @@
+merit_measure,n,agi_or_per_doubling,agi_p,gpa_or_per_sd,gpa_p,pseudo_r2
+gpa_c,1276,0.748,0.0,1.423,0.0,0.105
+gpa_100,1276,0.749,0.0,1.462,0.0,0.105
+gpa_pct_school,1276,0.748,0.0,1.456,0.0,0.107
