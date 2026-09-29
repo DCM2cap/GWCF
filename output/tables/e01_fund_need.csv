@@ -1,8 +1,8 @@
 fund,awards,dollars,winner_agi_med,winner_gpa_med,matched,pool_agi_med,agi_ratio
-Becker Scholarship,9,418000.0,78119.5,3.9799999999999995,67,55709.0,1.4
+Becker Scholarship,9,418000.0,78119.5,4.06,67,55709.0,1.4
 Mary T. Cocaine Scholarship,13,183100.0,66365.0,4.3,444,119176.0,0.56
 Sumner B. Tilton Memorial Scholarship,13,150000.0,93806.0,4.68,471,137501.0,0.68
-Harold R. Jensen Memorial Scholarship,17,144882.0,91669.0,4.1,626,118825.0,0.77
+Harold R. Jensen Memorial Scholarship,17,144882.0,91669.0,4.2,626,118825.0,0.77
 December 3rd Scholarship,9,95000.0,120000.0,3.57,23,142660.0,0.84
 Mary Olive Wood Scholarship,7,79000.0,125000.0,4.09,18,137500.0,0.91
 Arno and Roberta E. Wagner Scholarship,8,74000.0,129500.0,4.0,20,180793.0,0.72
@@ -16,7 +16,7 @@ William P. and Carolyn C. Cannon Scholarship,2,40000.0,153767.0,4.05,5,141303.0,
 Alexander G. Simonatis Scholarship,3,36000.0,140923.0,4.0,4,173000.0,0.81
 Nichols Academy Marilyn T. and Gerald Fels Scholarship,8,30000.0,82356.0,4.005,16,87621.0,0.94
 Vaughn Kaprelian Memorial Scholarship,4,30000.0,158065.0,4.085,24,168130.0,0.94
-Janet Fraser Scholarship,2,24000.0,138587.0,3.6,16,189000.0,0.73
+Janet Fraser Scholarship,2,24000.0,138587.0,5.205,16,189000.0,0.73
 L.W.V.O. Memorial Scholarship,3,24000.0,225000.0,4.2,11,152866.0,1.47
 Margaret G. Wolcott Scholarship,6,23400.0,153500.0,4.15,51,200000.0,0.77
 Magee Family Education Scholarship,2,21500.0,14722.0,3.8,24,49095.0,0.3
@@ -54,7 +54,7 @@ Worcester Woman's Club Scholarship,2,8000.0,25263.5,4.795,223,87770.0,0.29
 Leonide J. Lemire VFW Post 6055 Scholarship,4,7600.0,91672.5,4.125,34,130376.0,0.7
 Patrica A. and Robert M. Bourke Memorial Scholarship,4,7500.0,136447.5,3.965,47,146617.0,0.93
 Leroy Weiner Scholarship,2,7300.0,177989.0,4.07,6,137807.5,1.29
-Chris and Helena Liazos Scholarship for Saint Spyridon's Families,1,7200.0,164359.0,,6,136602.5,1.2
+Chris and Helena Liazos Scholarship for Saint Spyridon's Families,1,7200.0,164359.0,5.91,6,136602.5,1.2
 Chris and Helena Liazos Scholarship for South High Students,1,7200.0,100000.0,4.2,27,74850.0,1.34
 East Brookfield Scholarship,1,6160.0,151358.0,4.47,9,151358.0,1.0
 Tahanto Regional High School Scholarship,4,6140.0,89019.5,4.140000000000001,18,179000.0,0.5

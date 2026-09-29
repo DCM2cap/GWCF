@@ -47,6 +47,60 @@ def coalesce_other(s, main, other, new, other_tokens=("Other", "Not Listed", "No
         f"{(is_other & s[other].isna()).sum()} rows say Other with no name given")
 
 
+def apply_school_crosswalk(s):
+    """Merge free-text spelling variants of a school into one name (hand-edited crosswalks/school_names.csv)."""
+    xw = pd.read_csv(C.CROSSWALK_DIR / "school_names.csv")
+    mapping = dict(zip(xw.high_school_raw.str.strip(), xw.high_school))
+    hit = s.high_school.isin(mapping)
+    s["high_school"] = s.high_school.replace(mapping)
+    log("high_school: apply crosswalks/school_names.csv", "", hit.sum(),
+        f"{len(mapping)} spelling variants; {s.high_school.nunique()} distinct schools after")
+
+
+def normalize_gpa(s):
+    """
+    The export does not record which GPA scale a student reported on. Three columns, none overwrites gpa_c:
+      gpa_scale       inferred scale for the student's school = smallest of GPA_SCALE_STEPS >= the school's max
+                      observed GPA (schools with >= GPA_SCHOOL_MIN_N applicants). Smaller schools: 4.0 unless the
+                      student's own GPA exceeds it. gpa_scale_flag says which.
+      gpa_100         gpa_c / gpa_scale * 100 — the "out of 100" number. Comparable across schools ONLY IF every
+                      student at a school reported on the same scale and the top applicant is at the top of it.
+      gpa_pct_school  percentile of gpa_c among applicants from the same school (>= GPA_SCHOOL_MIN_N), NA otherwise.
+                      Makes no scale assumption; only says "top X% of applicants from this school".
+    """
+    has = s.gpa_c.notna()
+    by_school = s[has].groupby("high_school").gpa_c.agg(school_gpa_n="size", school_gpa_max="max")
+    big = by_school[by_school.school_gpa_n >= C.GPA_SCHOOL_MIN_N].copy()
+    steps = np.array(C.GPA_SCALE_STEPS)
+    infer = lambda mx: float(steps[np.argmax(steps + C.GPA_SCALE_TOL >= mx)]) if mx <= steps[-1] + C.GPA_SCALE_TOL else np.nan
+    big["school_scale"] = big.school_gpa_max.map(infer)
+
+    s["gpa_scale"] = s.high_school.map(big.school_scale)
+    s["gpa_scale_flag"] = np.where(s.gpa_scale.notna(), "inferred_from_school_max", "assumed_4")
+    small = s.gpa_scale.isna() & has
+    own = s.loc[small, "gpa_c"].map(infer)
+    s.loc[small, "gpa_scale"] = 4.0
+    bump = small & (own > 4.0)
+    s.loc[bump, "gpa_scale"] = own[bump]
+    s.loc[bump, "gpa_scale_flag"] = "inferred_from_own_gpa"
+    s.loc[~has, ["gpa_scale", "gpa_scale_flag"]] = [np.nan, "missing"]
+
+    s["gpa_100"] = (s.gpa_c / s.gpa_scale * 100).round(1)
+    s["gpa_pct_school"] = np.nan
+    in_big = has & s.high_school.isin(big.index)
+    s.loc[in_big, "gpa_pct_school"] = s[in_big].groupby("high_school").gpa_c.rank(pct=True).round(3)
+
+    scales = big.school_scale.value_counts().sort_index().to_dict()
+    log("gpa_scale: infer per-school scale from max observed GPA", f"n>={C.GPA_SCHOOL_MIN_N}; steps {C.GPA_SCALE_STEPS}",
+        (s.gpa_scale_flag == "inferred_from_school_max").sum(), f"schools by inferred scale: {scales}")
+    log("gpa_scale: small school, assume 4.0 unless own GPA exceeds it", f"n<{C.GPA_SCHOOL_MIN_N}",
+        (s.gpa_scale_flag == "assumed_4").sum(), f"{bump.sum()} bumped by own GPA")
+    log("gpa_100: gpa_c / gpa_scale * 100", "", s.gpa_100.notna().sum(),
+        "cross-school comparability assumes one scale per school; prefer gpa_pct_school for models")
+    log("gpa_pct_school: within-school percentile of gpa_c", f"n>={C.GPA_SCHOOL_MIN_N}", in_big.sum(),
+        f"{(has & ~in_big).sum()} students at small schools get NA")
+
+
 def clean_students(students: pd.DataFrame) -> pd.DataFrame:
     s = students.copy()
 
@@ -85,10 +139,13 @@ def clean_students(students: pd.DataFrame) -> pd.DataFrame:
 
     # dropdown + free-text twins
     coalesce_other(s, "high_school_name", "high_school_name_other", "high_school")
+    apply_school_crosswalk(s)
     coalesce_other(s, "city_town_of_residence", "other_city_town", "town")
     coalesce_other(s, "state_of_residence", "state_of_residence_other", "state")
     coalesce_other(s, "intended_major", "other_major", "major_intended")
     coalesce_other(s, "college_university_attending", "other_college_university", "college_attending")
+
+    normalize_gpa(s)
 
     # derived categoricals
     s["hs_senior"] = s.student_status == "Current high school senior"

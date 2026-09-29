@@ -43,7 +43,11 @@ RENAMES = {  # CamelCase headers the generic cleaner can't split
 }
 
 # ---- cleaning thresholds (judgment calls — each one is logged in CLEANING.md) -
-GPA_MIN, GPA_MAX = 0.0, 5.0            # exclusive lower bound; >5 = school-specific scale
+GPA_MIN, GPA_MAX = 0.0, 7.0            # exclusive lower bound; a few schools report on 6–7 point weighted scales
+# GPA scale is not recorded. Infer it per school from the max observed GPA among applicants:
+GPA_SCHOOL_MIN_N = 15                  # schools with fewer applicants: no inferred scale, no within-school percentile
+GPA_SCALE_STEPS = [4.0, 5.0, 6.0, 7.0] # inferred scale = smallest step >= school max (within GPA_SCALE_TOL)
+GPA_SCALE_TOL = 0.05                   # a 4.03 is still "a 4.0 scale" (rounding, A+ bumps)
 AGI_MIN = 1_000                        # below this is "entered in thousands" or junk
 AGI_FLAG_HIGH = 500_000                # kept, but flagged
 HH_SIZE_MIN, HH_SIZE_MAX = 1, 12

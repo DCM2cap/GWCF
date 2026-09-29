@@ -1,10 +1,10 @@
 variable,level,n,rate
 student_status,Current college student,155,0.103
 student_status,Current high school senior,1531,0.217
-gpa_q,Q1 low,419,0.141
-gpa_q,Q2,522,0.18
-gpa_q,Q3,315,0.213
-gpa_q,Q4 high,411,0.304
+gpa_q,Q1 low,467,0.139
+gpa_q,Q2,474,0.186
+gpa_q,Q3,346,0.225
+gpa_q,Q4 high,402,0.294
 benefits_any,False,1431,0.195
 benefits_any,True,261,0.268
 hispanic_latino,No,1459,0.208

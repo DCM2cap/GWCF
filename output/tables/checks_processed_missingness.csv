@@ -36,7 +36,7 @@ n_awarded,0.0,0.0,0.0,0.0,0.0
 total_awarded,0.0,0.0,0.0,0.0,0.0
 any_award,0.0,0.0,0.0,0.0,0.0
 zip5,1.0,1.0,1.0,1.0,0.0
-gpa_clean,1.0,1.0,0.87,0.01,0.02
+gpa_clean,1.0,1.0,0.87,0.0,0.0
 gpa_flag,0.0,0.0,0.0,0.0,0.0
 adjusted_household_gross_income_clean,1.0,1.0,0.88,0.04,0.03
 adjusted_household_gross_income_flag,0.0,0.0,0.0,0.0,0.0
@@ -53,12 +53,16 @@ ap_courses_flag,0.0,0.0,0.0,0.0,0.0
 current_age_flag,0.0,0.0,0.0,0.0,0.0
 agi,1.0,1.0,0.88,0.04,0.03
 agi_flag,0.0,0.0,0.0,0.0,0.0
-gpa_c,1.0,1.0,0.87,0.01,0.02
+gpa_c,1.0,1.0,0.87,0.0,0.0
 high_school,1.0,1.0,0.87,0.0,0.0
 town,1.0,1.0,0.87,0.0,0.0
 state,1.0,1.0,0.87,0.0,0.0
 major_intended,1.0,1.0,0.87,0.0,0.0
 college_attending,0.93,0.9,0.92,0.79,0.8
+gpa_scale,1.0,1.0,0.87,0.0,0.0
+gpa_scale_flag,0.0,0.0,0.0,0.0,0.0
+gpa_100,1.0,1.0,0.87,0.0,0.0
+gpa_pct_school,1.0,1.0,0.88,0.1,0.2
 hs_senior,0.0,0.0,0.0,0.0,0.0
 benefits_any,0.0,0.0,0.0,0.0,0.0
 race_grouped,1.0,1.0,0.87,0.0,0.0

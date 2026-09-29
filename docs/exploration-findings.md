@@ -70,3 +70,14 @@ Geography acts at stage 1 (matching); income acts at stage 2 (selection). Both h
 1. Client questions #3 and #4 are now the priority for the AGI question, alongside #1 and #2 for geography.
 2. Redo the AGI curve with non-round bin edges (or a loess on log AGI) and a sensitivity check that drops exact-round-number reporters.
 3. Fund-level: for the 10 largest funds, award rate by AGI bin within the fund's own matched pool. If a few funds carry the whole income gradient, that points to fund rules; if it's diffuse, that points to committee norms.
+
+## 2026-09-29 — GPA normalization and whether it matters (`clean.py::normalize_gpa`, `explore_03` §7)
+
+The group proposed rescaling GPA to 100 (×25 on a 4-point scale, ×20 on a 5-point). The export doesn't record the scale, and school maxima run continuously from 4.0 to 7.0, so there is no 4-vs-5 partition to apply. Implemented instead: per-school inferred scale (`gpa_scale`), the resulting `gpa_100`, and a scale-free within-school percentile (`gpa_pct_school`). `GPA_MAX` raised 5.0 → 7.0 so Medway/St. Paul GPAs above 5 are kept (23 students recovered).
+
+- **The income effect is robust to the merit control.** HS seniors, identical n=1,276: AGI odds ratio per doubling = 0.748 (raw), 0.749 (`gpa_100`), 0.748 (percentile). GPA OR per SD ≈ 1.42–1.46 under all three. Nothing about Q2 depends on this choice.
+- **School comparisons are not robust.** Ranking schools by median `gpa_100` vs median raw GPA: Spearman 0.58 across 26 schools with ≥20 applicants. Shrewsbury (highest raw median, 4.5) drops to 74.7/100 because its max 5.2 implies a 6-point scale. Any Q3 statement about "which schools" must use `gpa_pct_school` or raw within-school rank, never `gpa_100`.
+- Earlier logit "+1 GPA ≈ 2× odds" is now 1.83× on the wider raw scale — another reason to quote per-SD or per-percentile effects rather than per-point.
+- School names: 16 free-text spelling variants merged via `crosswalks/school_names.csv` (Marianapolis ×5, St./Saint Paul, etc.). 127 distinct schools after; the 39 with ≥15 applicants cover 1,551 of 1,817 GPAs.
+
+Still a client question (#11): is GPA entered weighted or unweighted, and does the form say which? Until answered, `gpa_scale_flag` tells you which students' scale is inferred vs assumed.

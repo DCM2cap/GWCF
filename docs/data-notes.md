@@ -32,7 +32,11 @@ Files: `deidScholarship22.csv` … `deidScholarship26.csv`, 36 identical columns
 - Blanks are a single space `" "`, not empty — must be treated as NA on read.
 - Zip codes lost their leading zero (842/870 are 4 digits; MA zips start with 0). `zip5` is the padded version.
 - 6 exact-duplicate rows; 9 students have two general rows (mostly resubmissions; one collision).
-- GPA not comparable across schools: Medway HS reports on a 5+ scale (9 of 23 GPAs > 5); Algonquin 59% over 4.0 vs Wachusett 12%. Weighted/unweighted unknown per student. Use within-school rank/z-score or don't compare across schools.
+- GPA scale is not recorded and varies by school: school maxima run 4.00 (Notre Dame) → 4.4 (Wachusett) → 5.2 (Shrewsbury) → 5.9 (St. Paul) → 7.0 (Medway). Weighted/unweighted unknown per student. `clean.py` adds three columns (see `normalize_gpa`):
+  - `gpa_scale` / `gpa_scale_flag`: scale inferred per school from its max observed GPA (schools with ≥15 applicants; steps 4/5/6/7 in `config.py`). Small schools assumed 4.0 unless the student's own GPA exceeds it.
+  - `gpa_100`: `gpa_c / gpa_scale × 100`. Use as a per-student merit control; **do not rank schools with it** (Spearman 0.58 vs raw-GPA school ranking — Shrewsbury falls from 1st to mid-pack because its top applicant hit 5.2 and got a 6-point scale).
+  - `gpa_pct_school`: percentile among applicants from the same school (≥15). No scale assumption. Preferred for models.
+  - The income result is insensitive to the choice (AGI OR per doubling 0.75–0.78 under all three; `e03_gpa_measure_sensitivity.csv`).
 - Income: 41 ≤ 0, 16 in the hundreds (likely $K), 50 over $500K, 15 report SNAP/Medicaid with income > $150K; median reported ~$135K.
 - Household: 11 rows with members-in-college > household size; sizes of 0 and 52.
 - Scores: 2 SATs of 0, one ACT of 43, 19 students with 20+ AP courses (max 495).
