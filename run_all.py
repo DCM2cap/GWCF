@@ -25,7 +25,7 @@ class Tee(io.TextIOBase):
     def flush(self):
         for st in self.streams: st.flush()
 
-
+# Hi 
 def main(explore=True):
     (C.ROOT / "output").mkdir(exist_ok=True)
     with open(C.ROOT / "output" / "run.log", "w") as logf, contextlib.redirect_stdout(Tee(sys.stdout, logf)):
