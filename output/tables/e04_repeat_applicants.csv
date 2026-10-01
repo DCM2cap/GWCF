@@ -1,0 +1,5 @@
+year,prior_applicant,n,award_rate,had_prior_award,hs_senior
+2025,False,786,0.211,0.0,0.967
+2025,True,36,0.222,0.639,0.111
+2026,False,827,0.202,0.0,0.926
+2026,True,43,0.186,0.581,0.023
