@@ -45,7 +45,7 @@ ggplot(major_award_rate, aes(
   geom_col() +
   coord_flip() +
   labs(
-    title = "Scholarship Award Rate by Major",
+    title = "Scholarship Award Rate by Field of Study",
     x = "Field of study",
     y = "Percent Awarded"
   )
