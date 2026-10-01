@@ -26,6 +26,16 @@ KEY = ["year", "fake_first", "fake_last"]
 EXCLUDE_PROCESSES = ["Show the Debugger Trace Report"]   # platform test artifact, not a scholarship
 # fund-name suffixes to strip: a trailing year, or "- NEXT AWARD (IN) 2029" / "- AWARD AGAIN in 2027"
 FUND_SUFFIX_RE = r"\s*-?\s*((NEXT AWARD( IN)?|AWARD AGAIN IN)\s*)?(19|20)\d{2}\s*$"
+# cycle year carried by a process name. General rows lead with it ("2025 GWCF Scholarship Application");
+# named funds end with it ("Carrick Foundation Scholarship 2025"). A trailing year after NEXT AWARD /
+# AWARD AGAIN is the fund's NEXT cycle, not this row's cycle, so those rows keep the file year.
+GENERAL_YEAR_RE = r"^\s*((?:19|20)\d{2})\s+GWCF Scholarship Application"
+NAMED_YEAR_RE = r"((?:19|20)\d{2})\s*$"
+MULTI_YEAR_RE = r"NEXT AWARD|AWARD AGAIN"
+# when one student has two rows for the same fund in the same cycle, keep the row furthest along
+STATUS_RANK = ["Follow Up(s) Assigned", "Approved", "Closed", "Evaluations Closed", "Evaluations Assigned",
+               "Application Complete", "Application Submitted", "Denied", "Approval Draft"]
+EVAL_STATUSES = ["Evaluations Assigned", "Evaluations Closed"]   # 2026 only: sent to evaluators
 NUMERIC_COLS = [
     "amount_awarded", "gpa", "current_age", "your_sat_score", "your_act_score",
     "adjusted_household_gross_income", "family_household_size",
@@ -45,11 +55,17 @@ RENAMES = {  # CamelCase headers the generic cleaner can't split
 # ---- cleaning thresholds (judgment calls — each one is logged in CLEANING.md) -
 GPA_MIN, GPA_MAX = 0.0, 7.0            # exclusive lower bound; a few schools report on 6–7 point weighted scales
 # GPA scale is not recorded. Infer it per school from the max observed GPA among applicants:
+# winner follow-up field: one entry per award follow-up, joined with ";" ("Boston College; Boston College").
+# Office suffixes are payment addresses, not different colleges.
+COLLEGE_SUFFIX_RE = r"\s*[:,]\s*(Business Office|Office of .*)$"
+NOT_A_SCHOOL = ["Other", "Not Listed", "Not Listed Here"]   # dropdown placeholders: no school name was given
 GPA_SCHOOL_MIN_N = 15                  # schools with fewer applicants: no inferred scale, no within-school percentile
 GPA_SCALE_STEPS = [4.0, 5.0, 6.0, 7.0] # inferred scale = smallest step >= school max (within GPA_SCALE_TOL)
 GPA_SCALE_TOL = 0.05                   # a 4.03 is still "a 4.0 scale" (rounding, A+ bumps)
 AGI_MIN = 1_000                        # below this is "entered in thousands" or junk
+AGI_FLAG_LOW = 10_000                  # [AGI_MIN, this): kept, but flagged — could be real, monthly, or a typo
 AGI_FLAG_HIGH = 500_000                # kept, but flagged
+AGI_BENEFITS_CONFLICT = 150_000        # reports a means-tested benefit AND income above this: flagged only
 HH_SIZE_MIN, HH_SIZE_MAX = 1, 12
 SAT_MIN, SAT_MAX = 400, 1600
 ACT_MIN, ACT_MAX = 1, 36

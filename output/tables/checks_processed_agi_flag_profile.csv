@@ -1,0 +1,8 @@
+agi_flag,n,award_rate,benefits_any,worcester,hs_senior,mean_matched,agi_kept
+high_kept,46,0.109,0.022,0.065,0.978,6.891,46
+low_kept,27,0.222,0.481,0.296,1.0,8.407,27
+negative,1,0.0,0.0,0.0,0.0,2.0,0
+ok,1564,0.209,0.143,0.236,0.905,7.659,1564
+sub_1k,14,0.071,0.429,0.429,0.714,7.071,0
+zero_benefits,18,0.278,1.0,0.833,0.833,11.611,0
+zero_no_benefits,22,0.227,0.0,0.318,0.818,6.0,0

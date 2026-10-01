@@ -1,0 +1,5 @@
+agi_status,agi_low_income,n,award_rate,mean_matched
+AGI kept,False,1275,0.19,7.427
+AGI kept,True,362,0.265,8.436
+AGI set to NA,False,31,0.161,5.968
+AGI set to NA,True,24,0.25,10.708

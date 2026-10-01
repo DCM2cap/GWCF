@@ -1,5 +1,7 @@
 # GWCF exploration — findings log
 
+**Read the 2026-10-01 entry first.** The cleaning audit changed several descriptive numbers quoted in the two earlier entries (2024 student count, award rate by year, names across years, school counts for GPA). The earlier entries are left as written; the 10-01 entry has a table of what each number was and is. The income findings did not change.
+
 Companion to `data-notes.md`. Each entry: date, what was looked at, what it showed, and what it does NOT show. Scripts: `src/explore_01_income.py`, `src/explore_02_geography.py`; tables in `output/tables/e0*_*.csv`, figures in `output/figures/`.
 
 ## 2026-09-22 — first pass (Q2 income, Q1 non-recipients, geography)
@@ -81,3 +83,77 @@ The group proposed rescaling GPA to 100 (×25 on a 4-point scale, ×20 on a 5-po
 - School names: 16 free-text spelling variants merged via `crosswalks/school_names.csv` (Marianapolis ×5, St./Saint Paul, etc.). 127 distinct schools after; the 39 with ≥15 applicants cover 1,551 of 1,817 GPAs.
 
 Still a client question (#11): is GPA entered weighted or unweighted, and does the form say which? Until answered, `gpa_scale_flag` tells you which students' scale is inferred vs assumed.
+
+## 2026-10-01 — cleaning audit (`load.py`, `clean.py`, `checks.py`, `explore_04_cleaning_sensitivity.py`)
+
+Scope: every cleaning rule and every structural assumption in `data-notes.md` was rechecked against the raw files. New diagnostics are in `output/tables/checks_processed_*.csv`; the sensitivity of the income result to each choice is in `output/tables/e04_*.csv`. Rules and row counts: `CLEANING.md`.
+
+### What was wrong and is now fixed
+
+1. **The 2024 file contained 253 rows from other cycles.** 129 general applications named "2025 GWCF Scholarship Application", 123 rows of three funds labeled 2025, one 2023 award. Each is an identical copy of a row in its own year's file. They are now dropped in load. This was client question 9; the data answers it.
+2. **54 repeated student × fund rows** (resubmissions spawn a second set of matches). `n_matched` was overstated for 16 students, by up to 12.
+3. **College students were ranked inside their old high school.** They report a college GPA, so 123 college GPAs sat in high-school distributions and were divided by high-school weighted scales. GPA normalization now uses HS seniors only.
+4. **"Other" was treated as a school.** 24 seniors with no school named were ranked against each other.
+5. **`college_attending` was fragmented.** "Boston College; Boston College" counted as its own college. 201 distinct values → 148. Matters for client question 3 (where winners attend).
+6. **Two fund names were split.** "George W. Hanson … 2025- NEXT AWARD in 2029" kept its "2025"; "Charles Hugo" (2022) and "Charles & Louise Hugo" (2023+) were separate funds. 158 funds → 156.
+7. Spelling variants in `state` (3) and `town` (10) merged by crosswalk.
+
+### Earlier numbers this replaces
+
+| statement in earlier entries / notes | was | is |
+|---|---|---|
+| students in 2024 | 976 | 849 |
+| 2024 applicant fields | "87% blank, 128 students with data" | none; the 128 were 2025 applicants |
+| 2024 award dollars | $454K | $428K |
+| award rate by year | 30 / 32 / 24 / 21 / 20% | 24.0 / 26.7 / 21.1 / 21.2 / 20.1% |
+| names appearing in 2 and 3 years | 190 and 19 | 71 and 15 |
+| students with two general rows | 9 | 7 |
+| schools with a within-school GPA percentile | 39 (1,551 students) | 37 (1,249 HS seniors) |
+| school ranking, raw GPA vs `gpa_100` (Spearman) | 0.58 | 0.42 |
+| "Other" as most common high school | 109, a third untyped | 37 in 2025 (free text not exported that year), 72 in 2026 (all typed) |
+| AGI below $1,000 | 41 + 16 | 41 + 14 |
+
+The old award-rate series divided all awardees, including 45 / 42 / 47 per year who never filed a general application, by general applicants only. On a consistent basis the fall is from about 25% to about 21%, not from 30% to 20%, and the 2024 dip to "19%" was the duplicated students in the denominator.
+
+### What did not change: the income result
+
+| variant | n | AGI odds ratio per doubling | 95% CI |
+|---|---|---|---|
+| baseline (HS seniors, log AGI + GPA + matches + year) | 1,485 | 0.77 | 0.70–0.85 |
+| standard errors clustered by person | 1,485 | 0.77 | 0.70–0.85 |
+| drop collision and inconsistent resubmissions | 1,479 | 0.77 | 0.70–0.85 |
+| drop repeat applicants | 1,480 | 0.77 | 0.70–0.86 |
+| drop AGI above $500,000 | 1,440 | 0.77 | 0.70–0.86 |
+| drop benefits/income conflicts | 1,474 | 0.78 | 0.70–0.86 |
+| drop AGI reported as a round $10,000 | 1,126 | 0.79 | 0.71–0.88 |
+| GPA capped at 4.0 | 1,485 | 0.77 | 0.70–0.85 |
+| no GPA control | 1,485 | 0.82 | 0.74–0.90 |
+| **drop AGI $1,000–$9,999** | 1,458 | **0.71** | 0.63–0.80 |
+| schools with a GPA percentile only | 1,212 | 0.75 | 0.67–0.83 |
+| small schools / no school named only | 273 | 0.92 | 0.71–1.19 |
+
+- The direction and rough size hold under every choice. Quote 0.77 (all HS seniors); the 0.75 in the 09-29 entry is the 1,212-student subsample.
+- The one choice that moves it is 27 students reporting $1,000–$9,999. They win at 22%, about average, and on a log scale they sit as far from the median as a $10M household. Dropping them steepens the gradient to 0.71. A log-linear income term is the wrong shape at the bottom; the 09-29 finding that the rate is flat up to about $125K and then falls says the same thing. Next model should use a spline or bins, not log AGI.
+- Among the 273 seniors from small schools or with no school named, the income effect is weaker and not distinguishable from zero. They are matched to fewer funds (5.8 vs 8.7) and 10% are out of state. Underpowered, but worth knowing the result is carried by the 37 large schools.
+
+### Questions from the 10-01 list, answered
+
+- **Is 2026 a finished cycle?** Yes as far as the data shows. 120 of 124 funds have awarded; the other four have 26 match rows between them. 2025 had 11 funds with no award. The 2025-vs-2026 comparison is not distorted by an early export.
+- **Renewals?** Not material. Same name winning the same fund in consecutive years: 6 awards and $10,390 in 2026, 5 and $5,000 in 2025.
+- **The dropped AGIs?** 40 zeros, of whom 18 report a means-tested benefit. Their award rate (25%) matches kept students under $50K (27%). A need indicator that keeps them (`agi_low_income`) gives 26.4% vs 18.9%, against 26.5% vs 19.0% without them. Dropping them does not bias the gradient.
+- **Name stability?** 116 cross-year matches against 9 expected by chance. Of the 30 names in both 2025 and 2026, 28 keep the same high school and 28 are one year older. Stable.
+- **Repeat applicants treated as independent?** Only 79 student-years in 2025–26. Clustering changes nothing. They are a distinct group though: 60% had won before, nearly all are now college students.
+- **Mixed GPA reporting within school?** Present, and worse than expected. See `data-notes.md` § GPA: 14% of seniors report exactly 4.00, concentrated in eight schools where 28–76% of applicants report it.
+
+### New, not yet used
+
+- `eval_stage`: 351 match rows in 2026 sit at "Evaluations Assigned" with no award, three or four per fund across 103 funds. If that is a shortlist, 2026 has three observable stages (matched → evaluated → awarded) and the income question can be asked at each. 354 of 870 students reached evaluation or an award. Needs the client to confirm what the status means.
+- `n_matched` is dominated by a few broad funds whose reach changes by year (Halvey: 667 matches in 2026, none in 2025). A match to Halvey is a 1-in-667 chance. This strengthens the case for a match-level model with fund fixed effects before reporting "selection, not matching" to the client.
+- Out-of-state applicants (37) are matched to almost nothing and are 22 of the 53 zero-match students in 2026. Part of client question 1 is simply people outside the service area applying.
+
+### Still open (analysis, not cleaning)
+1. Match-level model with fund fixed effects, standard errors clustered by student.
+2. Income relative to household size (household size is usable; members-in-college is not until the client says whether applicants count themselves).
+3. Dollars conditional on winning, with and without Becker.
+4. Replace log AGI with a spline or bins.
+5. ACS income by zip: 2026 only, since 2025 has no zips.

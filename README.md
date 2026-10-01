@@ -17,10 +17,10 @@ Working thesis (not yet a conclusion): the award process is two stages with diff
 |---|---|
 | Files | `deidScholarship22.csv` … `26.csv`, one per application cycle, 36 identical columns |
 | Raw grain | one row per **student × process** — a student has one general-application row plus one row per named scholarship they were matched to |
-| Students per year | 718 / 724 / 976 / 822 / 870 (submitted applications, drafts removed) |
-| Applicant fields | populated for **2025–26 only**; 2022–23 have none, 2024 is 87% blank |
+| Students per year | 718 / 724 / 849 / 822 / 870 (submitted general applications; drafts and rows from other years' cycles removed) |
+| Applicant fields | populated for **2025–26 only**; 2022–24 have none |
 | Award flag | `amount_awarded` present — `request_status` is a workflow stage whose vocabulary changes by year |
-| Names | pseudonyms (`fake_first`, `fake_last`); not guaranteed unique or stable across years |
+| Names | pseudonyms (`fake_first`, `fake_last`); one known collision; stable across years as far as the data shows (unconfirmed by client) |
 
 Full structure, quirks, and caveats: `docs/data-notes.md`. Questions we have asked or need to ask the client: `docs/client-questions.md`.
 
@@ -35,14 +35,14 @@ python3 run_all.py
 
 **Data status:** `data/raw/` and `data/processed/` are **temporarily committed** so the group can clone and run immediately. They will be removed from the repo (and its history) before it goes public. Do not commit anything under `data/` — if `git status` shows changes there, leave them out of your commit.
 
-`run_all.py` runs load → checks → clean → checks → analysis, in about 20 seconds. Regenerates:
+`run_all.py` runs load → checks → clean → checks → analysis, in under a minute. Regenerates:
 
 - `data/processed/students_clean.csv`, `matches_clean.csv` — the analysis tables
 - `output/figures/*.png`, `output/tables/*.csv` — every figure and table
 - `output/run.log` — the full console output; read the `WARN` and `Invariants` lines
 - `CLEANING.md` — every cleaning rule with its threshold and rows affected
 
-The run stops if any invariant fails after cleaning. Expected first table: students 718 / 724 / 976 / 822 / 870.
+The run stops if any invariant fails after cleaning. Expected first table: students 718 / 724 / 849 / 822 / 870.
 
 Run one layer at a time:
 
@@ -54,6 +54,7 @@ python3 src/checks.py processed
 python3 src/explore_01_income.py
 python3 src/explore_02_geography.py
 python3 src/explore_03_agi_channel.py
+python3 src/explore_04_cleaning_sensitivity.py
 ```
 
 ## Layout
@@ -68,15 +69,17 @@ gwcf/
 │   ├── raw/                 the five CSVs; never modified; temporarily in repo (see Quick start)
 │   ├── interim/             output of load.py; never in repo
 │   └── processed/           output of clean.py — analysis reads ONLY this; temporarily in repo
-├── crosswalks/
-│   └── fund_names.csv       hand-edited: scholarship name changes across years
+├── crosswalks/              hand-edited name merges, one file per field
+│   ├── fund_names.csv       scholarship name changes across years
+│   ├── school_names.csv     free-text high school spellings
+│   ├── town_names.csv, state_names.csv, college_names.csv
 ├── docs/
 │   ├── data-notes.md        structure, quirks, caveats, open questions
 │   ├── exploration-findings.md   dated findings log
 │   └── client-questions.md  questions for GWCF, prioritized
 ├── output/
 │   ├── figures/             png
-│   ├── tables/              csv (checks_*, e01_*, e02_*)
+│   ├── tables/              csv (checks_* diagnostics, e01_* … e04_* analysis)
 │   └── run.log
 └── src/
     ├── config.py            every path and every threshold
@@ -86,19 +89,20 @@ gwcf/
     ├── plotstyle.py         chart chrome
     ├── explore_01_income.py     Q2 income, Q1 non-recipients
     ├── explore_02_geography.py  matching vs selection; Worcester vs elsewhere
-    └── explore_03_agi_channel.py  does income act at matching or at selection?
+    ├── explore_03_agi_channel.py  does income act at matching or at selection?
+    └── explore_04_cleaning_sensitivity.py  does any cleaning choice move the income result?
 ```
 
 ## Pipeline
 
-**`load.py` — mechanical.** Only operations with one right answer: blanks (a single space in the export) → NA; column names normalized; 6 exact duplicates and 4 junk rows dropped; numeric parsing; structural flags (`is_general`, `is_draft`, `awarded`). Splits into two tables:
+**`load.py` — mechanical.** Only operations with one right answer: blanks (a single space in the export) → NA; column names normalized; 6 exact duplicates and 4 junk rows dropped; 253 rows exported into the wrong year's file dropped (each is a copy of a row in its own year's file); numeric parsing; structural flags (`is_general`, `is_draft`, `awarded`). Splits into two tables:
 
 - `students` — one row per student-year from the general-application row, drafts removed, one row kept per name (most complete), with `n_matched`, `n_awarded`, `total_awarded`, `any_award` rolled up from matches.
-- `matches` — one row per (student, named scholarship) with statuses, `awarded`, `amount_awarded`.
+- `matches` — one row per (student, named scholarship, cycle) with statuses, `awarded`, `amount_awarded`. Repeated rows for the same student and fund are collapsed to one.
 
-**`checks.py` — read-only.** Invariants: students unique on key, `n_awarded ≤ n_matched`, dollars reconcile between tables, award flag ↔ amount present, winners have follow-up fields, zip is 5 digits, household consistency. Diagnostics: grain, missingness by year, status vocabulary, awards by year, numeric ranges, categorical drift, year-in-name vs file year, orphan rows. Runs after load and again after clean.
+**`checks.py` — read-only.** Invariants: students unique on key, matches unique on student × fund × cycle, no row filed under the wrong year, no applicant fields before 2025, `n_awarded ≤ n_matched`, dollars reconcile between tables, award flag ↔ amount present, winners have follow-up fields, zip is 5 digits, household consistency, only HS seniors at named schools get a within-school GPA percentile. Diagnostics: grain, missingness by year, status vocabulary, awards by year (two populations kept apart), numeric ranges, categorical drift, year-in-name vs file year, awards with no general application, name overlap across years vs chance, repeat awards, whether the latest cycle is finished, who each AGI flag removed, GPA by school. Runs after load and again after clean.
 
-**`clean.py` — judgment calls.** Every threshold is in `config.py`; every rule is logged. Reported columns are never overwritten. Current rules: zero-pad zips; GPA outside (0, 5] → NA; AGI < $1K → NA, > $500K flagged and kept; household size outside [1, 12] → NA; members-in-college > household → NA; SAT/ACT/AP ranges; age flagged only; "Other" dropdowns coalesced with their free-text twins (`high_school`, `town`, `state`, `major_intended`, `college_attending`); `benefits_any`; `race_grouped`; fund key with year and "NEXT AWARD" suffixes stripped and crosswalk applied.
+**`clean.py` — judgment calls.** Every threshold is in `config.py`; every rule is logged. Reported columns are never overwritten. Current rules: zero-pad zips; GPA outside (0, 7] → NA; AGI < $1K → NA with the reason in `agi_flag`, $1K–$10K and > $500K flagged and kept; household size outside [1, 12] → NA; members-in-college > household → NA; SAT/ACT/AP ranges; age flagged only; "Other" dropdowns coalesced with their free-text twins and spelling variants merged by crosswalk (`high_school`, `town`, `state`, `major_intended`); `college_attending` split, de-duplicated; GPA scale and within-school percentile from HS seniors at named schools only; `benefits_any`; `race_grouped`; identity flags (`id_collision`, `general_rows_differ`) and cross-year links (`prior_applicant`, `prior_award`); fund key with year and "NEXT AWARD" suffixes stripped and crosswalk applied. `CLEANING.md` has every rule with its row count; `docs/data-notes.md` says why each exists.
 
 **`explore_*.py` — analysis.** Read `data/processed/` only. Write to `output/`. One script per question.
 
@@ -106,9 +110,9 @@ gwcf/
 
 They are the same data at two different grains. Pick the table by what a row should mean.
 
-**`students_clean.csv` — one row per student per year (4,110 rows).** Who applied. Everything the student wrote on their application (GPA, income, school, town, demographics, with cleaned versions and flags) plus a summary of what happened to them: `n_matched` (funds they were considered for), `n_awarded` (funds that paid), `total_awarded` (dollars), `any_award` (yes/no). Use this for anything about **people**: share of low-income applicants who got money, who applies and gets nothing, the logit.
+**`students_clean.csv` — one row per student per year (3,983 rows).** Who applied. Everything the student wrote on their application (GPA, income, school, town, demographics, with cleaned versions and flags) plus a summary of what happened to them: `n_matched` (funds they were considered for), `n_awarded` (funds that paid), `total_awarded` (dollars), `any_award` (yes/no). Use this for anything about **people**: share of low-income applicants who got money, who applies and gets nothing, the logit.
 
-**`matches_clean.csv` — one row per student × scholarship (26,709 rows).** Which funds each student was considered for. Only the student's name, the `fund`, workflow statuses, and whether that specific fund paid that student and how much. No demographics — join to `students_clean` on `(year, fake_first, fake_last)` when you need them. Use this for anything about **funds**: which scholarships select on need, how many students a fund considers, dollars per fund per year.
+**`matches_clean.csv` — one row per student × scholarship (26,527 rows).** Which funds each student was considered for. Only the student's name, the `fund`, workflow statuses, and whether that specific fund paid that student and how much. No demographics — join to `students_clean` on `(year, fake_first, fake_last)` when you need them. Use this for anything about **funds**: which scholarships select on need, how many students a fund considers, dollars per fund per year.
 
 How they relate: `students.n_matched` is the count of that student's rows in `matches`; `students.total_awarded` is the sum of their `amount_awarded` in `matches`. An invariant in `checks.py` verifies this every run.
 
@@ -122,8 +126,13 @@ Why two tables: in the raw export the demographics were copied onto every match 
 |---|---|
 | `year`, `fake_first`, `fake_last` | key (not strictly unique — one known collision) |
 | `n_matched`, `n_awarded`, `total_awarded`, `any_award` | outcomes rolled up from matches |
-| `agi`, `agi_flag` | cleaned AGI and why it was changed (`ok`, `below_range`, `high_kept`, `missing`) |
+| `agi`, `agi_flag` | cleaned AGI and why it was changed or flagged (`ok`, `low_kept`, `high_kept`, `zero_benefits`, `zero_no_benefits`, `sub_1k`, `negative`) |
+| `agi_low_income` | reports a means-tested benefit or AGI under $50K; defined even where `agi` is NA |
 | `gpa_c`, `gpa_flag` | cleaned GPA; **not comparable across schools** (weighting differs) |
+| `gpa_pct_school`, `gpa_100`, `gpa_scale`, `gpa_scale_flag` | within-school percentile (HS seniors, 37 schools; use this in models) and the inferred-scale version (do not compare schools with it) |
+| `id_collision`, `general_rows_differ`, `n_general_rows` | two people on one pseudonym; resubmission with different answers |
+| `person_years`, `prior_applicant`, `prior_award` | same pseudonym in other cycles; cluster on name in pooled models |
+| `college_attending`, `college_attending_flag` | winners only; de-duplicated from the ";"-joined follow-up field |
 | `zip5`, `high_school`, `town`, `state` | cleaned location fields |
 | `hs_senior`, `benefits_any`, `worcester`, `race_grouped` | derived categoricals |
 | `agi_bin`, `match_bin` | standard bins used in every table |
@@ -134,8 +143,11 @@ Why two tables: in the raw export the demographics were copied onto every match 
 | column | meaning |
 |---|---|
 | `year`, `fake_first`, `fake_last` | join key to `students_clean` |
-| `fund` | stable fund name across years (158 funds) |
+| `fund` | stable fund name across years (156 funds) |
 | `awarded`, `amount_awarded` | outcome for this student at this fund |
+| `award_zero` | awarded with an amount of $0 (4 rows) |
+| `eval_stage` | 2026 only: status "Evaluations Assigned", no award — possibly a shortlist |
+| `has_general_app` | False for 2022–24 awards made outside the general application (never in `students`) |
 | `multi_year_fund` | fund's name says it does not award every cycle |
 | `cycle_year_in_name` | year embedded in the process name; not always the file year |
 | `request_status`, `submission_status` | workflow fields, kept for reference |
@@ -153,6 +165,7 @@ Why two tables: in the raw export the demographics were copied onto every match 
 ## Status
 
 - Pipeline runs end to end; all invariants hold.
+- Cleaning audit done 2026-10-01: rows from other years removed from the 2024 file, repeated match rows collapsed, GPA normalization restricted to HS seniors, AGI drops itemized. The income result is unchanged (odds ratio 0.77 per doubling of AGI, 0.70–0.85). Several descriptive numbers changed; the table of old vs new is in `docs/exploration-findings.md`.
 - First exploration pass done (Q1, Q2, geography). See `docs/exploration-findings.md`.
 - Waiting on client for fund eligibility criteria, award multi-year status, pseudonym stability, and an applicant ID. See `docs/client-questions.md`.
 - Data is temporarily committed for team setup; to be purged from history before the repo goes public.
