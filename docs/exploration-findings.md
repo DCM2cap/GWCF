@@ -157,3 +157,13 @@ The old award-rate series divided all awardees, including 45 / 42 / 47 per year 
 3. Dollars conditional on winning, with and without Becker.
 4. Replace log AGI with a spline or bins.
 5. ACS income by zip: 2026 only, since 2025 has no zips.
+
+## 2026-10-06 — figure audit (`docs/figure-rationale.md`)
+
+Every figure was re-derived and its title checked against its own data. Full reasoning per figure, and the change log, is in `figure-rationale.md`. Findings that changed or sharpened:
+
+- **The income effect at selection is concentrated among well-matched students.** With 50K bins centred on round numbers (so AGI heaps fall mid-bin) and 95% intervals: students with 8+ matches win at ~40–44% below $125K and 16–19% above $175K; students with 1–7 matches win at 5–16% at every income with no clear slope. Earlier wording ("holding matches fixed, the gradient persists") was true on average but hid this. Unresolved: need weighed only once a student is competitive, or simply no room for a gradient at low rates.
+- **No individual fund is shown to select on need.** Permutation bands (random winners drawn from each fund's own pool): only 3 of 31 funds fall outside, all small. Mary T. Cocaine (0.56) is inside its band, so the 09-22 "most need-selective" note is withdrawn. But 25 of 31 funds have winners poorer than their pool (sign test p = 0.001). The tilt is diffuse across committees, which leans toward shared norms or rubric over a few funds with income rules (09-29 next step 3). Funds share students, so the sign test overstates independence somewhat.
+- **The cross-year decline in award rate by match count was mostly mechanical.** Median matches went 4 → 5 → 7 → 8 → 7 with winners flat at 172–193, so fixed match-count bins lose rate by construction. Ranked within year (≥1 match): top fifth 52–56% (2022–23) → 37–40% (2024–26); middle fifth 24–28% → 19–21%; others roughly flat. The real change is that the best-matched students win less often. Candidate causes: broad low-odds funds (Halvey, Thomson, Jensen) adding matches mostly to already well-matched students; fewer, larger awards from 2025.
+- **Town outliers:** only Dudley (12/27) is off the town line beyond chance (two-sided binomial, Bonferroni over 20 towns). Douglas (10/23) misses the cutoff narrowly; Spencer is not close. The 09-22 entry treated all three as outliers. Town r = 0.49 with or without Worcester, so "rises with matches," not "entirely" or "mostly."
+- **Do not report a $150K threshold** (repeating 09-29). The award rate is flat to about $125K and declines steadily after. The old five-bin and within-match figures both drew the cliff; both are replaced.

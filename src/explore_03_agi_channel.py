@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import config as C
-from plotstyle import apply_style, pct_axis
+from plotstyle import apply_style, pct_axis, wilson, income_bins
 
 pd.set_option("display.width", 200); pd.set_option("display.max_rows", 200)
 apply_style()
@@ -113,19 +113,31 @@ def main():
     print(f"\nschool ranking by median raw GPA vs median gpa_100: Spearman = {rho:.2f}  (n = {len(g)} schools)")
     T("school_gpa_medians", g.sort_index().sort_values("median_gpa", ascending=False, kind="stable").round(2))
 
-    # ---- figure: award rate by AGI, one line per match stratum -----------------------
+    # ---- figure: award rate by AGI within two match bands, with intervals ----------------
+    # Was: five match strata on the five round-edged AGI bins, a $150K line, no intervals.
+    # Three of the five lines were 13–50-student cells drawn with the same weight as 120-student
+    # ones, and the $150K threshold is not in the data (see e03 §4). Now: two bands (1–7 vs 8+,
+    # zero-match excluded as 0% by construction), 50K bins centred on round numbers, Wilson 95%.
+    # Caveat this cannot remove: a match to a 667-student fund counts the same as one to a
+    # 6-student fund. The fund-fixed-effects match-level model is the real test.
+    d = s[s.n_matched > 0].copy()
+    d["b"], xmed = income_bins(d.agi, C.AGI_EDGES_50K)
+    d["band"] = np.where(d.n_matched >= C.HIGH_MATCH, f"{C.HIGH_MATCH}+ matches", f"1–{C.HIGH_MATCH - 1} matches")
+    g = d.groupby(["band", "b"], observed=True).agg(n=("y", "size"), k=("y", "sum"), x=("agi", "median"))
+    g["rate"] = g.k / g.n; g["lo"], g["hi"] = wilson(g.k, g.n)
+    T("rate_by_agi_two_bands", g.round(3)); print("\n=== figure table: two match bands ===\n", g.round(3))
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    x = np.arange(len(C.AGI_LABELS))
-    show = [b for b in C.MATCH_LABELS if (cnt[b] >= C.SMALL_CELL).all() and pooled[b] > 0]
-    colors = plt.cm.Blues(np.linspace(.45, .95, len(show)))
-    for b, col in zip(show, colors):
-        ax.plot(x, rate[b].values, marker="o", color=col, label=f"{b} matches")
-    ax.axvline(x=2.5, color=C.C2, linestyle=":", linewidth=1)
-    ax.text(2.55, ax.get_ylim()[1] * .97, "$150K", color=C.C2, fontsize=8, va="top")
-    ax.set_xticks(x, C.AGI_LABELS); pct_axis(ax)
-    ax.set_xlabel("reported adjusted household gross income"); ax.set_ylabel("share receiving any award")
-    ax.set_title("Holding the number of matches fixed, award rate still drops above $150K\n"
-                 "(2025–26; income affects selection, not matching)")
+    for band, col in [(f"1–{C.HIGH_MATCH - 1} matches", plt.cm.Blues(.5)), (f"{C.HIGH_MATCH}+ matches", plt.cm.Blues(.95))]:
+        sub = g.loc[band]; xk = sub.x / 1e3
+        ax.fill_between(xk, sub.lo, sub.hi, color=col, alpha=.15, linewidth=0)
+        ax.plot(xk, sub.rate, marker="o", color=col, linewidth=2,
+                label=f"{band}  (n = {int(sub.n.sum())})")
+    pct_axis(ax); ax.set_ylim(0, .6)
+    ax.set_xlabel("reported AGI, $K (bin median; 50K bins centred on round numbers)")
+    ax.set_ylabel("share receiving any award")
+    ax.set_title("With 8+ matches, award rate falls from about 40% to under 20% as income rises.\n"
+                 "With fewer matches it is low at every income.  (2025–26; shading = 95%)",
+                 fontsize=9.5)
     ax.legend(loc="upper right", fontsize=8)
     fig.tight_layout(); fig.savefig(C.FIG_DIR / "e03_rate_by_agi_within_matches.png", dpi=160); plt.close(fig)
     print("\nexplore_03 done")

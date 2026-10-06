@@ -78,6 +78,10 @@ DEMOGRAPHIC_YEARS = [2025, 2026]       # only years with applicant fields popula
 AGI_BINS = [0, 50e3, 100e3, 150e3, 250e3, float("inf")]
 AGI_LABELS = ["<50K", "50–100K", "100–150K", "150–250K", "250K+"]
 MATCH_BINS = [-1, 0, 2, 4, 7, 10, 100]
+# Figure bins: edges halfway between round numbers so heaped AGIs land mid-bin (see plotstyle.income_bins).
+AGI_EDGES_25K = [0, 37_500] + [62_500 + 25_000 * i for i in range(9)] + [312_500, float("inf")]
+AGI_EDGES_50K = [0] + [25_000 + 50_000 * i for i in range(6)] + [float("inf")]
+HIGH_MATCH = 8                         # "many matches" band in the within-match figure (8+ vs 1–7)
 MATCH_LABELS = ["0", "1–2", "3–4", "5–7", "8–10", "11+"]
 
 # ---- chart palette (validated default; swap for a brand palette if needed) ----

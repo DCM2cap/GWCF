@@ -57,18 +57,45 @@ def main():
     t = t[t.applicants >= C.SMALL_CELL * 4].sort_index().sort_values("applicants", ascending=False, kind="stable")
     print(t.head(20)); T("town_table", t)
 
-    # figure: award rate vs mean matches, one dot per town
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    ax.scatter(t.mean_matched, t.award_rate, s=12 + t.applicants / 4, color=C.C1, alpha=.75,
-               edgecolor=C.SURFACE, linewidth=.8)
-    label = pd.concat([t.nlargest(8, "applicants"), t.nlargest(3, "award_rate")]).drop_duplicates()
+    # figure: award rate vs mean matches, one dot per town.
+    # Outliers are chosen by a test, not by rank: picking the top 3 award rates selects on the
+    # outcome, and the smallest towns are the ones that land at the extremes by chance. Each town
+    # is tested against the applicant-weighted line (binomial tail, two-sided), Bonferroni across towns.
+    from scipy.stats import binom
+    t = t.copy(); t["k"] = s.groupby("town").any_award.sum().reindex(t.index)  # exact counts, not rounded rates
+    slope, icpt = np.polyfit(t.mean_matched, t.k / t.applicants, 1, w=t.applicants)
+    t["expected"] = (icpt + slope * t.mean_matched).clip(.01, .99)
+    hi_p = binom.sf(t.k - 1, t.applicants, t.expected); lo_p = binom.cdf(t.k, t.applicants, t.expected)
+    t["p_two_sided"] = np.minimum(1, 2 * np.minimum(hi_p, lo_p)); alpha = .05 / len(t)
+    t["outlier"] = t.p_two_sided < alpha
+    r = np.corrcoef(t.mean_matched, t.k / t.applicants)[0, 1]
+    print(f"\ntown fit: +{slope:.3f} award rate per mean match; r = {r:.2f}; "
+          f"outliers at Bonferroni {alpha:.4f}: {t.index[t.outlier].tolist()}")
+    T("town_outlier_test", t[["applicants", "k", "mean_matched", "expected", "p_two_sided", "outlier"]].round(4))
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.3))
+    xs = np.linspace(t.mean_matched.min(), t.mean_matched.max(), 50)
+    ax.plot(xs, icpt + slope * xs, color=C.AXIS, linestyle="--", linewidth=1.2, label="applicant-weighted fit")
+    ax.scatter(t.mean_matched[~t.outlier], t.award_rate[~t.outlier], s=12 + t.applicants[~t.outlier] / 4,
+               color=C.C1, alpha=.75, edgecolor=C.SURFACE, linewidth=.8)
+    ax.scatter(t.mean_matched[t.outlier], t.award_rate[t.outlier], s=12 + t.applicants[t.outlier] / 4,
+               facecolor=C.SURFACE, edgecolor=C.C1, linewidth=1.6, label="off the line beyond chance")
+    # Towns off the line at p < .05 but not after correction are labeled in grey with their counts:
+    # visible dots left unlabeled invite the question, and the honest answer is "probably chance".
+    t["near"] = (t.p_two_sided < .05) & ~t.outlier
+    label = pd.concat([t.nlargest(8, "applicants"), t[t.outlier | t.near]])
+    label = label[~label.index.duplicated()]
     for name, row in label.iterrows():
-        ax.annotate(name, (row.mean_matched, row.award_rate), xytext=(6, 2), textcoords="offset points",
-                    fontsize=8, color=C.INK)
+        flagged = row.outlier or row.near
+        txt = f"{name} ({int(row.k)}/{row.applicants})" if flagged else name
+        if row.near: txt += ": not beyond chance"
+        ax.annotate(txt, (row.mean_matched, row.award_rate), xytext=(-7, -1) if row.near else (6, 2), ha="right" if row.near else "left",
+                    textcoords="offset points", fontsize=8 if not row.near else 7, color=C.MUTED if row.near else C.INK)
     pct_axis(ax); ax.set_xlabel("mean number of funds a student from this town is matched to")
-    ax.set_ylabel("share receiving any award")
-    ax.set_title("Town award rate mostly tracks how many funds its students are matched to\n"
-                 f"(towns with ≥{C.SMALL_CELL * 4} applicants; marker size = applicants)")
+    ax.set_ylabel("share receiving any award"); ax.legend(loc="lower right", fontsize=8)
+    ax.set_title("Town award rate rises with how many funds its students are matched to\n"
+                 f"(2025–26; towns with ≥{C.SMALL_CELL * 4} applicants; size = applicants; r = {r:.2f};\n"
+                 f"outlier = two-sided binomial vs the line, Bonferroni over {len(t)} towns)", fontsize=9.5)
     fig.tight_layout(); fig.savefig(C.FIG_DIR / "e02_town_matches_vs_rate.png", dpi=160); plt.close(fig)
     print("\nexplore_02 done")
 
