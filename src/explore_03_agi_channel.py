@@ -113,6 +113,37 @@ def main():
     print(f"\nschool ranking by median raw GPA vs median gpa_100: Spearman = {rho:.2f}  (n = {len(g)} schools)")
     T("school_gpa_medians", g.sort_index().sort_values("median_gpa", ascending=False, kind="stable").round(2))
 
+    # ---- 8. are the figure's choices driving it? (added 2026-10-08) ----------------------
+    # HIGH_MATCH = 8 and the bin edges were picked by judgment after seeing earlier output, so
+    # test them: (a) sweep the match cutoff and fit award ~ log2(AGI) within each band;
+    # (b) test whether the two bands' slopes actually differ (interaction); (c) redraw the
+    # high band with other bin widths and offsets and check the shape survives.
+    import statsmodels.formula.api as smf
+    print("\n=== 8a. match cutoff sweep: OR per doubling of AGI within each band ===")
+    d = s[s.n_matched > 0].copy(); d["l2"] = np.log2(d.agi)
+    rows = []
+    for k in range(4, 13):
+        for band, sub in (("below", d[d.n_matched < k]), ("at_or_above", d[d.n_matched >= k])):
+            fit = smf.logit("y ~ l2", sub).fit(disp=0); lo_, hi_ = np.exp(fit.conf_int().loc["l2"])
+            rows.append({"cutoff": k, "band": band, "n": len(sub), "or_per_doubling": np.exp(fit.params.l2),
+                         "ci_low": lo_, "ci_high": hi_, "p": fit.pvalues.l2})
+    t = pd.DataFrame(rows).set_index(["cutoff", "band"]).round(3); print(t); T("cutoff_sweep", t)
+    d["hi"] = (d.n_matched >= C.HIGH_MATCH).astype(int)
+    fit = smf.logit("y ~ l2 * hi", d).fit(disp=0)
+    print(f"\n=== 8b. do the bands' slopes differ? (cutoff {C.HIGH_MATCH}) interaction OR = "
+          f"{np.exp(fit.params['l2:hi']):.2f}, p = {fit.pvalues['l2:hi']:.3f} ===")
+    print("\n=== 8c. high band, other bin widths and offsets (bins with >= 20 students) ===")
+    hb = d[d.hi == 1]; rows = []
+    for w in (20e3, 25e3, 30e3, 40e3, 50e3, 60e3):
+        for centred in (False, True):
+            e = sorted({0.0, *np.arange(w / 2 if centred else w, 400e3, w), float("inf")})
+            g = hb.groupby(pd.cut(hb.agi, e, right=False), observed=True).y.agg(["size", "mean"])
+            g = g[g["size"] >= 20]
+            rows.append({"width_k": int(w / 1e3), "edges": "centred" if centred else "round",
+                         "bins": len(g), "first_bin_rate": g["mean"].iloc[0], "last_bin_rate": g["mean"].iloc[-1],
+                         "rates": " ".join(f"{v:.2f}" for v in g["mean"])})
+    t = pd.DataFrame(rows).set_index(["width_k", "edges"]).round(3); print(t.to_string()); T("bin_sweep_high_band", t)
+
     # ---- figure: award rate by AGI within two match bands, with intervals ----------------
     # Was: five match strata on the five round-edged AGI bins, a $150K line, no intervals.
     # Three of the five lines were 13–50-student cells drawn with the same weight as 120-student

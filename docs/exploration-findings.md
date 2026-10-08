@@ -167,3 +167,12 @@ Every figure was re-derived and its title checked against its own data. Full rea
 - **The cross-year decline in award rate by match count was mostly mechanical.** Median matches went 4 → 5 → 7 → 8 → 7 with winners flat at 172–193, so fixed match-count bins lose rate by construction. Ranked within year (≥1 match): top fifth 52–56% (2022–23) → 37–40% (2024–26); middle fifth 24–28% → 19–21%; others roughly flat. The real change is that the best-matched students win less often. Candidate causes: broad low-odds funds (Halvey, Thomson, Jensen) adding matches mostly to already well-matched students; fewer, larger awards from 2025.
 - **Town outliers:** only Dudley (12/27) is off the town line beyond chance (two-sided binomial, Bonferroni over 20 towns). Douglas (10/23) misses the cutoff narrowly; Spencer is not close. The 09-22 entry treated all three as outliers. Town r = 0.49 with or without Worcester, so "rises with matches," not "entirely" or "mostly."
 - **Do not report a $150K threshold** (repeating 09-29). The award rate is flat to about $125K and declines steadily after. The old five-bin and within-match figures both drew the cliff; both are replaced.
+
+## 2026-10-08 — are the figure choices driving the income result? (`explore_03` §8)
+
+The income bins and the 8-match cutoff in the within-match figure were judgment calls made on 10-06, the cutoff after seeing the older chart. Tested here. Tables `e03_cutoff_sweep.csv`, `e03_bin_sweep_high_band.csv`.
+
+- **Bins don't matter.** High-match band at widths 20K–60K, round or centred edges: always 40–49% in the lowest income bin, 16–17% in the highest.
+- **The upper-band effect doesn't depend on the cutoff.** Award ~ log2(AGI) within band, cutoff anywhere from 4 to 12: odds ratio per doubling 0.75–0.77 for the upper band, p < 0.005 every time. Same as the full-sample model (0.77).
+- **"Flat below 8 matches" is withdrawn.** Lower band: 0.92 at cutoff 8 (CI 0.78–1.08), but 0.85–0.88 and significant at cutoffs 10–12. Bin-free, 1–7 matches: 14% under $125K, 16% at $125–175K, 9% above $175K. Interaction test (slope differs by band, cutoff 8): OR 0.84, p = 0.078.
+- Corrected wording for the 10-06 entry's first bullet: the gradient is **clearest** among well-matched students. Whether it is genuinely weaker below that, or just harder to see at award rates near 10%, is not established. On the odds scale the two bands are not distinguishable at conventional levels.
