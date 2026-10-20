@@ -233,7 +233,9 @@ def diagnostics(raw, students, matches, tag=""):
             # many AP courses but a GPA at or under 4.0: would be above 4.0 if reported weighted
             "ap5plus_gpa_3.7_to_4": g.apply(lambda x: int(((x.gpa_c >= 3.7) & (x.gpa_c <= 4.0) & (x.ap_courses_clean >= 5)).sum())),
         })
-        t = t[t.n >= C.GPA_SCHOOL_MIN_N].sort_values("share_above_4", ascending=False).round(2)
+        # ties (e.g. 8/15 and 32/60) -> by school name, so the order is the same on every machine
+        t = (t[t.n >= C.GPA_SCHOOL_MIN_N].sort_index()
+             .sort_values("share_above_4", ascending=False, kind="stable").round(2))
         t["ap5plus_gpa_3.7_to_4"] = t["ap5plus_gpa_3.7_to_4"].where(t["ap5plus_gpa_3.7_to_4"] >= C.SMALL_CELL)  # small-cell guard
         print(t); out("gpa_by_school", t)
         mixed = t[(t.share_above_4 > 0.05) & (t.share_above_4 < 0.95)]
