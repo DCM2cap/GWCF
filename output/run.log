@@ -171,7 +171,7 @@ year_a year_b
 2024   2025              25                0.96
        2026              12                1.01
 2025   2026              30                0.98
-  WARN 116 cross-year name matches vs 9 expected by chance: pseudonyms look stable (~7% of matches may be coincidences) â€” still unconfirmed by client
+  WARN 116 cross-year name matches vs 9 expected by chance: pseudonyms look stable (~7% of matches may be coincidences) — still unconfirmed by client
 
 ======== Invariants ============================================================
   all invariants hold
@@ -390,7 +390,7 @@ year_a year_b
 2024   2025              25                0.96
        2026              12                1.01
 2025   2026              30                0.98
-  WARN 116 cross-year name matches vs 9 expected by chance: pseudonyms look stable (~7% of matches may be coincidences) â€” still unconfirmed by client
+  WARN 116 cross-year name matches vs 9 expected by chance: pseudonyms look stable (~7% of matches may be coincidences) — still unconfirmed by client
   2025->2026 repeats agree on: {'high_school': '28/30', 'town': '30/30', 'gender': '30/30'}; exactly one year older: 28/30
 
 ======== Repeat awards: same name wins the same fund in consecutive cycles =====
@@ -421,7 +421,7 @@ ok                1564       0.209         0.143      0.236      0.905         7
 sub_1k              14       0.071         0.429      0.429      0.714         7.071         0
 zero_benefits       18       0.278         1.000      0.833      0.833        11.611         0
 zero_no_benefits    22       0.227         0.000      0.318      0.818         6.000         0
-  reference â€” AGI kept and below $50,000: n=252, award rate 0.270, benefits 0.504
+  reference — AGI kept and below $50,000: n=252, award rate 0.270, benefits 0.504
 
 ======== GPA by high school (HS seniors, schools with enough applicants): one scale per school? =
                                                      n   p10  median   p90   max  share_above_4  share_exactly_4  inferred_scale  ap5plus_gpa_3.7_to_4
@@ -435,12 +435,12 @@ Grafton Memorial High School                        37  3.22    4.18  4.55  4.61
 St. John's High School                              34  3.24    4.10  4.53  4.69           0.59             0.00             5.0                   NaN
 Oxford High School                                  19  3.46    4.09  4.79  4.81           0.58             0.00             5.0                   NaN
 Northbridge High School                             20  3.38    4.08  4.45  4.57           0.55             0.00             5.0                   NaN
-University Park Campus School                       15  3.52    4.01  4.80  4.80           0.53             0.07             5.0                   NaN
 South High Community School                         60  3.38    4.12  4.81  4.97           0.53             0.03             5.0                   NaN
+University Park Campus School                       15  3.52    4.01  4.80  4.80           0.53             0.07             5.0                   NaN
 Oakmont Regional High School                        34  3.68    4.04  4.48  4.65           0.53             0.00             5.0                   NaN
 Tahanto Regional High School                        17  3.65    4.07  4.26  4.41           0.53             0.06             5.0                   NaN
-Nashoba Regional High School                        20  3.60    4.00  4.74  4.87           0.50             0.00             5.0                   NaN
 Medway High School                                  18  3.63    4.86  6.69  6.96           0.50             0.00             7.0                   5.0
+Nashoba Regional High School                        20  3.60    4.00  4.74  4.87           0.50             0.00             5.0                   NaN
 Tantasqua Regional High School                      20  3.06    4.03  4.62  4.76           0.50             0.00             5.0                   NaN
 Burncoat High School                                47  2.98    3.95  4.70  4.95           0.47             0.02             5.0                   NaN
 Milford High School                                 20  3.40    4.00  4.61  4.97           0.45             0.10             5.0                   NaN
@@ -463,8 +463,8 @@ Narraganset Regional High School                    24  3.86    4.00  4.07  4.41
 Nipmuc Regional Middle/High School                  25  3.74    4.00  4.00  4.55           0.08             0.76             5.0                  10.0
 Leominster High School                              54  3.25    3.82  4.00  5.00           0.07             0.04             5.0                  10.0
 Notre Dame Academy                                  19  3.23    3.80  3.97  4.00           0.00             0.11             4.0                   9.0
-  WARN 8 schools have a quarter or more of applicants at exactly 4.00 (138 students) â€” GPA cannot rank students there
-  WARN 36 of 37 schools have students on both sides of 4.0; in 8 schools the inferred scale rests on under 20% of applicants (307 students) â€” gpa_100 is unreliable there; use gpa_pct_school
+  WARN 8 schools have a quarter or more of applicants at exactly 4.00 (138 students) — GPA cannot rank students there
+  WARN 36 of 37 schools have students on both sides of 4.0; in 8 schools the inferred scale rests on under 20% of applicants (307 students) — gpa_100 is unreliable there; use gpa_pct_school
 
 ======== Household: does 'members in college' include the applicant? ===========
 household_members_currently_in_college  0.0  1.0  2.0  3.0  4.0
@@ -472,7 +472,7 @@ student_status
 Current college student                   2  111   34    6    2
 Current high school senior              231  897  325   65   13
 I'm not currently a student               1    4    1    0    0
-  WARN HS seniors answer both 0 and 1 for the same situation â€” do not use this field to adjust need until the client says how the question is worded
+  WARN HS seniors answer both 0 and 1 for the same situation — do not use this field to adjust need until the client says how the question is worded
 
 ======== Invariants ============================================================
   all invariants hold
@@ -492,14 +492,14 @@ year any_award
                   n  awarded  dollars   rate  share_applicants  share_dollars
 year agi_bin                                                                
 2025 <50K      131       38   236110  0.290             0.165          0.276
-     50â€“100K   147       36   181020  0.245             0.186          0.212
-     100â€“150K  169       44   270320  0.260             0.213          0.316
-     150â€“250K  228       38   141190  0.167             0.288          0.165
+     50–100K   147       36   181020  0.245             0.186          0.212
+     100–150K  169       44   270320  0.260             0.213          0.316
+     150–250K  228       38   141190  0.167             0.288          0.165
      250K+     117       13    25470  0.111             0.148          0.030
 2026 <50K      137       32   317210  0.234             0.162          0.252
-     50â€“100K   176       47   353950  0.267             0.208          0.281
-     100â€“150K  158       37   338200  0.234             0.187          0.268
-     150â€“250K  239       38   182010  0.159             0.283          0.144
+     50–100K   176       47   353950  0.267             0.208          0.281
+     100–150K  158       37   338200  0.234             0.187          0.268
+     150–250K  239       38   182010  0.159             0.283          0.144
      250K+     135       15    69450  0.111             0.160          0.055
 
 === funds: winner AGI vs pool AGI (top 20 by dollars) ===
@@ -526,16 +526,36 @@ Janet Fraser Scholarship                                 2   24000.0       13858
 L.W.V.O. Memorial Scholarship                            3   24000.0       225000.00            4.20       11      152866.0       1.47
 Margaret G. Wolcott Scholarship                          6   23400.0       153500.00            4.15       51      200000.0       0.77
 
+fund ratios: 25 of 31 below 1 (sign test p = 0.001); 3 outside their chance band
+
 === award rate by n_matched (all years) ===
               n                       rate                            
 year      2022 2023 2024 2025 2026   2022   2023   2024   2025   2026
 match_bin                                                            
 0           37    9    1   29   53  0.000  0.000  0.000  0.000  0.000
-1â€“2        162  122   70   43   62  0.111  0.090  0.014  0.070  0.097
-3â€“4        181  181  112  103  114  0.166  0.122  0.080  0.068  0.070
-5â€“7        215  257  310  218  263  0.279  0.288  0.168  0.165  0.141
-8â€“10        89  107  205  207  198  0.494  0.467  0.293  0.251  0.263
+1–2        162  122   70   43   62  0.111  0.090  0.014  0.070  0.097
+3–4        181  181  112  103  114  0.166  0.122  0.080  0.068  0.070
+5–7        215  257  310  218  263  0.279  0.288  0.168  0.165  0.141
+8–10        89  107  205  207  198  0.494  0.467  0.293  0.251  0.263
 11+         34   48  151  222  180  0.588  0.750  0.377  0.342  0.400
+
+=== zero-match students and match inflation ===
+       zero_match  students  median_matches  awardees
+year                                                
+2022          37       718             4.0       172
+2023           9       724             5.0       193
+2024           1       849             7.0       179
+2025          29       822             8.0       174
+2026          53       870             7.0       175
+
+=== award rate by within-year match rank ===
+ year           2022   2023   2024   2025   2026
+q                                              
+bottom fifth  0.111  0.090  0.055  0.068  0.080
+2nd           0.125  0.122  0.148  0.162  0.131
+middle        0.241  0.278  0.210  0.208  0.188
+4th           0.285  0.294  0.293  0.287  0.296
+top fifth     0.520  0.555  0.377  0.366  0.400
 
 === award rate by applicant characteristics (pooled demographic years) ===
 
@@ -606,7 +626,7 @@ gpa_c       0.602     0.129  4.650  0.000   0.348   0.855        1.83
 n_matched   0.146     0.016  8.926  0.000   0.114   0.178        1.16
 ben        -0.025     0.203 -0.122  0.903  -0.423   0.373        0.98
 
-=== Q3: field â€” applicants vs winners ===
+=== Q3: field — applicants vs winners ===
                                       applicants  winners   rate  share_applicants  share_winners
 intended_field_of_study                                                                         
 Healthcare                                  405       82  0.202             0.239          0.235
@@ -622,7 +642,7 @@ Technology or Computer Sciences              56        9  0.161             0.03
 Social Services                              49       13  0.265             0.029          0.037
 Humanities                                   46        9  0.196             0.027          0.026
 
-=== Q3: town â€” applicants vs winners ===
+=== Q3: town — applicants vs winners ===
                applicants  winners   rate  share_applicants  share_winners
 town                                                                     
 Worcester            408    126.0  0.309             0.241          0.361
@@ -660,13 +680,13 @@ yr[T.2026]            0.008                 0.023           0.102          -0.01
 
 Worcester dummy, conditional on matches: OR = 0.60  (p = 0.011)
 
-=== where does income enter â€” matching or selection? ===
+=== where does income enter — matching or selection? ===
             n  mean_matched  award_rate
 agi_bin                                
 <50K      229          9.44        0.29
-50â€“100K   277          8.40        0.29
-100â€“150K  306          8.24        0.26
-150â€“250K  430          7.80        0.16
+50–100K   277          8.40        0.29
+100–150K  306          8.24        0.26
+150–250K  430          7.80        0.16
 250K+     243          7.15        0.10
 
 === award rate by match count x Worcester ===
@@ -674,10 +694,10 @@ agi_bin
           elsewhere Worcester elsewhere Worcester
 match_bin                                        
 0                64         2     0.000     0.000
-1â€“2              46         3     0.130     0.000
-3â€“4             135         1     0.044     0.000
-5â€“7             433        22     0.150     0.091
-8â€“10            342        52     0.260     0.231
+1–2              46         3     0.130     0.000
+3–4             135         1     0.044     0.000
+5–7             433        22     0.150     0.091
+8–10            342        52     0.260     0.231
 11+             137       248     0.314     0.395
 
 === town: matches and award rate (towns with enough applicants) ===
@@ -704,64 +724,66 @@ Milford               23        0.09          5.52   149000.00
 Rutland               23        0.17          7.17   183073.00
 Spencer               22        0.41          8.32   150000.00
 
+town fit: +0.031 award rate per mean match; r = 0.49; outliers at Bonferroni 0.0025: ['Dudley']
+
 explore_02 done
 
 ## 7. explore_03_agi_channel
-2025â€“26 students with usable AGI: n = 1637
+2025–26 students with usable AGI: n = 1637
 
 === 1. matches by AGI bin ===
             n  mean  p25  median   p75  zero_match_rate
 agi_bin                                                
 <50K      268  8.44  4.0     8.0  12.0             0.06
-50â€“100K   323  7.61  4.0     7.0  11.0             0.05
-100â€“150K  327  7.88  5.0     7.0  10.0             0.04
-150â€“250K  467  7.41  5.0     7.0  10.0             0.04
+50–100K   323  7.61  4.0     7.0  11.0             0.05
+100–150K  327  7.88  5.0     7.0  10.0             0.04
+150–250K  467  7.41  5.0     7.0  10.0             0.04
 250K+     252  7.01  5.0     7.0   9.0             0.05
 
 === 2. award rate: AGI bin x match stratum (cells < SMALL_CELL blanked) ===
-match_bin    0   1â€“2   3â€“4   5â€“7  8â€“10   11+
+match_bin    0   1–2   3–4   5–7  8–10   11+
 agi_bin                                     
 <50K       0.0  0.05  0.14  0.06  0.35  0.45
-50â€“100K    0.0  0.04  0.02  0.30  0.32  0.41
-100â€“150K   0.0  0.12  0.05  0.18  0.28  0.47
-150â€“250K   0.0  0.08  0.09  0.15  0.24  0.19
+50–100K    0.0  0.04  0.02  0.30  0.32  0.41
+100–150K   0.0  0.12  0.05  0.18  0.28  0.47
+150–250K   0.0  0.08  0.09  0.15  0.24  0.19
 250K+      0.0  0.15  0.06  0.04  0.15  0.27
 
 cell counts
-match_bin   0  1â€“2  3â€“4  5â€“7  8â€“10  11+
+match_bin   0  1–2  3–4  5–7  8–10  11+
 agi_bin                                
 <50K       16   20   36   48    54   94
-50â€“100K    17   24   48   90    57   87
-100â€“150K   13   17   37  101    83   76
-150â€“250K   20   26   55  149   122   95
+50–100K    17   24   48   90    57   87
+100–150K   13   17   37  101    83   76
+150–250K   20   26   55  149   122   95
 250K+      12   13   32   84    78   33
 
 === 3. decomposition ===
           actual  predicted_from_matches_only  gap_at_selection
 agi_bin                                                        
 <50K       0.261                        0.223             0.038
-50â€“100K    0.257                        0.204             0.053
-100â€“150K   0.248                        0.210             0.037
-150â€“250K   0.163                        0.204            -0.041
+50–100K    0.257                        0.204             0.053
+100–150K   0.248                        0.210             0.037
+150–250K   0.163                        0.204            -0.041
 250K+      0.111                        0.192            -0.081
 
 <50K vs 250K+: actual gap +0.150; matching explains +0.031
 
-=== 4. finer bins (25K) â€” is it a step at 150K or a smear? ===
+=== 4. finer bins (25K) — is it a step at 150K or a smear? ===
             n  award_rate  mean_matched
 agi_fine                               
-0â€“25K      91       0.286         8.242
-25â€“50K    177       0.249         8.542
-50â€“75K    159       0.277         7.899
-75â€“100K   164       0.238         7.323
-100â€“125K  147       0.279         8.347
-125â€“150K  180       0.222         7.500
-150â€“175K  145       0.214         7.414
-175â€“200K  168       0.161         7.476
-200â€“225K   71       0.127         7.563
-225â€“250K   83       0.108         7.145
-250â€“275K   45       0.200         7.244
-275â€“300K   50       0.120         7.600
+0–25K      91       0.286         8.242
+25–50K    177       0.249         8.542
+50–75K    159       0.277         7.899
+75–100K   164       0.238         7.323
+100–125K  147       0.279         8.347
+125–150K  180       0.222         7.500
+150–175K  145       0.214         7.414
+175–200K  168       0.161         7.476
+200–225K   71       0.127         7.563
+225–250K   83       0.108         7.145
+250–275K   45       0.200         7.244
+275–300K   50       0.120         7.600
 300K+     157       0.083         6.752
 
 === 5. heaping in reported AGI ===
@@ -784,38 +806,38 @@ agi
 90000.0     16
 
 === 6. within-stratum pattern, Worcester vs elsewhere (top two strata) ===
-match_bin           8â€“10   11+
+match_bin           8–10   11+
 worcester agi_bin             
 False     <50K      0.44  0.62
-          50â€“100K   0.32  0.33
-          100â€“150K  0.26  0.57
-          150â€“250K  0.24  0.17
+          50–100K   0.32  0.33
+          100–150K  0.26  0.57
+          150–250K  0.24  0.17
           250K+     0.17  0.23
 True      <50K      0.23  0.42
-          50â€“100K   0.29  0.44
-          100â€“150K  0.50  0.43
-          150â€“250K  0.18  0.22
+          50–100K   0.29  0.44
+          100–150K  0.50  0.43
+          150–250K  0.18  0.22
           250K+     0.00  0.36
-match_bin           8â€“10  11+
+match_bin           8–10  11+
 worcester agi_bin            
 False     <50K        32   13
-          50â€“100K     50   21
-          100â€“150K    77   23
-          150â€“250K   111   58
+          50–100K     50   21
+          100–150K    77   23
+          150–250K   111   58
           250K+       72   22
 True      <50K        22   81
-          50â€“100K      7   66
-          100â€“150K     6   53
-          150â€“250K    11   37
+          50–100K      7   66
+          100–150K     6   53
+          150–250K    11   37
           250K+        6   11
 
 === 6b. HS seniors only, top two strata ===
-match_bin  8â€“10   11+
+match_bin  8–10   11+
 agi_bin              
 <50K       0.35  0.45
-50â€“100K    0.32  0.41
-100â€“150K   0.28  0.47
-150â€“250K   0.24  0.19
+50–100K    0.32  0.41
+100–150K   0.28  0.47
+150–250K   0.24  0.19
 250K+      0.15  0.27
 
 === 7. GPA measure sensitivity (HS seniors, same n for all three) ===
@@ -826,6 +848,64 @@ gpa_100         1212                0.750    0.0          1.444    0.0      0.10
 gpa_pct_school  1212                0.750    0.0          1.428    0.0      0.103
 
 school ranking by median raw GPA vs median gpa_100: Spearman = 0.42  (n = 27 schools)
+
+=== 8a. match cutoff sweep: OR per doubling of AGI within each band ===
+                       n  or_per_doubling  ci_low  ci_high      p
+cutoff band                                                      
+4      below         198            1.407   0.808    2.449  0.227
+       at_or_above  1361            0.756   0.688    0.830  0.000
+5      below         308            1.075   0.772    1.496  0.668
+       at_or_above  1251            0.752   0.683    0.828  0.000
+6      below         452            1.007   0.806    1.258  0.953
+       at_or_above  1107            0.749   0.677    0.829  0.000
+7      below         626            0.916   0.762    1.100  0.347
+       at_or_above   933            0.770   0.692    0.856  0.000
+8      below         780            0.915   0.778    1.076  0.285
+       at_or_above   779            0.767   0.686    0.858  0.000
+9      below         923            0.893   0.775    1.029  0.118
+       at_or_above   636            0.770   0.681    0.871  0.000
+10     below        1061            0.883   0.780    0.999  0.048
+       at_or_above   498            0.763   0.663    0.877  0.000
+11     below        1174            0.868   0.777    0.969  0.012
+       at_or_above   385            0.756   0.642    0.891  0.001
+12     below        1266            0.854   0.769    0.948  0.003
+       at_or_above   293            0.767   0.639    0.921  0.004
+
+=== 8b. do the bands' slopes differ? (cutoff 8) interaction OR = 0.84, p = 0.078 ===
+
+=== 8c. high band, other bin widths and offsets (bins with >= 20 students) ===
+                 bins  first_bin_rate  last_bin_rate                                                                  rates
+width_k edges                                                                                                              
+20      round      14           0.421          0.167  0.42 0.43 0.38 0.37 0.40 0.42 0.43 0.24 0.31 0.18 0.20 0.14 0.20 0.17
+        centred    14           0.490          0.162  0.49 0.37 0.36 0.43 0.36 0.46 0.28 0.33 0.17 0.24 0.19 0.05 0.29 0.16
+25      round      12           0.440          0.163            0.44 0.39 0.38 0.38 0.45 0.32 0.31 0.18 0.20 0.11 0.26 0.16
+        centred    13           0.450          0.162       0.45 0.43 0.36 0.40 0.38 0.45 0.26 0.27 0.21 0.14 0.19 0.23 0.16
+30      round      11           0.462          0.162                 0.46 0.37 0.41 0.39 0.36 0.29 0.21 0.13 0.25 0.14 0.16
+        centred    12           0.440          0.163            0.44 0.42 0.37 0.40 0.42 0.28 0.23 0.22 0.14 0.27 0.10 0.16
+40      round       9           0.426          0.156                           0.43 0.37 0.41 0.32 0.25 0.18 0.23 0.12 0.16
+        centred    10           0.421          0.167                      0.42 0.40 0.39 0.42 0.27 0.19 0.17 0.23 0.12 0.17
+50      round       8           0.410          0.170                                0.41 0.38 0.39 0.26 0.17 0.23 0.11 0.17
+        centred     8           0.440          0.163                                0.44 0.39 0.42 0.32 0.19 0.19 0.17 0.16
+60      round       7           0.405          0.156                                     0.40 0.40 0.32 0.18 0.22 0.14 0.16
+        centred     7           0.462          0.162                                     0.46 0.39 0.38 0.25 0.18 0.15 0.16
+
+=== figure table: two match bands ===
+                                     n   k         x   rate     lo     hi
+band        b                                                           
+1–7 matches [0.0, 25000.0)         32   2   14300.0  0.062  0.017  0.201
+            [25000.0, 75000.0)    145  20   50681.0  0.138  0.091  0.203
+            [75000.0, 125000.0)   148  23   97933.5  0.155  0.106  0.222
+            [125000.0, 175000.0)  165  26  150000.0  0.158  0.110  0.221
+            [175000.0, 225000.0)  117  12  195415.0  0.103  0.060  0.171
+            [225000.0, 275000.0)   63   8  250000.0  0.127  0.066  0.231
+            [275000.0, inf)       110   5  387909.5  0.045  0.020  0.102
+8+ matches  [0.0, 25000.0)         50  22   14844.5  0.440  0.312  0.577
+            [25000.0, 75000.0)    167  65   45000.0  0.389  0.319  0.465
+            [75000.0, 125000.0)   139  58  100000.0  0.417  0.339  0.500
+            [125000.0, 175000.0)  155  49  150000.0  0.316  0.248  0.393
+            [175000.0, 225000.0)  119  23  196856.0  0.193  0.132  0.273
+            [225000.0, 275000.0)   59  11  250000.0  0.186  0.107  0.304
+            [275000.0, inf)        90  14  357500.0  0.156  0.095  0.244
 
 explore_03 done
 
