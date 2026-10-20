@@ -9,7 +9,7 @@ Client project for a statistics seminar. The Greater Worcester Community Foundat
 3. What are the trends among awarded students — field of study, hometown, college attended?
 4. Can GWCF data be connected to DESE or other external education data?
 
-Working thesis (not yet a conclusion): the award process is two stages with different drivers. **Stage 1, matching/eligibility**, is driven by geography and student status: Worcester students win more because they are matched to more funds. **Stage 2, selection given a match**, is where income enters: matches are flat across income, but higher-income students win less often, mostly among students matched to 8+ funds, and the tilt is spread across most funds rather than a few. Descriptive, not causal.
+Working thesis (not yet a conclusion): the award process is two stages with different drivers. **Stage 1, matching/eligibility**, is driven by geography and student status: Worcester students win more because they are matched to more funds. **Stage 2, selection given a match**, is where income enters: matches are flat across income, but higher-income students win less often (clearest among students matched to 8+ funds), and the tilt is spread across most funds rather than a few. Descriptive, not causal.
 
 **Start with `docs/decision-log.md`:** the story in 90 seconds, every decision and why, every claim we later corrected, and answers to the questions we expect.
 
