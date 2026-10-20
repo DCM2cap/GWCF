@@ -11,7 +11,7 @@ Last updated 2026-10-08. This is the file to read before presenting or defending
 | what we still need from GWCF | `docs/client-questions.md` |
 | **why we made each choice, what we changed our minds about, how to answer questions** | this file |
 
-Contents: 1. the story in 90 seconds · 2. timeline · 3. decisions (D1–D39) · 4. what we said and later corrected · 5. open judgment calls · 6. questions you will be asked
+Contents: 1. the story in 90 seconds · 2. timeline · 3. decisions (D1–D41) · 4. what we said and later corrected · 5. open judgment calls · 6. questions you will be asked
 
 ---
 
@@ -47,6 +47,7 @@ Say this out loud. Every sentence is backed by a decision or finding below.
 | 10-06 | Figure audit. Every figure re-derived and titles checked against the data. Four claims sharpened or withdrawn. Figures rebuilt with intervals and tests. | `e3414f0`; findings 10-06; `figure-rationale.md` |
 | 10-08 | Process change: Claude no longer pushes. Changes come as files plus a patch; Conor reviews and pushes. This log written. | this file |
 | 10-08 | Figure bins and the 8-match cutoff stress-tested. The income gradient survives every choice; "flat below 8 matches" does not hold up as a claim. | `explore_03` §8; findings 10-08 |
+| 10-20 | Desktop setup reproduces every number; tie-break fix in `checks.py`. Income correlates for the progress report (`explore_05`): GPA, award size, 2026 shortlist, household size, college students, group scan. Talking points written. Fixed `CLEANING.md` and `run.log` being written in Windows encoding (cp1252, garbled on GitHub): both now always UTF-8 with `\n` line endings. LaTeX progress report written (`report/`); race/ethnicity section off by default (one-line switch, D40). | `80142da`, `993b69e`; findings 10-20; `talking-points.md` |
 
 ---
 
@@ -224,6 +225,15 @@ Why: it splits students with at least one match almost exactly in half (779 vs 7
 Stress test (10-08, `e03_cutoff_sweep.csv`): moving the cutoff anywhere from 4 to 12 leaves the upper band's odds ratio per doubling of income at 0.75–0.77, all significant. The lower band is what moves: 0.92 at cutoff 8 (95% CI 0.78–1.08, not significant), but 0.85–0.88 and significant at cutoffs 10–12. A direct test of whether the two bands' slopes differ gives p = 0.08.
 So: the gradient among well-matched students is solid; "flat below 8" is not a finding, just a weaker, noisier estimate.
 
+**D40. Race/ethnicity results are reported as a full scan of every group, never one group alone.** (10-20)
+Why: the Hispanic result (odds ratio 0.60) was found while looking across seven groups. Reporting it alone would hide both the search and the mirror result (White applicants 1.40). The full table, with Bonferroni-adjusted p-values, is in `e05_group_scan.csv` and is the only form in which this goes to the client, if it goes at all.
+Rejected: leaving it out silently (the group should decide), or headlining the Hispanic result.
+Cost: a more complicated slide. That's appropriate, because the pattern isn't established.
+
+**D41. The 2026 "shortlist" = status "Evaluations Assigned" or an award.** (10-20)
+Why: 351 match rows across 103 funds sit at that status with no award, three or four per fund, which looks like a shortlist. Awarded rows count as having reached it.
+Cost: if the status means something else (for example administrative assignment), finding 4 in the talking points weakens to "income acts after matching." Client question 7 settles it.
+
 ---
 
 ## 4. What we said and later corrected
@@ -260,7 +270,8 @@ These are ours or the group's to confirm, not facts.
 | four $0 awards | counted as awards (D17) | 4 awards overcounted; no result moves | client question 17 |
 | Charles Hugo = Charles & Louise Hugo | merged (D18) | one fund split in two; minor | group decision or client |
 | pseudonyms stable across years | assumed (D10) | repeat-applicant flags wrong | client question 19 |
-| "Evaluations Assigned" = shortlist | not yet used | a whole middle stage is missed | client question 7 |
+| race/ethnicity pattern in the report | group to decide; full scan only (D40) | a preliminary pattern read as a finding | group decision; client question on fund eligibility |
+| "Evaluations Assigned" = shortlist | assumed for 2026 stage analysis (D41) | finding 4 overstated | client question 7 |
 | log income in the model | kept for now (D30) | slope understated at the bottom | switch to spline or bins (open item 4) |
 | "match count" treats all matches equally | used throughout | a Halvey match (1 award, 667 students) counts the same as a 6-applicant fund's | match-level model with fund fixed effects (open item 1) |
 

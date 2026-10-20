@@ -1,0 +1,8 @@
+agi_bin,n,median_gpa,median_school_pct
+<50K,229.0,3.82,0.408
+50–100K,277.0,3.92,0.5
+100–150K,306.0,4.0,0.537
+150–250K,430.0,4.0,0.547
+250K+,243.0,4.0,0.56
+spearman_raw_gpa,0.196,,
+spearman_school_pct,0.169,,

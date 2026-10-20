@@ -1,0 +1,4 @@
+variant,n,odds_ratio,ci_low,ci_high,p,aic
+"raw AGI, per doubling",1480,0.77,0.697,0.85,0.0,1389.329
+"AGI per person, per doubling",1480,0.784,0.71,0.867,0.0,1393.473
+"household size, per doubling, given raw AGI",1480,0.95,0.708,1.276,0.735,1391.215

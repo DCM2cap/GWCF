@@ -337,13 +337,15 @@ def write_log(lc: dict):
           "`rows_affected` counts rows in the table the rule applies to (raw rows for `load:` rules, "
           "`students_clean` or `matches_clean` otherwise), all years.", "",
           df.to_markdown(index=False), ""]
-    C.CLEANING_LOG.write_text("\n".join(md))
+    # explicit encoding and line endings: Windows otherwise writes cp1252 and \r\n, and the file differs by machine
+    with open(C.CLEANING_LOG, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(md))
 
 
 def main():
     students = pd.read_csv(C.INTERIM_DIR / "students.csv", dtype={"residence_zip_code": str}, low_memory=False)
     matches = pd.read_csv(C.INTERIM_DIR / "matches.csv")
-    load_counts = json.loads((C.INTERIM_DIR / "load_counts.json").read_text())
+    load_counts = json.loads((C.INTERIM_DIR / "load_counts.json").read_text(encoding="utf-8"))
     s = clean_students(students)
     m = clean_matches(matches)
     C.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)

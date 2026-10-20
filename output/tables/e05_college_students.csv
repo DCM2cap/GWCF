@@ -1,0 +1,5 @@
+student_status,n,award_rate,mean_matched,zero_match,median_agi
+Current college student,143.0,0.112,2.741,0.077,95000.0
+Current high school senior,1488.0,0.216,8.144,0.044,144803.0
+odds_ratio_college_given_income_and_matches,1.153,,,,
+p,0.631,,,,

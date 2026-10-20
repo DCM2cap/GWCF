@@ -1,0 +1,394 @@
+% ---------------------------------------------------------------------------
+% GWCF scholarship data: progress report on household income (AGI)
+%
+% Build:   cd report && pdflatex progress_report.tex && pdflatex progress_report.tex
+%          (run twice so figure and table numbers resolve)
+% Figures: read from ../output/figures/ (regenerate with: python3 run_all.py)
+% Numbers: every figure quoted traces to a table in ../output/tables/ (see the
+%          source note under each table and docs/talking-points.md).
+% ---------------------------------------------------------------------------
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+% Latin Modern if installed (Overleaf and MiKTeX have it); plain Computer Modern otherwise
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{microtype}}%
+  {\usepackage[expansion=false]{microtype}}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../output/figures/}}
+\setlist{itemsep=2pt, topsep=4pt}
+\newcommand{\src}[1]{\par\vspace{2pt}{\footnotesize\color{gray}Source: \texttt{#1}}}
+
+% --- Group decision: include the race/ethnicity scan (Section 4.9)? ----------
+% It is preliminary (see docs/decision-log.md, D40). To include it, change
+% \groupscanfalse to \groupscantrue and rebuild.
+\newif\ifgroupscan
+\groupscanfalse
+
+\title{\textbf{Who Receives GWCF Scholarships, and How Household Income Relates to Awards}\\[4pt]
+\large Progress report on 2022--2026 scholarship application data}
+\author{Prepared for the Greater Worcester Community Foundation\\
+        by the seminar consulting team}  % TODO: add team members' names
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+% ===========================================================================
+\section*{Summary}
+
+We analyzed five years of de-identified scholarship exports (2022--2026 cycles). Household income (adjusted gross income, AGI) is recorded only for the 2025 and 2026 cycles, so every income result below covers those two years: 1,637 applicants with a usable income. Income is self-reported and unverified. All results describe patterns in who applies and who receives awards. They do not establish why.
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{The applicant pool is relatively affluent.} Median reported household income is \$140,000; 47\% of applicants report \$150,000 or more, and 15\% report under \$50,000.
+  \item \textbf{Lower-income applicants are more likely to receive an award.} The award rate is roughly 26\% below \$125,000 and about 12\% above \$200,000. Holding GPA and the number of scholarships matched to equal, each doubling of household income is associated with about 23\% lower odds of an award.
+  \item \textbf{This runs against GPA, not through it.} Higher-income applicants report somewhat \emph{higher} GPAs, so the income pattern is not a grades effect.
+  \item \textbf{Lower-income recipients also receive larger awards.} Applicants under \$50,000 are 16\% of the pool and receive 26\% of award dollars.
+  \item \textbf{The income pattern arises when funds select recipients, not in matching.} Applicants at every income level are matched to a similar number of scholarships. In 2026, the difference appears at the ``Evaluations Assigned'' stage, which may be a shortlist.
+  \item \textbf{It is broad rather than concentrated.} In 25 of 31 funds, recipients have lower median income than the applicants the fund considered, but no single fund stands out from chance.
+  \item \textbf{Geography and student status work through matching.} Worcester applicants and high-school seniors are matched to far more scholarships than others, which accounts for their higher award rates.
+\end{enumerate}
+
+We close with questions whose answers would let us confirm or sharpen these results (Section~\ref{sec:questions}).
+
+% ===========================================================================
+\section{Data and approach}
+
+\paragraph{The data.} GWCF provided one export per cycle (2022--2026), 31,813 rows in total. Each row is one student's record for one process: the general GWCF application, or one named scholarship the student was matched to. A student matched to 13 scholarships appears 14 times. We restructured the data into two tables:
+\begin{itemize}[leftmargin=*]
+  \item one row per applicant per year (3,983 applicants);
+  \item one row per applicant per scholarship matched (26,527 matches).
+\end{itemize}
+
+\paragraph{What we removed or set aside.}
+\begin{itemize}[leftmargin=*]
+  \item 253 rows in the 2024 export that were exact copies of rows belonging to the 2025 and 2023 cycles.
+  \item 1,084 unsubmitted 2026 drafts, and 158 unfinished fund-specific drafts.
+  \item Duplicate and test records.
+  \item 134 awards in 2022--2024 made outside the general application (mostly one fund). These are included in dollar totals but not in award rates, because those recipients never applied through the general application.
+\end{itemize}
+
+\paragraph{Income.} Of 1,692 applicants in 2025--2026, 55 reported an income of zero, a negative amount, or under \$1,000. These are treated as missing. We checked that their award rates match those of other low-income applicants, so excluding them does not create the patterns below.
+
+\paragraph{Methods.}
+\begin{itemize}[leftmargin=*]
+  \item Award rates are shown with 95\% confidence intervals.
+  \item Associations are estimated with logistic regression on high-school seniors, for whom GPA is most comparable.
+  \item We re-estimated the main result under 13 alternative data-cleaning choices (Appendix~\ref{app:robust}).
+  \item Statistical tests are used to check that patterns in individual funds and towns are not chance.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Applications and awards by cycle. Award rate is among general-application applicants.}
+\label{tab:years}
+\begin{tabular}{lrrrrrr}
+\toprule
+Cycle & Applicants & Recipients & Award rate & Awards & Dollars awarded & Median award \\
+\midrule
+2022 & 718 & 172 & 24.0\% & 253 & \$634,300 & \$1,500 \\
+2023 & 724 & 193 & 26.7\% & 261 & \$550,550 & \$1,600 \\
+2024 & 849 & 179 & 21.1\% & 230 & \$428,000 & \$1,000 \\
+2025 & 822 & 174 & 21.2\% & 185 & \$894,692 & \$4,000 \\
+2026 & 870 & 175 & 20.1\% & 198 & \$1,360,550 & \$4,000 \\
+\bottomrule
+\end{tabular}
+\src{output/tables/checks\_processed\_awards\_by\_year.csv}
+\end{table}
+
+Awards and dollars include the 2022--2024 awards made outside the general application. One new 2026 fund (Becker Scholarship) accounts for \$418,000, 31\% of that year's dollars. We have asked whether these are multi-year commitments (Section~\ref{sec:questions}).
+
+% ===========================================================================
+\section{Findings on household income}
+
+\subsection{The applicant pool}
+
+Half of 2025--2026 applicants report a household income above \$140,000. 47\% report \$150,000 or more and 17\% report \$250,000 or more; 15\% report under \$50,000.
+
+Recipients report lower incomes than applicants overall. The median is \$110,000 for recipients vs \$142,000 for all applicants in 2025, and \$108,000 vs \$139,000 in 2026 (Figure~\ref{fig:dist}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{e01_agi_distribution.png}
+\caption{Reported household income of all applicants (bars) and recipients (outline), 2025 and 2026. Log scale; each group sums to 100\%.}
+\label{fig:dist}
+\end{figure}
+
+\subsection{Income and the likelihood of an award}
+
+The award rate is roughly flat at 23--29\% up to about \$125,000 of household income, then declines gradually. It is about 12\% across all applicants above \$200,000 (Figure~\ref{fig:rate}, left). There is no single income threshold; the decline is gradual.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{e01_award_rate_by_agi.png}
+\caption{Left: share of applicants receiving any award, by reported income (2025--2026 pooled; shading is the 95\% interval; numbers above the axis are applicants per group). Right: average number of scholarships each applicant was matched to.}
+\label{fig:rate}
+\end{figure}
+
+Table~\ref{tab:logit} holds GPA and the number of matches fixed. Each doubling of household income is associated with 23\% lower odds of receiving an award. In the same model, one additional GPA point is associated with 83\% higher odds, and each additional scholarship matched with 16\% higher odds. Reporting a public benefit adds nothing once income is known, and 2025 and 2026 do not differ.
+
+\begin{table}[H]
+\centering\small
+\caption{Odds of receiving any award, high-school seniors with a usable income and GPA, 2025--2026 ($n = 1{,}485$; 321 recipients). Odds ratios above 1 mean higher odds.}
+\label{tab:logit}
+\begin{tabular}{lcc}
+\toprule
+ & Odds ratio & 95\% interval \\
+\midrule
+Household income (per doubling) & 0.77 & 0.70--0.85 \\
+GPA (per point, as reported) & 1.83 & 1.42--2.35 \\
+Scholarships matched (each additional) & 1.16 & 1.12--1.19 \\
+Reports a public benefit & 0.98 & 0.66--1.45 \\
+2026 (vs 2025) & 1.01 & 0.77--1.32 \\
+\bottomrule
+\end{tabular}
+\src{output/tables/e01\_logit\_any\_award.csv; e04\_agi\_or\_by\_cleaning\_choice.csv}
+\end{table}
+
+GPA is reported on different scales at different schools, so the GPA estimate should be read loosely. The income estimate is essentially unchanged whether GPA is measured as reported, rescaled, or as a within-school percentile (0.75 in all three, on the 1,212 seniors with a percentile).
+
+\paragraph{Income and GPA move in opposite directions.} Higher-income applicants report somewhat higher GPAs. The rank correlation is 0.20, and median GPA is 3.82 under \$50,000 vs 4.00 above \$100,000. If awards simply followed GPA, higher-income applicants would win more often. They win less, so the income pattern works against grades rather than through them.
+\src{output/tables/e05\_gpa\_by\_agi.csv}
+
+\subsection{Income and the size of awards}
+
+Among recipients, lower-income students also receive larger total awards. The median is \$4,000--\$5,200 for recipients under \$150,000, vs \$1,950 for \$150,000--\$250,000 and \$1,275 above \$250,000 (Table~\ref{tab:size}). The pattern is the same when the Becker Scholarship is excluded.
+
+\begin{table}[H]
+\centering\small
+\caption{Applicants, award rates and dollars by reported household income, 2025--2026 pooled.}
+\label{tab:size}
+\begin{tabular}{lrrrrrr}
+\toprule
+Household income & Applicants & Share of & Award & Median award & Dollars per & Share of \\
+ & & applicants & rate & (recipients) & applicant & dollars \\
+\midrule
+Under \$50K & 268 & 16\% & 26\% & \$4,900 & \$2,065 & 26\% \\
+\$50--100K & 323 & 20\% & 26\% & \$4,000 & \$1,656 & 25\% \\
+\$100--150K & 327 & 20\% & 25\% & \$5,220 & \$1,861 & 29\% \\
+\$150--250K & 467 & 29\% & 16\% & \$1,950 & \$692 & 15\% \\
+\$250K and over & 252 & 15\% & 11\% & \$1,275 & \$377 & 4\% \\
+\bottomrule
+\end{tabular}
+\src{output/tables/e05\_award\_size\_by\_agi.csv; e03\_decomposition.csv}
+\end{table}
+
+\subsection{Where the income pattern arises: matching or selection}
+
+An award requires two steps. First a student is matched to scholarships they are eligible for; then a fund selects recipients from those matched. Income could matter at either step. If higher-income students were matched to fewer scholarships (for example because of income caps), the pattern would arise at matching. It does not:
+\begin{itemize}[leftmargin=*]
+  \item Applicants at every income level are matched to a similar number of scholarships, 7.0 to 8.4 on average (Figure~\ref{fig:rate}, right).
+  \item Of the 15-point gap in award rates between applicants under \$50,000 and over \$250,000, differences in matching account for about 3 points. The remaining 12 arise when funds select recipients.
+\end{itemize}
+
+Comparing students with similar numbers of matches gives the same answer (Figure~\ref{fig:within}). Among students matched to 8 or more scholarships, the award rate falls from about 40\% below \$125,000 to under 20\% above \$175,000. Among students with fewer matches, award rates are low at every income (5--16\%), and we cannot say whether the income pattern differs for them.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{e03_rate_by_agi_within_matches.png}
+\caption{Award rate by reported income for students matched to 1--7 scholarships and to 8 or more, 2025--2026. Shading is the 95\% interval.}
+\label{fig:within}
+\end{figure}
+
+\paragraph{2026: the difference appears at the evaluation stage.} In 2026, about 350 matched applications have the status ``Evaluations Assigned,'' three or four per fund, which looks like a shortlist sent to reviewers. Table~\ref{tab:stages} treats that status, or an award, as reaching a shortlist:
+\begin{itemize}[leftmargin=*]
+  \item About half of applicants under \$150,000 reached it, compared with 39\% at \$150,000--\$250,000 and 26\% above \$250,000.
+  \item Among applicants who reached it, income is no longer a clear predictor of receiving an award (odds ratio 0.91 per doubling, $p = 0.28$).
+\end{itemize}
+If ``Evaluations Assigned'' is indeed a shortlist, the income pattern in 2026 arises when that shortlist is formed. We would like to confirm what the status means.
+
+\begin{table}[H]
+\centering\small
+\caption{2026 applicants matched to at least one scholarship, by reported household income.}
+\label{tab:stages}
+\begin{tabular}{lrrrrr}
+\toprule
+Household income & Applicants & Avg. & Reached & Received & Award rate \\
+ & & matches & evaluation & award & if evaluated \\
+\midrule
+Under \$50K & 126 & 8.3 & 50\% & 25\% & 51\% \\
+\$50--100K & 163 & 7.7 & 52\% & 29\% & 56\% \\
+\$100--150K & 149 & 8.1 & 50\% & 25\% & 49\% \\
+\$150--250K & 229 & 7.6 & 39\% & 17\% & 43\% \\
+\$250K and over & 127 & 6.8 & 26\% & 12\% & 45\% \\
+\bottomrule
+\end{tabular}
+\src{output/tables/e05\_stages\_2026\_by\_agi.csv; e05\_stages\_2026\_models.csv}
+\end{table}
+
+\subsection{The pattern across funds}
+
+For each fund with at least three recipients, we compared the median income of its recipients with the median income of all applicants it considered (Figure~\ref{fig:funds}).
+\begin{itemize}[leftmargin=*]
+  \item In 25 of 31 funds, recipients' median income is lower than the fund's applicant pool. That is unlikely to be chance ($p = 0.001$).
+  \item With three to sixteen recipients per fund, however, no individual fund's result is distinguishable from what random selection would produce. Only three small funds fall outside that range.
+\end{itemize}
+The pattern is therefore a modest, shared tendency across most selection processes, not the result of a few funds with explicit income criteria.
+
+
+
+\subsection{Household size and the reliability of reported income}
+
+\paragraph{Household size.} Awards track total household income. Income per household member predicts awards no better, and household size adds nothing once income is known ($p = 0.74$). A six-person household at \$120,000 appears to fare the same as a two-person household at \$120,000.
+\src{output/tables/e05\_household\_size.csv}
+
+\paragraph{Reported income.} Applicants who report a public benefit (SNAP, Medicaid and similar) report a median income of \$45,000, against \$151,000 for others. In that sense the answers are consistent. However:
+\begin{itemize}[leftmargin=*]
+  \item 47\% of reported incomes are exact multiples of \$1,000, and 45 applicants report exactly \$150,000, which suggests many are estimates.
+  \item 15 applicants report a means-tested benefit alongside an income above \$150,000.
+\end{itemize}
+\src{output/tables/e05\_benefits\_vs\_agi.csv; e03\_agi\_heaping\_top\_values.csv}
+
+% ===========================================================================
+\section{Other findings: matching drives geography and student status}
+
+\paragraph{Worcester.} Worcester high-school seniors are matched to 12.9 scholarships on average, against 6.8 elsewhere. They receive awards at 34\% vs 18\%. Among students with the same number of matches, Worcester students do slightly less well (odds ratio 0.60, $p = 0.01$). Across towns, award rates rise with the average number of matches (Figure~\ref{fig:towns}). Dudley stands out from that line by more than chance (12 of 27 applicants received awards).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{e02_town_matches_vs_rate.png}
+\caption{Award rate by town against the average number of scholarships each town's applicants are matched to, 2025--2026, towns with at least 20 applicants.}
+\label{fig:towns}
+\end{figure}
+
+\paragraph{College students.} Applicants already in college receive awards half as often as high-school seniors (11\% vs 22\%), despite lower median income (\$95,000 vs \$145,000). They are matched to far fewer scholarships: 2.7 on average, against 8.1. At the same income and number of matches, their odds of an award are no different (odds ratio 1.15, $p = 0.63$).
+\src{output/tables/e05\_college\_students.csv; e02\_worcester\_summary.csv}
+
+\paragraph{Changes over time.} The award rate fell from 24--27\% in 2022--2023 to 20--21\% in 2024--2026 (Table~\ref{tab:years}), while the number of scholarships each applicant was matched to roughly doubled (median 4 in 2022, 7--8 from 2024).
+\begin{itemize}[leftmargin=*]
+  \item Ranking applicants within each year by number of matches (Figure~\ref{fig:time}), the most-matched fifth won 52--56\% of the time in 2022--2023 and 37--40\% in 2024--2026.
+  \item Other groups changed much less.
+  \item A few broadly matched scholarships contribute to this. For example, one fund was matched to 667 of 870 applicants in 2026 and made one award. Such matches raise match counts without adding awards.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{e01_award_rate_by_match_rank.png}
+\caption{Award rate by year for each fifth of applicants ranked by number of matches within that year (applicants with at least one match). Bars are 95\% intervals.}
+\label{fig:time}
+\end{figure}
+
+\ifgroupscan
+\paragraph{Race and ethnicity (preliminary).} We estimated the same model as Table~\ref{tab:logit} (income, matches, GPA, year), comparing each group with all other applicants (Table~\ref{tab:groups}).
+\begin{itemize}[leftmargin=*]
+  \item At the same income, matches and GPA, White applicants received awards somewhat more often and Hispanic/Latino applicants somewhat less often than others.
+  \item Hispanic/Latino applicants report a median income of \$69,000 (vs \$150,000), so the income pattern alone would predict a higher award rate (24\%) than observed (19\%).
+\end{itemize}
+These results are \emph{preliminary}:
+\begin{itemize}[leftmargin=*]
+  \item No group's difference remains statistically clear after adjusting for the number of groups examined.
+  \item The Hispanic/Latino difference is not clear in 2026 alone.
+  \item GPA is not fully comparable across schools, and essays and recommendations are not in the data.
+\end{itemize}
+Possible explanations to rule out include scholarship eligibility requirements (for example citizenship or residency) and differences in which specific funds students are matched to.
+
+\begin{table}[H]
+\centering\small
+\caption{Odds of receiving any award for each group vs all other applicants, at the same income, matches, GPA and year. High-school seniors, 2025--2026 ($n = 1{,}485$). Groups overlap: Hispanic/Latino is asked separately from race.}
+\label{tab:groups}
+\begin{tabular}{lrccc}
+\toprule
+Group & Applicants & Odds ratio & 95\% interval & Adjusted $p$ (7 groups) \\
+\midrule
+White & 973 & 1.40 & 1.04--1.89 & 0.18 \\
+Hispanic/Latino & 200 & 0.60 & 0.39--0.91 & 0.12 \\
+Asian & 130 & 0.70 & 0.43--1.15 & 1.00 \\
+Black or African American & 182 & 0.78 & 0.52--1.19 & 1.00 \\
+Two or more races & 91 & 1.25 & 0.74--2.10 & 1.00 \\
+Prefer not to respond & 83 & 0.49 & 0.25--0.95 & 0.24 \\
+Women & 914 & 0.92 & 0.69--1.21 & 1.00 \\
+\bottomrule
+\end{tabular}
+\src{output/tables/e05\_group\_scan.csv; e05\_hispanic\_robustness.csv}
+\end{table}
+\fi
+
+% ===========================================================================
+\section{Limitations}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Two years of income data.} Income is recorded only in 2025 and 2026, and those years look nearly identical. We cannot say whether the income pattern has changed over time.
+  \item \textbf{Self-reported income.} Reported income is unverified and often rounded.
+  \item \textbf{Association, not cause.} We observe who receives awards, not how decisions are made. Income may be weighed directly, or may stand in for factors we cannot see, such as essays, recommendations or first-generation status.
+  \item \textbf{GPA comparability.} GPA scales differ across schools, and at several schools most applicants report exactly 4.00.
+  \item \textbf{Equal weighting of matches.} Every scholarship match counts equally in our models, though some funds consider hundreds of applicants for one award.
+\end{itemize}
+
+% ===========================================================================
+\section{Questions for GWCF and next steps}
+\label{sec:questions}
+
+Answers to these would let us confirm, sharpen or correct the findings above:
+\begin{enumerate}[leftmargin=*]
+  \item What does the 2026 status ``Evaluations Assigned'' mean? Who assigns it, and do they see household income?
+  \item Who selects recipients, and is there a rubric weighing financial need against merit?
+  \item Is household income verified, and do reviewers see household size?
+  \item Could you share each fund's eligibility criteria (geography, income limits, school, citizenship or residency, high-school vs college students)?
+  \item Are the 2026 Becker Scholarship awards, and other awards above \$20,000, single-year or multi-year commitments?
+  \item Is the current applicant pool the pool you want to reach? Half of applicants report household income above \$140,000.
+\end{enumerate}
+
+\paragraph{Next steps.}
+\begin{itemize}[leftmargin=*]
+  \item Model award decisions at the level of each fund, so that broad and narrow funds are weighted appropriately.
+  \item Replace the log-income term with a more flexible curve.
+  \item Analyze award dollars in more depth once the multi-year question is answered.
+\end{itemize}
+
+% ===========================================================================
+\appendix
+\section{Robustness of the income result}
+\label{app:robust}
+
+Table~\ref{tab:robust} re-estimates the income odds ratio from Table~\ref{tab:logit} under alternative data-cleaning choices.
+\begin{itemize}[leftmargin=*]
+  \item Every choice that keeps the full sample gives 0.70--0.82.
+  \item The estimate is weaker, and not statistically clear, in two subsamples: applicants who reported a round \$10,000 figure, and the 273 seniors from small schools or with no school named.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Odds ratio per doubling of household income under alternative choices.}
+\label{tab:robust}
+\begin{tabularx}{\textwidth}{Xrcc}
+\toprule
+Variant & $n$ & Odds ratio & 95\% interval \\
+\midrule
+Baseline (Table~\ref{tab:logit}) & 1,485 & 0.77 & 0.70--0.85 \\
+Standard errors clustered by applicant & 1,485 & 0.77 & 0.70--0.84 \\
+Drop duplicate-name and inconsistent resubmissions & 1,479 & 0.77 & 0.70--0.85 \\
+Drop repeat applicants & 1,480 & 0.77 & 0.70--0.86 \\
+Drop incomes \$1,000--\$9,999 & 1,458 & 0.71 & 0.63--0.80 \\
+Drop incomes above \$500,000 & 1,440 & 0.77 & 0.70--0.86 \\
+Drop both & 1,413 & 0.70 & 0.62--0.80 \\
+Drop benefit/income conflicts & 1,474 & 0.78 & 0.70--0.86 \\
+Drop incomes reported as a round \$10,000 & 1,126 & 0.79 & 0.71--0.88 \\
+Only incomes reported as a round \$10,000 & 359 & 0.76 & 0.56--1.01 \\
+Only schools with a within-school GPA percentile & 1,212 & 0.75 & 0.67--0.83 \\
+Only small schools or no school named & 273 & 0.92 & 0.71--1.19 \\
+GPA capped at 4.0 & 1,485 & 0.77 & 0.70--0.85 \\
+No GPA control & 1,485 & 0.82 & 0.74--0.90 \\
+\bottomrule
+\end{tabularx}
+\src{output/tables/e04\_agi\_or\_by\_cleaning\_choice.csv}
+\end{table}
+
+\clearpage
+\section{Fund-level detail}
+\label{app:funds}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{e01_fund_need_vs_chance.png}
+\caption{Each fund's recipients' median income divided by its applicant pool's median income (left of 1 = recipients have lower income). Grey bars show the range expected if recipients were chosen at random from the same pool. 2025--2026.}
+\label{fig:funds}
+\end{figure}
+
+\end{document}

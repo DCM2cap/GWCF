@@ -57,6 +57,7 @@ python3 src/explore_01_income.py
 python3 src/explore_02_geography.py
 python3 src/explore_03_agi_channel.py
 python3 src/explore_04_cleaning_sensitivity.py
+python3 src/explore_05_agi_correlates.py
 ```
 
 ## Layout
@@ -75,11 +76,14 @@ gwcf/
 │   ├── fund_names.csv       scholarship name changes across years
 │   ├── school_names.csv     free-text high school spellings
 │   ├── town_names.csv, state_names.csv, college_names.csv
+├── report/
+│   └── progress_report.tex  LaTeX progress report for GWCF (+ compiled .pdf); build: cd report && pdflatex progress_report.tex (twice)
 ├── docs/
 │   ├── decision-log.md      START HERE: the story, every decision and why, corrections, Q&A
 │   ├── data-notes.md        structure, quirks, caveats, open questions
 │   ├── exploration-findings.md   dated findings log
 │   ├── figure-rationale.md  why each figure looks the way it does
+│   ├── talking-points.md    progress-report talking points on income, each number sourced
 │   └── client-questions.md  questions for GWCF, prioritized
 ├── output/
 │   ├── figures/             png
@@ -94,7 +98,8 @@ gwcf/
     ├── explore_01_income.py     Q2 income, Q1 non-recipients
     ├── explore_02_geography.py  matching vs selection; Worcester vs elsewhere
     ├── explore_03_agi_channel.py  does income act at matching or at selection?
-    └── explore_04_cleaning_sensitivity.py  does any cleaning choice move the income result?
+    ├── explore_04_cleaning_sensitivity.py  does any cleaning choice move the income result?
+    └── explore_05_agi_correlates.py  what else moves with income: GPA, award size, 2026 shortlist, groups
 ```
 
 ## Pipeline

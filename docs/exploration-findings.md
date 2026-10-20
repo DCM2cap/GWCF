@@ -176,3 +176,24 @@ The income bins and the 8-match cutoff in the within-match figure were judgment 
 - **The upper-band effect doesn't depend on the cutoff.** Award ~ log2(AGI) within band, cutoff anywhere from 4 to 12: odds ratio per doubling 0.75–0.77 for the upper band, p < 0.005 every time. Same as the full-sample model (0.77).
 - **"Flat below 8 matches" is withdrawn.** Lower band: 0.92 at cutoff 8 (CI 0.78–1.08), but 0.85–0.88 and significant at cutoffs 10–12. Bin-free, 1–7 matches: 14% under $125K, 16% at $125–175K, 9% above $175K. Interaction test (slope differs by band, cutoff 8): OR 0.84, p = 0.078.
 - Corrected wording for the 10-06 entry's first bullet: the gradient is **clearest** among well-matched students. Whether it is genuinely weaker below that, or just harder to see at award rates near 10%, is not established. On the odds scale the two bands are not distinguishable at conventional levels.
+
+## 2026-10-20 — what else moves with income? (`explore_05_agi_correlates.py`)
+
+Built for the progress-report talking points (`docs/talking-points.md`). Tables `e05_*.csv`.
+
+- **Income vs GPA:** positive. Spearman 0.20 with raw GPA (n = 1,485 HS seniors), 0.17 with within-school percentile. Higher-income applicants have better grades yet win less, so the income gradient runs against merit, not through it.
+- **Award size:** among winners, median award $4,000–5,200 below $150K vs $1,950 (150–250K) and $1,275 (250K+). Unchanged without Becker. Dollars per applicant $2,065 (<$50K) vs $377 (250K+). Spearman AGI vs dollars among winners −0.21.
+- **2026 stages:** treating "Evaluations Assigned" or an award as reaching a shortlist, 50–52% of students under $150K reach it vs 39% (150–250K) and 26% (250K+). Per doubling of AGI, given matches: shortlist OR 0.83 (0.74–0.94, p = 0.003); award given shortlisted OR 0.91 (0.77–1.08, p = 0.28). In 2026 the income gap opens at the shortlist. Depends on the status meaning a shortlist (client question 7).
+- **Household size:** income per person fits slightly worse than raw income (AIC 1393 vs 1389); household size adds nothing given raw AGI (OR 0.95 per doubling, p = 0.74). Awards track raw income.
+- **Benefits vs income:** median AGI $45K with a benefit vs $151K without. Self-reported AGI is internally consistent, apart from 15 conflicts.
+- **College students:** 2.7 matches vs 8.1 for HS seniors; award rate 11% vs 22%. Given income and matches, OR 1.15 (p = 0.63). A matching effect, like geography.
+- **Groups scanned (same model: income, matches, GPA, year), each vs everyone else:**
+  - White: OR 1.40 (p = 0.03)
+  - Hispanic: 0.60 (p = 0.02)
+  - Asian: 0.70 (p = 0.16)
+  - Black: 0.78 (p = 0.25)
+  - Two or more: 1.25
+  - Prefer not to respond: 0.49 (p = 0.03)
+  - Women: 0.92
+
+  None passes Bonferroni for 7 groups (Hispanic 0.12, White 0.18). Hispanic robustness: 0.51–0.80 across 12 variants, not significant in 2026 alone (0.67) or outside Worcester (0.80). Treat as a pattern to investigate, not a finding. Candidate explanations: citizenship or residency requirements on some funds, which funds students are matched to, unobserved essays or recommendations.

@@ -1,0 +1,8 @@
+variant,n,odds_ratio,ci_low,ci_high,p,n_in_group,bonferroni_p
+Hispanic/Latino,1485,0.599,0.393,0.912,0.017,200,0.119
+Woman,1485,0.915,0.693,1.208,0.531,914,1.0
+race: Black or African American,1485,0.783,0.516,1.187,0.249,182,1.0
+race: Asian,1485,0.703,0.429,1.152,0.162,130,1.0
+race: White,1485,1.402,1.042,1.888,0.026,973,0.182
+race: Two or more,1485,1.247,0.742,2.096,0.405,91,1.0
+race: I prefer not to respond,1485,0.49,0.254,0.947,0.034,83,0.238
