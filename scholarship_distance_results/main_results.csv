@@ -1,0 +1,5 @@
+"Model","Effect_Type","Effect","Clustered_SE","CI_Lower","CI_Upper","P_Value","Observations","Significant_05"
+"Award Rate","Percentage Points",-6.4565,1.8285,-10.0405,-2.8726,8e-04,1577,"Yes"
+"Odds of Receiving Award","Odds Ratio",0.5719,0.1234,0.4491,0.7283,0,1577,"Yes"
+"Award Amount - All Applicants","Dollar Change",-590.2593,204.5302,-991.1386,-189.3801,0.0053,1577,"Yes"
+"Award Amount - Winners Only","Dollar Change",-1496.4104,806.716,-3077.5738,84.753,0.0695,336,"No"
