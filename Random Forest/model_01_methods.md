@@ -340,6 +340,123 @@ For the random forest: the relationships are close to linear in the log-odds and
 
 **Not shown:** causation. Matches may partly reflect student effort (client question 8). AGI is self-reported (client question 5).
 
+---
+
+## 12. Assumptions, and how each was checked
+
+Every assumption made writing the code or judging the model, with its status. Section 8 of the script (`_assumption_checks()`) reruns the model with each testable one relaxed; tables `tables/m01_assump_*.csv`.
+
+### 12.1 The five that matter most
+
+1. **Students are independent apart from repeat applicants.** Not true: each fund has a fixed number of awards, so students matched to the same fund compete, and their outcomes are negatively correlated within fund and year. Only person-level clustering is done. **Not tested;** it needs a match-level model with fund fixed effects (open item 1 in the findings log). This is the one assumption that could change an inference.
+2. **Reported AGI is true AGI.** Self-reported, unverified, 47% round thousands. Random error in a predictor biases its coefficient toward 1 (no effect), so the true income effect may be stronger than 0.81. **Untestable** without the client (question 5).
+3. **AGI is linear in the log-odds.** Rejected by the spline test ($p = 0.007$), and the reported model still uses the line. After the Holm correction (12.6) the spline test is no longer significant on its own ($p_{\text{Holm}} = 0.074$), but the same bend has shown up in every earlier analysis of this data (09-29, 10-06, 10-08), so it is not a new, isolated result.
+4. **`n_matched` measures eligibility, not effort.** If students pick their matches, it partly measures effort (client question 8). It also has a mechanical part: 75 students have no matches and no awards, and the model gets them right for free (12.4).
+5. **Four predictors are enough for the claims made.** GPA and HS-senior vs college status are left out; every coefficient means "holding these four fixed". Descriptive, not causal.
+
+### 12.2 Repeat applicants: same person or different?
+
+The model has **one row per student-year**. A person is identified by `fake_first|fake_last` (there is no applicant ID; the data supports the names being stable across years, see `data-notes.md`).
+
+| | n |
+|---|---|
+| people / student-years in the sample | 1,575 / 1,602 |
+| people with a row in both 2025 and 2026 | 27 |
+| their award rate in 2025 / 2026 | 51.9% / 25.9% |
+| same outcome in both years | 18 of 27 |
+| 2025 name collision (two different "Xai Amdur", one row kept) | 1 |
+| rows resubmitted with different answers (most complete kept) | 6 |
+
+How they were treated:
+
+- **For the coefficients**, a repeat is two observations (one per year). Their applications differ (a year older, different matches, often HS senior → college), so each year's row is a real application.
+- **For the standard errors**, they are one person: SEs are clustered on the name, so the two rows are not counted as independent evidence.
+- **In the 2025 → 2026 test**, a repeat's 2025 row helps train the model that scores their 2026 row. That could flatter the test.
+- **Within a year**, a person is never two rows: duplicates were resolved in `load.py`. The one name collision means two real 2025 applicants are one row, and one of them is missing.
+
+What happens when each is relaxed:
+
+| variant | n | AGI OR | matches OR | Worcester OR | woman OR |
+|---|---|---|---|---|---|
+| as reported | 1,602 | 0.806 | 1.209 | 0.677 | 0.907 |
+| each person once (first year only) | 1,575 | 0.798 | 1.219 | 0.643 | 0.915 |
+| drop collision and inconsistent resubmissions | 1,596 | 0.806 | 1.210 | 0.673 | 0.904 |
+
+| 2026 test set | n | Brier | Brier skill | AUC |
+|---|---|---|---|---|
+| all 2026 students (as reported) | 827 | 0.1450 | 0.108 | 0.722 |
+| repeats removed from the test set | 800 | 0.1425 | 0.118 | 0.736 |
+
+Nothing moves. The test **improves** without the repeats, so they did not flatter it: they are harder to predict, because half won in 2025 and only a quarter won again in 2026 (most are now college students, who are matched to fewer funds).
+
+### 12.3 Dropping the 35 other gender answers
+
+| variant | n | AGI OR | matches OR | Worcester OR |
+|---|---|---|---|---|
+| Woman/Man only, gender in the model (as reported) | 1,602 | 0.806 | 1.209 | 0.677 |
+| Woman/Man only, gender left out | 1,602 | 0.807 | 1.207 | 0.682 |
+| every gender answer, gender left out | 1,637 | 0.809 | 1.205 | 0.673 |
+
+No effect on the other coefficients.
+
+### 12.4 Zero-match students
+
+75 students, 0 awards.
+
+| variant | n | AGI OR | matches OR | Worcester OR ($p$) | 2026 Brier skill | 2026 AUC |
+|---|---|---|---|---|---|---|
+| all students (as reported) | 1,602 | 0.806 | 1.209 | 0.677 (0.047) | 0.108 | 0.722 |
+| 1+ match only | 1,527 | 0.805 | 1.194 | 0.706 (0.072) | 0.094 | 0.700 |
+
+Coefficients barely move. The scores fall, because the zero-match students are free points. **The random forest should be compared on both versions**, and the 1+ match one is the fairer bar.
+
+### 12.5 Year interactions, and an AGI × matches interaction
+
+LR tests adding each predictor × 2026 interaction to the full model:
+
+| interaction | $\chi^2$ | df | $p$ | OR 2025 | OR 2026 |
+|---|---|---|---|---|---|
+| AGI × 2026 | 0.23 | 1 | 0.63 | 0.79 | 0.82 |
+| matches × 2026 | 1.38 | 1 | 0.24 | 1.19 | 1.23 |
+| Worcester × 2026 | 0.83 | 1 | 0.36 | 0.59 | 0.77 |
+| woman × 2026 | 0.36 | 1 | 0.55 | 0.99 | 0.84 |
+| all four (joint) | 2.46 | 4 | 0.65 | | |
+
+No evidence the coefficients change between years, so pooling is reasonable.
+
+AGI × matches: $\chi^2_1 = 4.39$, $p = 0.036$. The AGI odds ratio per doubling is 0.93 at 3 matches, 0.84 at 7 and 0.74 at 12. That is the same pattern as the 10-06 and 10-08 findings: the income gradient is clearest among well-matched students. It does not survive the Holm correction ($p_{\text{Holm}} = 0.33$), so it stays "suggestive", as before.
+
+### 12.6 Multiple testing (Holm)
+
+16 tests were run. Holm's method sorts the $m$ $p$-values and compares the $k$-th smallest with $\alpha/(m-k+1)$; the adjusted $p$ is the smallest $\alpha$ at which it would be rejected, made monotone.
+
+Survive at 0.05: AGI, matches and Worcester alone; AGI and matches given the others. **Do not survive:** Worcester given the others (0.031 → 0.31), the AGI spline (0.007 → 0.074), the matches spline (0.049 → 0.39), AGI × matches (0.036 → 0.33). Every year interaction and gender test was already far from significant.
+
+Caveat: Holm treats the 16 as one family, which is conservative, since several are checks rather than claims. Even so, "Worcester lowers the odds at equal matches" is not established by this model alone.
+
+### 12.7 Randomized quantile residuals: does the pass depend on the seed?
+
+Each draw of $u_i$ is random, so section 7 rests on one draw. Over 500 seeds: sd 0.95–1.05, skew −0.18 to 0.20; Shapiro–Wilk rejects at 0.05 in **5.8%** of seeds (5% expected if the model is right). The KS test rejects in 0.8%; it runs low because $\hat\beta$ was fit to these data, which pulls residuals toward the model. The pass is not a lucky seed.
+
+### 12.8 Everything else
+
+| assumption | status |
+|---|---|
+| `any_award` marks winners; 2026 cycle complete | checked (120 of 124 funds awarded) |
+| dropping the 55 AGI < $1,000 doesn't bias the result | partly checked: they win at about 25%, like kept students under $50K; not a random group (24 report a benefit) |
+| `n_matched` counted right; every match counts the same | dedupe and drafts handled; equal weighting is questionable (a Halvey match is 1 award for 667 students) |
+| Worcester = town of residence is Worcester | assumed |
+| logit link | assumed; a probit gives near-identical probabilities |
+| enough events per parameter | about 333 winners for 5 slopes: fine |
+| large-sample Wald and LR approximations | fine at n = 1,602 |
+| LR tests ignore person clustering | negligible (27 repeats), but see 12.1 #1 |
+| binned residual bands honest | slightly optimistic (in-sample) |
+| VIF without logistic weights | standard; VIFs near 1, cannot matter |
+| 2026 is a fair test of new data | one year, n = 827; says nothing about 2027 if matching changes again |
+| bootstrap intervals honest | too narrow: ignores the 2025 fit's uncertainty and the fund competition |
+| no year adjustment when predicting 2026 | the model under-predicts 2026 slightly (18.9% vs 20.4%) |
+| predictors chosen without looking at this data | not quite: chosen with knowledge of earlier findings on the same data, so in-sample $p$-values are optimistic; the 2026 test is the honest check |
+
 ## Code map
 
 | section | function in `model_01_award.py` |
@@ -353,6 +470,7 @@ For the random forest: the relationships are close to linear in the log-odds and
 | 8 | `main()` §4 |
 | 9 | `main()` §5–6 |
 | 10 | `main()` §7, `brier()` |
+| 12 | `_assumption_checks()`, `_oos()` |
 
 ## References
 

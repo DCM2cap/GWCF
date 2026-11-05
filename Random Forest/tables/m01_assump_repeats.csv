@@ -1,0 +1,9 @@
+,value
+people in the sample,1575.0
+student-years in the sample,1602.0
+people with a row in both 2025 and 2026,27.0
+  their 2025 award rate,0.519
+  their 2026 award rate,0.259
+  same award outcome in both years,18.0
+"2025 rows flagged id_collision (two people, one name, one row kept)",1.0
+rows flagged general_rows_differ (resubmitted with different answers),6.0

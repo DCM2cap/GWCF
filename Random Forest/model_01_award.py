@@ -17,6 +17,9 @@ Predictors (chosen by Conor): AGI, number of matches, Worcester vs elsewhere, ge
   6. does each predictor matter? drop-one likelihood-ratio tests
   7. out of sample: train on 2025, test on 2026; Brier, Brier skill score, AUC,
      and the change in Brier when each predictor is dropped (paired bootstrap CI)
+  8. assumption checks (added 2026-11-05): repeat applicants, the gender exclusion, zero-match
+     students, year interactions, an AGI x matches interaction, randomized-residual seeds,
+     and a Holm correction for the number of tests run
 
 Why logistic and not SLR/MLR: the response is 0/1. Normality and equal variance of residuals
 cannot hold for a 0/1 response (residuals take two values; variance is p(1-p)), so the LINE
@@ -238,7 +241,159 @@ def main():
     cal = te.groupby("fifth", observed=True).agg(n=("y", "size"), mean_pred=("p", "mean"), actual=("y", "mean"))
     print("\n--- calibration on 2026 (fifths of predicted probability) ---\n" + cal.round(3).to_string())
     T("calibration", cal)
+
+    _assumption_checks(a)
     return a
+
+
+def _oos(d, formula="y ~ l2agi + n_matched + worc + woman", test_mask=None):
+    """Train on 2025, test on 2026 (optionally a subset of 2026). Returns n, Brier, BSS, AUC."""
+    tr, te = d[d.year == 2025], d[d.year == 2026]
+    if test_mask is not None:
+        te = te[test_mask(te, tr)]
+    p = fit(formula, tr, cluster=False).predict(te).values
+    y = te.y.values
+    bs, ref = brier(y, p), brier(y, np.full(len(y), tr.y.mean()))
+    return {"test_n": len(te), "brier": bs, "brier_skill": 1 - bs / ref, "auc": roc_auc_score(y, p)}
+
+
+def _coefs(f, terms=("l2agi", "n_matched", "worc", "woman")):
+    return {f"OR_{t}": np.exp(f.params[t]) for t in terms if t in f.params} | \
+           {f"p_{t}": f.pvalues[t] for t in terms if t in f.params}
+
+
+def _assumption_checks(a):
+    """Section 8. Each check reruns the model with one assumption relaxed and reports what moves."""
+    print("\n=== 8. assumption checks ===")
+    full_f = "y ~ l2agi + n_matched + worc + woman + yr26"
+    base = fit(full_f, a)
+
+    # ---- 8a. repeat applicants -------------------------------------------------------
+    # The model has one row per student-YEAR. A person who applied in both years is two rows.
+    # Standard errors are clustered on the person (fake_first|fake_last), so the two rows are
+    # treated as one person for uncertainty, but as two observations for the coefficients and in
+    # the 2025 -> 2026 split, where a repeat's 2025 row trains the model that scores their 2026 row.
+    both = a.groupby("person").year.nunique()
+    repeat_people = set(both[both > 1].index)
+    a = a.assign(repeat=a.person.isin(repeat_people))
+    rp = a[a.repeat]
+    rep = pd.Series({
+        "people in the sample": a.person.nunique(),
+        "student-years in the sample": len(a),
+        "people with a row in both 2025 and 2026": len(repeat_people),
+        "  their 2025 award rate": round(rp[rp.year == 2025].y.mean(), 3),
+        "  their 2026 award rate": round(rp[rp.year == 2026].y.mean(), 3),
+        "  same award outcome in both years": int((rp.pivot_table(index="person", columns="year", values="y")
+                                                  .pipe(lambda t: (t[2025] == t[2026]).sum()))),
+        "2025 rows flagged id_collision (two people, one name, one row kept)": int(a.id_collision.fillna(False).astype(bool).sum()),
+        "rows flagged general_rows_differ (resubmitted with different answers)": int(a.general_rows_differ.fillna(False).astype(bool).sum()),
+    })
+    print("--- 8a. repeat applicants ---\n" + rep.to_string()); T("assump_repeats", rep.to_frame("value"))
+
+    rows = []
+    rows.append({"variant": "as reported (all rows, clustered by person)", "n": int(base.nobs)} | _coefs(base))
+    first = a.sort_values("year").drop_duplicates("person")             # each person once: first year seen
+    f1 = fit(full_f, first)
+    rows.append({"variant": "each person once (first year only)", "n": int(f1.nobs)} | _coefs(f1))
+    clean = a[~a.id_collision.fillna(False).astype(bool) & ~a.general_rows_differ.fillna(False).astype(bool)]
+    f2 = fit(full_f, clean)
+    rows.append({"variant": "drop name collision and inconsistent resubmissions", "n": int(f2.nobs)} | _coefs(f2))
+    rc = pd.DataFrame(rows).set_index("variant")
+    print(rc.round(4).to_string()); T("assump_repeats_coefs", rc)
+
+    oo = pd.DataFrame([
+        {"test set": "all 2026 students"} | _oos(a),
+        {"test set": "2026 students NOT in 2025 (repeats removed from test)"} |
+        _oos(a, test_mask=lambda te, tr: ~te.person.isin(set(tr.person))),
+    ]).set_index("test set")
+    print(oo.round(4).to_string()); T("assump_repeats_oos", oo)
+
+    # ---- 8b. gender exclusion --------------------------------------------------------
+    s = pd.read_csv(C.PROCESSED_DIR / "students_clean.csv", dtype={"zip5": str}, low_memory=False)
+    g = s[s.year.isin(C.DEMOGRAPHIC_YEARS) & s.agi.notna()].copy()
+    g["y"] = g.any_award.astype(int); g["l2agi"] = np.log2(g.agi)
+    g["worc"] = g.worcester.astype(bool).astype(int); g["yr26"] = (g.year == 2026).astype(int)
+    g["person"] = g.fake_first.str.strip() + "|" + g.fake_last.str.strip()
+    no_g = "y ~ l2agi + n_matched + worc + yr26"
+    ge = pd.DataFrame([
+        {"variant": "Woman/Man only, gender in model (as reported)", "n": int(base.nobs)} | _coefs(base),
+        {"variant": "Woman/Man only, gender left out", "n": len(a)} | _coefs(fit(no_g, a)),
+        {"variant": "every gender answer, gender left out", "n": len(g)} | _coefs(fit(no_g, g)),
+    ]).set_index("variant")
+    print("\n--- 8b. does dropping the 35 other gender answers move anything? ---\n" + ge.round(4).to_string())
+    T("assump_gender", ge)
+
+    # ---- 8c. zero-match students -------------------------------------------------------
+    z = a[a.n_matched > 0]
+    zf = fit(full_f, z)
+    zc = pd.DataFrame([
+        {"variant": "all students (as reported)", "n": int(base.nobs)} | _coefs(base) | _oos(a),
+        {"variant": "1+ match only", "n": int(zf.nobs)} | _coefs(zf) | _oos(z),
+    ]).set_index("variant")
+    print(f"\n--- 8c. zero-match students ({(a.n_matched == 0).sum()} students, "
+          f"{int(a[a.n_matched == 0].y.sum())} awards): coefficients and 2026 scores without them ---")
+    print(zc.round(4).to_string()); T("assump_zero_match", zc)
+
+    # ---- 8d. same coefficients in both years? ------------------------------------------
+    base_nc = fit(full_f, a, cluster=False)
+    rows = []
+    for t in TERMS.values():
+        f = fit(f"{full_f} + {t}:yr26", a, cluster=False)
+        stat, df, p = lr_test(f, base_nc)
+        rows.append({"test": f"{t} x 2026", "lr_chi2": stat, "df": df, "p": p,
+                     "OR_2025": np.exp(f.params[t]), "OR_2026": np.exp(f.params[t] + f.params[f"{t}:yr26"])})
+    fj = fit(f"{full_f} + (l2agi + n_matched + worc + woman):yr26", a, cluster=False)
+    stat, df, p = lr_test(fj, base_nc)
+    rows.append({"test": "all four x 2026 (joint)", "lr_chi2": stat, "df": df, "p": p})
+    yi = pd.DataFrame(rows).set_index("test")
+    print("\n--- 8d. do the coefficients differ between 2025 and 2026? ---\n" + yi.round(4).to_string())
+    T("assump_year_interactions", yi)
+
+    # ---- 8e. AGI x matches -------------------------------------------------------------
+    fi = fit(f"{full_f} + l2agi:n_matched", a, cluster=False)
+    stat, df, p = lr_test(fi, base_nc)
+    b1, b3 = fi.params["l2agi"], fi.params["l2agi:n_matched"]
+    ix = pd.Series({"lr_chi2": stat, "df": df, "p": p, "OR_interaction": np.exp(b3),
+                    "AGI OR per doubling at 3 matches": np.exp(b1 + 3 * b3),
+                    "AGI OR per doubling at 7 matches": np.exp(b1 + 7 * b3),
+                    "AGI OR per doubling at 12 matches": np.exp(b1 + 12 * b3)})
+    print("\n--- 8e. does the AGI effect depend on matches? ---\n" + ix.round(4).to_string())
+    T("assump_agi_x_matches", ix.to_frame("value"))
+
+    # ---- 8f. randomized quantile residuals: does the pass depend on the seed? ------------
+    p_hat = base.predict(a).values; y = a.y.values
+    lo = np.where(y == 1, 1 - p_hat, 0.0); hi = np.where(y == 1, 1.0, 1 - p_hat)
+    rows = []
+    for seed in range(500):
+        rq = stats.norm.ppf(np.random.default_rng(seed).uniform(lo, hi))
+        rows.append({"sd": rq.std(ddof=1), "skew": stats.skew(rq), "shapiro_p": stats.shapiro(rq).pvalue,
+                     "ks_p": stats.kstest(rq, "norm").pvalue})
+    sd = pd.DataFrame(rows)
+    sq = pd.Series({"seeds": len(sd), "sd min": sd["sd"].min(), "sd max": sd["sd"].max(),
+                    "skew min": sd["skew"].min(), "skew max": sd["skew"].max(),
+                    "share Shapiro p < 0.05": (sd.shapiro_p < 0.05).mean(),
+                    "share KS p < 0.05": (sd.ks_p < 0.05).mean(),
+                    "(if the model is right, both shares are about 0.05)": np.nan})
+    print("\n--- 8f. randomized quantile residuals over 500 seeds ---\n" + sq.round(4).to_string())
+    T("assump_rqr_seeds", sq.to_frame("value"))
+
+    # ---- 8g. multiple testing ------------------------------------------------------------
+    # Holm: sort the m p-values; the k-th smallest is compared with alpha / (m - k + 1).
+    one = pd.read_csv(TABLE_DIR / "m01_one_predictor.csv", index_col=0)
+    lin = pd.read_csv(TABLE_DIR / "m01_linearity.csv", index_col=0)
+    drop = pd.read_csv(TABLE_DIR / "m01_drop_one.csv", index_col=0)
+    fam = pd.concat([
+        one.p_lr.rename(lambda k: f"one predictor: {k}"),
+        lin.p.rename(lambda k: f"spline vs line: {k}"),
+        drop.p.rename(lambda k: f"drop one: {k}"),
+        yi.p.rename(lambda k: f"year interaction: {k}"),
+        pd.Series({"AGI x matches": p}),
+    ]).rename("p").to_frame()
+    from statsmodels.stats.multitest import multipletests
+    fam["p_holm"] = multipletests(fam.p, method="holm")[1]
+    fam["significant_after_holm"] = fam.p_holm < 0.05
+    print(f"\n--- 8g. Holm correction over the {len(fam)} tests run ---\n" + fam.round(4).to_string())
+    T("assump_holm", fam)
 
 
 def _residual_checks(f, a):
