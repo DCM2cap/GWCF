@@ -149,3 +149,63 @@ clean_data |>
 ```
 
 
+
+Some applicants pick “Other” in hs and type their school into High School Name Other. This chunk merges the two into a single column called school.
+
+```{r}
+clean_data <- clean_data |>
+  mutate(
+    school = if_else(str_to_lower(hs) == "other", `High School Name Other`, hs),
+    school = coalesce(school, `High School Name Other`)
+  )
+
+# How many applicants have no school?
+sum(is.na(clean_data$school))
+
+# Most common schools
+clean_data |> count(school, sort = TRUE) |> head(15)
+```
+
+
+Geocoding is slow (about 1 second per lookup), so we only look up each school once, not once per applicant. This chunk builds that list. It also adds the town and state to each school name, which helps the search find the right school (there are a lot of “Lincoln High Schools”).
+
+```{r}
+school_list <- clean_data |>
+  mutate(
+    town_clean  = if_else(str_to_lower(town) == "other", `Other CityTown`, town),
+    town_clean  = coalesce(town_clean, `Other CityTown`),
+    state_clean = if_else(str_to_lower(`State of Residence`) == "other",
+                          `State of Residence  Other`, `State of Residence`),
+    state_clean = coalesce(state_clean, `State of Residence  Other`)
+  ) |>
+  filter(!is.na(school)) |>
+  distinct(school, town_clean, state_clean) |>
+  mutate(address = paste(school, town_clean, state_clean, "USA", sep = ", "))
+
+nrow(school_list)
+head(school_list, 10)
+```
+
+If the saved file school_coords.csv already exists, it reads that instead of searching again. This keeps future knits fast.
+If the file doesn’t exist, it sends each address to OpenStreetMap and gets back latitude (hs_lat) and longitude (hs_lon), then saves the results.
+The last two lines count how many schools were found and how many weren’t.
+
+
+```{r}
+library(tidygeocoder)
+
+dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)
+school_file <- "data/processed/school_coords.csv"
+
+if (file.exists(school_file)) {
+  school_coords <- read_csv(school_file, show_col_types = FALSE)
+} else {
+  school_coords <- school_list |>
+    geocode(address = address, method = "osm", lat = hs_lat, long = hs_lon)
+  write_csv(school_coords, school_file)
+}
+
+# How many schools were found vs. not found?
+sum(!is.na(school_coords$hs_lat))
+sum(is.na(school_coords$hs_lat))
+```
