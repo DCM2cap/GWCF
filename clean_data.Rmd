@@ -1,0 +1,151 @@
+---
+title: "clean"
+author: "Han Pham"
+date: "2026-11-03"
+output: html_document
+---
+
+#```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+#```
+```{r}
+library(dplyr)
+library(readr)
+library(stringr)
+library(ggplot2)
+
+# I set all varaibles as char to make them consistent so that I can stack them later. I would change the variable type later. 
+d25 <- read_csv("data/raw/deidScholarship25.csv",
+                col_types = cols(.default = col_character())
+                )
+d26 <- read_csv("data/raw/deidScholarship26.csv",
+                col_types = cols(.default = col_character())
+                )
+```
+I want to combine 2025 and 2026 data sets into one large data set. 
+
+1) Add the year in each of the data sets and then stack the 2 data  sets into one big data set. I also create a new variable, "applicant_id", as a indentified in case if I want to connect each cluster assignment back to its original applicant record.
+
+```{r}
+d25 <- d25 |>
+  mutate(year=2025,
+         row_num = row_number() + 1) 
+
+d26 <- d26 |>
+  mutate(year=2026,
+         row_num = row_number() + 1)
+
+clean_data <- bind_rows(d25,d26) |>
+  mutate(
+    applicant_id = paste(year,row_num, sep = "")
+  )
+```
+
+Some columns contain extra spaces, blank strings or missing values. So, I want to remove extra spaces and replace empty strings with NA. 
+
+```{r}
+clean_data <- clean_data |>
+  mutate(across(
+    where(is.character),
+    ~ na_if(str_trim(.x), "")
+  ))
+```
+
+I want to rename some variables that would potentially be useful for clustering/analysis later. 
+
+```{r}
+clean_data <- clean_data |>
+  rename(
+    agi = `Adjusted  Household Gross Income`,
+    household_size = `Family Household Size`,
+    household_members_in_college = `Household Members Currently in College`,
+    public_benefits = `Public Benefits`,
+    amount_awarded = `Amount Awarded`,
+    student_status = `Student Status`,
+    field_of_study = `Intended Field of Study`,
+    gpa_raw = GPA,
+    age = `Current Age`,
+    ap = `AP Courses`,
+    act = `Your ACT Score`,
+    sat = `Your SAT Score`,
+    hisp = `HispanicLatino`,
+    eth = `RaceEthnicity`,
+    hs = `High School Name`,
+    sex = `Gender`,
+    town = `CityTown of Residence`,
+    career = `Career Industry`,
+    fav_college = `Top Choice CollegeUniversity You Plan to Attend`,
+    sub_status = `Submission Status`
+  )
+```
+
+Since I imported all variables as char, I now need to convert some numerical variables to numbers.
+
+```{r}
+clean_data <- clean_data |>
+  mutate(
+    agi = parse_number(agi),
+    amount_awarded = parse_number(amount_awarded),
+    gpa_raw = parse_number(gpa_raw),
+    age = parse_number(age),
+    ap = parse_number(ap),
+    act = parse_number(act),
+    sat = parse_number(sat),
+    household_size = as.numeric(household_size)
+  )
+
+```
+
+Check if there is negative agi.
+```{r}
+summary(clean_data$agi)
+```
+--> There is negatiev AGI so I would want to drop that. 
+
+Check for valid household size entries
+
+```{r}
+clean_data |>
+  count(household_size, sort = TRUE)
+```
+
+--> There are household of 41 and 51. I would want to drop that 
+
+
+1) Drop applicants with negative AGI
+
+2) Only keep household sizes from 1-15.
+
+```{r}
+clean_data <- clean_data |>
+  filter(
+    agi >= 0,
+    household_size > 0 & household_size <= 15
+  )
+```
+
+
+Create a new column `awarded` to indicates whether an applicant received a scholarship based on amount_awarded.
+```{r}
+clean_data <- clean_data |>
+  mutate(
+    awarded = if_else(amount_awarded > 0, TRUE, FALSE, missing = FALSE)
+  )
+```
+
+```{r} 
+clean_data |>
+  summarise(
+    total = n(),
+    reported = sum(!is.na(`Out of Pocket Costs`)),
+    missing = sum(is.na(`Out of Pocket Costs`))
+  )
+```
+
+
+```{r}
+#clean_data <- clean_data |>
+#  select(-c(`Other CityTown`, `Residence Zip Code`, `Other Major`, `Request Status`,`High School Name Other`, Other CollegeUniversity,))
+```
+
+
