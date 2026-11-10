@@ -428,6 +428,8 @@ AGI × matches: $\chi^2_1 = 4.39$, $p = 0.036$. The AGI odds ratio per doubling 
 
 ### 12.6 Multiple testing (Holm)
 
+**Significance throughout the folder: α = 0.05, two-sided, family-wise, Holm within each family of tests.** Here the family is the 16 model tests. (The EDA in `eda_01_regression.md` uses the same rule, with each grouping table as its own family.)
+
 16 tests were run. Holm's method sorts the $m$ $p$-values and compares the $k$-th smallest with $\alpha/(m-k+1)$; the adjusted $p$ is the smallest $\alpha$ at which it would be rejected, made monotone.
 
 Survive at 0.05: AGI, matches and Worcester alone; AGI and matches given the others. **Do not survive:** Worcester given the others (0.031 → 0.31), the AGI spline (0.007 → 0.074), the matches spline (0.049 → 0.39), AGI × matches (0.036 → 0.33). Every year interaction and gender test was already far from significant.
