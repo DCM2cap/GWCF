@@ -311,7 +311,7 @@ Resample the 827 test students with replacement $B = 2{,}000$ times, recompute $
 | Worcester | +0.0002 | −0.0015 to +0.0019 | 57% |
 | woman | −0.00001 | −0.00004 to +0.00001 | 18% |
 
-Caveat: this bootstrap holds the fitted models fixed and resamples only the test set, so it ignores uncertainty in the 2025 fit. The intervals are, if anything, too narrow.
+Caveat: this bootstrap holds the fitted models fixed and resamples only the test set, so it ignores uncertainty in the 2025 fit. The intervals are, if anything, too narrow. **Superseded by `model_02_bootstrap.md`**, which resamples people and refits every model in every replicate: intervals come out 1.1–1.4 times wider, and no conclusion changes.
 
 **Calibration on 2026** (fifths of predicted probability):
 
