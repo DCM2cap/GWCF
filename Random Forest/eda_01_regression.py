@@ -11,9 +11,9 @@ Built 2026-11-10. Five parts:
   4. influence: Cook's distance / dfbetas; refit without the most influential students
   5. the AGI shape in detail: spline with a confidence band, inside/outside Worcester, by match band
 
-Significance: alpha = 0.05, two-sided, family-wise. Holm's method is applied within each family of
-tests (each grouping table in part 3, the chi-square tests in part 1, the shape tests in part 5);
-tables carry both the raw p and the Holm-adjusted p.
+Significance: alpha = 0.003, two-sided, family-wise, Bonferroni within each family of tests (each
+grouping table in part 3, the chi-square tests in part 1, the shape tests in part 5); see
+testing_rules.py. Tables carry the raw p, the family size m and the adjusted p.
 
 Reads data/processed only, reuses load_sample() and fit() from model_01_award.py.
 Tables -> tables/e01_*.csv; figures -> figures/e01_*.png.
@@ -33,7 +33,7 @@ import matplotlib.pyplot as plt
 import statsmodels.formula.api as smf
 import warnings
 from scipy import stats
-from statsmodels.stats.multitest import multipletests
+from testing_rules import ALPHA, adjust
 
 import config as CFG
 from model_01_award import load_sample, fit, lr_test
@@ -42,13 +42,7 @@ pd.set_option("display.width", 200); pd.set_option("display.max_columns", 40)
 TABLE_DIR, FIG_DIR = HERE / "tables", HERE / "figures"
 T = lambda name, df: df.to_csv(TABLE_DIR / f"e01_{name}.csv")
 FULL = "y ~ l2agi + n_matched + worc + woman + yr26"
-ALPHA = 0.05                                    # two-sided, family-wise, Holm within each family
 
-
-def holm(p):
-    """Holm-adjusted p-values: sort the m p-values; the k-th smallest is multiplied by (m - k + 1),
-    then made non-decreasing. Reject where the adjusted p < ALPHA. Valid under any dependence."""
-    return multipletests(np.asarray(p, float), alpha=ALPHA, method="holm")[1]
 BLUE, ORANGE, GREY = "#1f77b4", "#ff7f0e", "0.45"
 # AGI bin edges between round numbers, so the heaps at $150K / $200K sit mid-bin (decision D32)
 AGI_EDGES = [0, 37.5e3, 62.5e3, 87.5e3, 112.5e3, 137.5e3, 162.5e3, 187.5e3, 237.5e3, 312.5e3, np.inf]
@@ -111,7 +105,7 @@ def part1_bivariate(a):
         rows.append({"table": name, "levels": len(t), "chi2": chi2, "df": dof, "p": p,
                      "cramers_v": np.sqrt(chi2 / (t.n.sum() * (min(ct.shape) - 1)))})
     cs = pd.DataFrame(rows).set_index("table")
-    cs["p_holm"] = holm(cs.p); cs["significant"] = cs.p_holm < ALPHA
+    cs["m"] = len(cs); cs["p_adj"] = adjust(cs.p); cs["significant"] = cs.p_adj < ALPHA
     print("\n--- chi-square, award vs each variable ---\n" + cs.round(4).to_string()); T("chisq", cs)
 
     # two-way: AGI band x match band, and Worcester x match band (counts, then rates)
@@ -208,8 +202,8 @@ def part3_where_wrong(a):
         g["z"] = (g.mean_resid * g.n) / np.sqrt(v)
         g = g[g.n >= min_n].sort_values("z")
         g["p"] = 2 * stats.norm.sf(g.z.abs())
-        g["p_holm"] = holm(g.p)                       # family = the groups in this table
-        g["significant"] = g.p_holm < ALPHA
+        g["m"] = len(g); g["p_adj"] = adjust(g.p)       # family = the groups in this table
+        g["significant"] = g.p_adj < ALPHA
         out[name] = g
         if name in ("town", "school"):
             show = pd.concat([g.head(5), g.tail(5)])
@@ -218,11 +212,11 @@ def part3_where_wrong(a):
             print(f"\n--- by {name} ---\n" + g.round(3).to_string())
         T(f"resid_by_{name}", g)
 
-    # Holm within each table: which groups survive?
+    # Bonferroni within each table: which groups survive?
     for name, g in out.items():
         hits = g[g.significant]
-        print(f"{name}: {len(g)} groups; significant after Holm (alpha {ALPHA}): "
-              + (", ".join(f"{i} (z={r.z:+.2f}, p_holm={r.p_holm:.4f})" for i, r in hits.iterrows()) if len(hits) else "none"))
+        print(f"{name}: {len(g)} groups; significant after Bonferroni (alpha {ALPHA}): "
+              + (", ".join(f"{i} (z={r.z:+.2f}, p_adj={r.p_adj:.4f})" for i, r in hits.iterrows()) if len(hits) else "none"))
 
     # by fund: for each fund, award rate of its matched pool vs the model's predicted rate for them
     m = pd.read_csv(CFG.PROCESSED_DIR / "matches_clean.csv", low_memory=False)
@@ -252,7 +246,7 @@ def part3_where_wrong(a):
         axi.set_yticks(range(len(g))); axi.set_yticklabels(
             [f"{i}  *" if sig else i for i, sig in zip(g.index, g.significant)], fontsize=5.5)
         axi.axvline(0, color="0.2", lw=0.8); axi.set_xlabel("z of mean residual (blue = model under-predicts)")
-        axi.set_title(f"by {name} (n ≥ 20); solid with * = significant after Holm, α = {ALPHA}", fontsize=9)
+        axi.set_title(f"by {name} (n ≥ 20); solid with * = significant after Bonferroni, α = {ALPHA}", fontsize=9)
     fig.tight_layout(); fig.savefig(FIG_DIR / "e01_resid_by_group.png", dpi=150); plt.close(fig)
 
 
@@ -375,7 +369,7 @@ def part5_agi_shape(a):
         stat, df, p = lr_test(f1, base)
         rows.append({"test": lab, "n": len(d), "lr_chi2": stat, "df": df, "p": p})
     tt = pd.DataFrame(rows).set_index("test")
-    tt["p_holm"] = holm(tt.p); tt["significant"] = tt.p_holm < ALPHA
+    tt["m"] = len(tt); tt["p_adj"] = adjust(tt.p); tt["significant"] = tt.p_adj < ALPHA
     print("\n--- does the AGI shape differ by group? ---\n" + tt.round(4).to_string()); T("agi_shape_tests", tt)
 
 

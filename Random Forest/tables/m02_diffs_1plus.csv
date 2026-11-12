@@ -1,25 +1,25 @@
-,bootstrap,family,comparison,delta,lo,hi,share_positive,p_boot,p_holm,significant
-0,person (refit),vs base rate,Brier(base rate) − Brier(all four),0.016038882618962025,0.007265247068194385,0.023013055210341794,0.9995,0.001,0.003,True
-1,person (refit),vs base rate,Brier(base rate) − Brier(only matches),0.014386944269777935,0.007766573343277686,0.0211330653097482,0.9995,0.001,0.003,True
-2,person (refit),vs base rate,Brier(base rate) − Brier(only AGI),0.0017536678502065028,-0.0030615757168798545,0.00506167179197486,0.7965,0.407,0.407,False
-3,person (refit),drop one,Brier(all four minus AGI) − Brier(all four),0.0017890064564558272,-0.0025961147981656677,0.004645949180326647,0.829,0.342,1.0,False
-4,person (refit),drop one,Brier(all four minus matches) − Brier(all four),0.01194389124991313,0.006132883924482073,0.0177437836858989,1.0,0.0005,0.002,True
-5,person (refit),drop one,Brier(all four minus Worcester) − Brier(all four),0.00015982314879908754,-0.002849200277109806,0.0017884039800824584,0.524,0.952,1.0,False
-6,person (refit),drop one,Brier(all four minus woman) − Brier(all four),-4.523139711937185e-05,-0.0020874770480094743,0.0008271191543560014,0.379,0.758,1.0,False
-7,person (refit),all four vs only matches,Brier(only matches) − Brier(all four),0.00165193834918409,-0.0037171008094670573,0.00450343214541649,0.7175,0.565,0.565,False
-0,town (refit),vs base rate,Brier(base rate) − Brier(all four),0.016038882618962025,0.007636562667083047,0.02285997906076428,1.0,0.001,0.003,True
-1,town (refit),vs base rate,Brier(base rate) − Brier(only matches),0.014386944269777935,0.008186267444736998,0.02145672798776843,1.0,0.001,0.003,True
-2,town (refit),vs base rate,Brier(base rate) − Brier(only AGI),0.0017536678502065028,-0.0034662935151788116,0.005698844239023752,0.784,0.432,0.432,False
-3,town (refit),drop one,Brier(all four minus AGI) − Brier(all four),0.0017890064564558272,-0.002553613757494687,0.004734734327657028,0.832,0.336,1.0,False
-4,town (refit),drop one,Brier(all four minus matches) − Brier(all four),0.01194389124991313,0.006131853660167692,0.018352994115557852,1.0,0.001,0.004,True
-5,town (refit),drop one,Brier(all four minus Worcester) − Brier(all four),0.00015982314879908754,-0.002716381690718205,0.002072868690525814,0.565,0.87,1.0,False
-6,town (refit),drop one,Brier(all four minus woman) − Brier(all four),-4.523139711937185e-05,-0.002027463610187911,0.0006830547677846145,0.395,0.79,1.0,False
-7,town (refit),all four vs only matches,Brier(only matches) − Brier(all four),0.00165193834918409,-0.0034524494951035773,0.00464597716474654,0.712,0.576,0.576,False
-0,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(all four),0.016038882618962025,0.009400184703101088,0.023180392420919224,1.0,0.0005,0.0015,True
-1,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(only matches),0.014386944269777935,0.008432981894145585,0.020476927680114144,1.0,0.0005,0.0015,True
-2,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(only AGI),0.0017536678502065028,-0.0017071566545437734,0.005131952389707503,0.8345,0.331,0.331,False
-3,"old: test only, fit fixed",drop one,Brier(all four minus AGI) − Brier(all four),0.0017890064564558272,-0.0012456681123786597,0.004643795196816202,0.875,0.25,0.75,False
-4,"old: test only, fit fixed",drop one,Brier(all four minus matches) − Brier(all four),0.01194389124991313,0.006761572956741736,0.01721498387039223,1.0,0.0005,0.002,True
-5,"old: test only, fit fixed",drop one,Brier(all four minus Worcester) − Brier(all four),0.00015982314879908754,-0.0014384198878941885,0.0017625707358871992,0.5685,0.863,0.863,False
-6,"old: test only, fit fixed",drop one,Brier(all four minus woman) − Brier(all four),-4.523139711937185e-05,-0.00013384251834085842,4.543401103391856e-05,0.167,0.334,0.75,False
-7,"old: test only, fit fixed",all four vs only matches,Brier(only matches) − Brier(all four),0.00165193834918409,-0.0014872174693490558,0.00472760239633847,0.846,0.308,0.308,False
+,bootstrap,family,comparison,delta,lo,hi,share_positive,p_boot,m,p_adj,significant
+0,person (refit),vs base rate,Brier(base rate) − Brier(all four),0.016038882618962025,0.007651240674857269,0.022905897913019814,0.9999,0.0002,3,0.0006000000000000001,True
+1,person (refit),vs base rate,Brier(base rate) − Brier(only matches),0.014386944269777935,0.008063057028777654,0.021058640182463288,0.9999,0.0002,3,0.0006000000000000001,True
+2,person (refit),vs base rate,Brier(base rate) − Brier(only AGI),0.0017536678502065028,-0.0030020151256898177,0.005048084805755645,0.8021,0.3958,3,1.0,False
+3,person (refit),drop one,Brier(all four minus AGI) − Brier(all four),0.0017890064564558272,-0.002383797781586734,0.004686627186078433,0.832,0.336,4,1.0,False
+4,person (refit),drop one,Brier(all four minus matches) − Brier(all four),0.01194389124991313,0.0062111942406929185,0.017881156326850268,1.0,0.0001,4,0.0004,True
+5,person (refit),drop one,Brier(all four minus Worcester) − Brier(all four),0.00015982314879908754,-0.0027685783691879613,0.0018305550858495443,0.5346,0.9308,4,1.0,False
+6,person (refit),drop one,Brier(all four minus woman) − Brier(all four),-4.523139711937185e-05,-0.0021210348190110863,0.0008580193753430652,0.3939,0.7878,4,1.0,False
+7,person (refit),all four vs only matches,Brier(only matches) − Brier(all four),0.00165193834918409,-0.0034279749166270745,0.00455671114047994,0.7187,0.5626,1,0.5626,False
+0,town (refit),vs base rate,Brier(base rate) − Brier(all four),0.016038882618962025,0.008110472250411756,0.02316337088286782,1.0,0.00025,3,0.00075,True
+1,town (refit),vs base rate,Brier(base rate) − Brier(only matches),0.014386944269777935,0.008289557667424166,0.02137981450698439,1.0,0.00025,3,0.00075,True
+2,town (refit),vs base rate,Brier(base rate) − Brier(only AGI),0.0017536678502065028,-0.003287437101664957,0.005397283354987625,0.783,0.434,3,1.0,False
+3,town (refit),drop one,Brier(all four minus AGI) − Brier(all four),0.0017890064564558272,-0.002391500718646934,0.004784239660907623,0.82925,0.3415,4,1.0,False
+4,town (refit),drop one,Brier(all four minus matches) − Brier(all four),0.01194389124991313,0.006196196305585169,0.018507626131993513,1.0,0.00025,4,0.001,True
+5,town (refit),drop one,Brier(all four minus Worcester) − Brier(all four),0.00015982314879908754,-0.002498858338037182,0.002072042560781101,0.5545,0.891,4,1.0,False
+6,town (refit),drop one,Brier(all four minus woman) − Brier(all four),-4.523139711937185e-05,-0.00199388483700969,0.0007174795119094567,0.3955,0.791,4,1.0,False
+7,town (refit),all four vs only matches,Brier(only matches) − Brier(all four),0.00165193834918409,-0.003233765536756536,0.004808109575453824,0.71325,0.5735,1,0.5735,False
+0,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(all four),0.016038882618962025,0.009182892673751693,0.023209416697682003,1.0,0.0001,3,0.00030000000000000003,True
+1,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(only matches),0.014386944269777935,0.008314885872196085,0.020742597318500627,1.0,0.0001,3,0.00030000000000000003,True
+2,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(only AGI),0.0017536678502065028,-0.0017079549546389406,0.0052722635054526755,0.8401,0.3198,3,0.9593999999999999,False
+3,"old: test only, fit fixed",drop one,Brier(all four minus AGI) − Brier(all four),0.0017890064564558272,-0.0011739362157211863,0.0047663517908863185,0.8821,0.2358,4,0.9432,False
+4,"old: test only, fit fixed",drop one,Brier(all four minus matches) − Brier(all four),0.01194389124991313,0.0067453575780373224,0.01730905213971642,1.0,0.0001,4,0.0004,True
+5,"old: test only, fit fixed",drop one,Brier(all four minus Worcester) − Brier(all four),0.00015982314879908754,-0.0014375882127333442,0.0017506819533981573,0.5711,0.8578,4,1.0,False
+6,"old: test only, fit fixed",drop one,Brier(all four minus woman) − Brier(all four),-4.523139711937185e-05,-0.00013292756461759717,4.487229493674577e-05,0.1629,0.3258,4,1.0,False
+7,"old: test only, fit fixed",all four vs only matches,Brier(only matches) − Brier(all four),0.00165193834918409,-0.001469408812345998,0.004721720301245602,0.85,0.3,1,0.3,False

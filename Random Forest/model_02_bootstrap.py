@@ -14,9 +14,10 @@ Design (one replicate):
      against the training-set award rate, AUC).
   4. Record every model's scores, and the differences between models scored on the SAME
      resampled students (paired), which is what "does model A beat model B" needs.
-B = 2,000 replicates. 95% percentile intervals. Two-sided bootstrap p-value for a difference =
-2 x min(share of replicates above 0, share below 0). Holm across each family of differences,
-alpha = 0.05 (the folder's rule).
+B = 10,000 replicates. 95% percentile intervals (descriptive). Two-sided bootstrap p-value for a
+difference = 2 x min(share of replicates above 0, share below 0), floored at 1/B. Bonferroni within
+each family of differences at alpha = 0.003 (testing_rules.py). B is 10,000 because the smallest
+p a bootstrap can report is 1/B: with a family of 4, significance at 0.003 needs p < 0.00075.
 
 Also run, for comparison:
   - the OLD bootstrap (fixed 2025 fit, resample 2026 students only), to show how much it understated
@@ -49,7 +50,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score
-from statsmodels.stats.multitest import multipletests
+from testing_rules import ALPHA, adjust
 
 from model_01_award import load_sample
 
@@ -58,9 +59,8 @@ pd.set_option("display.width", 200); pd.set_option("display.max_columns", 40)
 TABLE_DIR, FIG_DIR = HERE / "tables", HERE / "figures"
 T = lambda name, df: df.to_csv(TABLE_DIR / f"m02_{name}.csv")
 SEED = 20261110
-B = 2000
-B_TOWN = 1000
-ALPHA = 0.05
+B = 10000
+B_TOWN = 4000
 
 FEATS = {"AGI": "l2agi", "matches": "n_matched", "Worcester": "worc", "woman": "woman"}
 ALL4 = list(FEATS.values())
@@ -104,13 +104,13 @@ def scores(y, preds, base_brier):
     return out
 
 
-def one_run(tr, te):
-    preds = {name: f(tr, te) for name, f in MODELS.items()}
+def one_run(tr, te, models=None):
+    preds = {name: f(tr, te) for name, f in (models or MODELS).items()}
     y = te.y.to_numpy(float)
     return scores(y, preds, np.mean((preds["base rate"] - y) ** 2)), preds
 
 
-def bootstrap(a, cluster_col, n_rep, seed, strata_col=None):
+def bootstrap(a, cluster_col, n_rep, seed, strata_col=None, models=None):
     """Cluster bootstrap: draw clusters with replacement; each brings all its rows (both years).
     With strata_col, clusters are drawn separately within each stratum, keeping each stratum's
     number of clusters fixed."""
@@ -126,7 +126,7 @@ def bootstrap(a, cluster_col, n_rep, seed, strata_col=None):
         d = a.iloc[idx]
         tr, te = d[d.year == 2025], d[d.year == 2026]
         try:
-            s, _ = one_run(tr, te)
+            s, _ = one_run(tr, te, models)
             s["n_train"], s["n_test"] = len(tr), len(te)
             rows.append(s)
         except Exception:                                       # e.g. separation in a tiny resample
@@ -145,9 +145,9 @@ def old_bootstrap(preds_orig, y, n_rep, seed):
     return pd.DataFrame(rows)
 
 
-def summarize_models(point, boot):
+def summarize_models(point, boot, models=None):
     rows = []
-    for name in MODELS:
+    for name in (models or MODELS):
         r = {"model": name}
         for m in ("brier", "bss", "auc"):
             v = boot[f"{m}|{name}"].dropna()
@@ -158,9 +158,9 @@ def summarize_models(point, boot):
     return pd.DataFrame(rows).set_index("model")
 
 
-def summarize_diffs(point, boot, label):
+def summarize_diffs(point, boot, label, comparisons=None):
     rows = []
-    for fam, pairs in COMPARISONS.items():
+    for fam, pairs in (comparisons or COMPARISONS).items():
         for a_, b_ in pairs:
             d = boot[f"brier|{a_}"] - boot[f"brier|{b_}"]
             p = 2 * min((d > 0).mean(), (d < 0).mean())
@@ -169,8 +169,9 @@ def summarize_diffs(point, boot, label):
                          "lo": np.percentile(d, 2.5), "hi": np.percentile(d, 97.5),
                          "share_positive": (d > 0).mean(), "p_boot": max(p, 1 / len(d))})
     out = pd.DataFrame(rows)
-    out["p_holm"] = out.groupby("family").p_boot.transform(lambda s: multipletests(s, method="holm")[1])
-    out["significant"] = out.p_holm < ALPHA
+    out["m"] = out.groupby("family").p_boot.transform("size")
+    out["p_adj"] = out.groupby("family").p_boot.transform(lambda s: adjust(s.to_numpy()))
+    out["significant"] = out.p_adj < ALPHA
     out.insert(0, "bootstrap", label)
     return out
 
@@ -215,7 +216,7 @@ def main():
 
         tag = "all" if sample_name == "all students" else "1plus"
         T(f"models_{tag}", ms); T(f"diffs_{tag}", diffs); T(f"widths_{tag}", width)
-        boot_p.to_csv(TABLE_DIR / f"m02_replicates_person_{tag}.csv.gz", index=False, compression="gzip")
+        boot_p.to_csv(TABLE_DIR / f"m02_replicates_person_{tag}.csv.gz", index=False, compression="gzip", float_format="%.5f")
         results[sample_name] = dict(point=point, boot_p=boot_p, boot_t=boot_t, boot_o=boot_o, ms=ms, diffs=diffs)
 
     # coefficient check: bootstrap the 2025 fit alone, compare with the model's Wald intervals

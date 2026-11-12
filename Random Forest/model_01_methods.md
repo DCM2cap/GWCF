@@ -5,6 +5,8 @@ Run from the repo root: `python "Random Forest/model_01_award.py"`. It reads `da
 
 This is the simple end of the prediction-model ladder (base rate → logistic regression → random forest). Every number below is printed by the script and saved in a table.
 
+> **Significance rule, changed 2026-11-11.** The whole folder now uses **α = 0.003, two-sided, family-wise, Bonferroni within each family of tests** (`testing_rules.py`). It replaces α = 0.05 with Holm. The threshold was tightened *after* the results had been seen at 0.05, which is disclosed here because a threshold should be set beforehand. The raw $p$-values and estimates in sections 5–11 are unchanged; the significance calls are in **12.6**. Under the new rule, of this model's 16 tests, five are significant: AGI, matches and Worcester each on their own, and AGI and matches given the others. Statements in the sections below that describe Worcester-given-matches ($p$ = 0.031–0.047) or the AGI bend ($p$ = 0.007) as significant refer to the raw $p$ and do **not** hold under the rule. This four-predictor model is superseded by `model_03_improved.md`.
+
 ---
 
 ## 1. Sample and variables
@@ -350,7 +352,7 @@ Every assumption made writing the code or judging the model, with its status. Se
 
 1. **Students are independent apart from repeat applicants.** Not true: each fund has a fixed number of awards, so students matched to the same fund compete, and their outcomes are negatively correlated within fund and year. Only person-level clustering is done. **Not tested;** it needs a match-level model with fund fixed effects (open item 1 in the findings log). This is the one assumption that could change an inference.
 2. **Reported AGI is true AGI.** Self-reported, unverified, 47% round thousands. Random error in a predictor biases its coefficient toward 1 (no effect), so the true income effect may be stronger than 0.81. **Untestable** without the client (question 5).
-3. **AGI is linear in the log-odds.** Rejected by the spline test ($p = 0.007$), and the reported model still uses the line. After the Holm correction (12.6) the spline test is no longer significant on its own ($p_{\text{Holm}} = 0.074$), but the same bend has shown up in every earlier analysis of this data (09-29, 10-06, 10-08), so it is not a new, isolated result.
+3. **AGI is linear in the log-odds.** Rejected by the spline test ($p = 0.007$), and the reported model still uses the line. After the Bonferroni correction (12.6) the spline test is not significant ($p_{\text{adj}} = 0.11$ against α = 0.003), but the same bend has shown up in every earlier analysis of this data (09-29, 10-06, 10-08), so it is not a new, isolated result.
 4. **`n_matched` measures eligibility, not effort.** If students pick their matches, it partly measures effort (client question 8). It also has a mechanical part: 75 students have no matches and no awards, and the model gets them right for free (12.4).
 5. **Four predictors are enough for the claims made.** GPA and HS-senior vs college status are left out; every coefficient means "holding these four fixed". Descriptive, not causal.
 
@@ -424,17 +426,34 @@ LR tests adding each predictor × 2026 interaction to the full model:
 
 No evidence the coefficients change between years, so pooling is reasonable.
 
-AGI × matches: $\chi^2_1 = 4.39$, $p = 0.036$. The AGI odds ratio per doubling is 0.93 at 3 matches, 0.84 at 7 and 0.74 at 12. That is the same pattern as the 10-06 and 10-08 findings: the income gradient is clearest among well-matched students. It does not survive the Holm correction ($p_{\text{Holm}} = 0.33$), so it stays "suggestive", as before.
+AGI × matches: $\chi^2_1 = 4.39$, $p = 0.036$. The AGI odds ratio per doubling is 0.93 at 3 matches, 0.84 at 7 and 0.74 at 12. That is the same pattern as the 10-06 and 10-08 findings: the income gradient is clearest among well-matched students. It does not survive the Bonferroni correction ($p_{\text{adj}} = 0.58$), so it stays "suggestive", as before.
 
-### 12.6 Multiple testing (Holm)
+### 12.6 Multiple testing (Bonferroni, α = 0.003)
 
-**Significance throughout the folder: α = 0.05, two-sided, family-wise, Holm within each family of tests.** Here the family is the 16 model tests. (The EDA in `eda_01_regression.md` uses the same rule, with each grouping table as its own family.)
+**Significance throughout the folder: α = 0.003, two-sided, family-wise, Bonferroni within each family of tests** (`testing_rules.py`). Here the family is the 16 model tests. (The EDA in `eda_01_regression.md` uses the same rule, with each grouping table as its own family.)
 
-16 tests were run. Holm's method sorts the $m$ $p$-values and compares the $k$-th smallest with $\alpha/(m-k+1)$; the adjusted $p$ is the smallest $\alpha$ at which it would be rejected, made monotone.
+- **Why correct at all.** With $m$ tests of true nulls at level α, the chance of at least one false positive is up to $1-(1-\alpha)^m$: 56% for 16 tests at 0.05.
+- **Bonferroni.** Test each at $\alpha/m$; equivalently the adjusted $p$ is $\min(1, m\,p)$, significant when below α. By the union bound, $P(\text{any false positive}) \le \sum_i P(p_i < \alpha/m) \le m\cdot\alpha/m = \alpha$, whatever the dependence between tests. Holm's step-down version gives the same guarantee and never rejects fewer; Bonferroni is used because it is the simplest to state and check by hand.
+- **Why 0.003.** It is about $|t| > 3$ (two-sided $p$ = 0.0027), the hurdle Harvey, Liu & Zhu (2016) argue a new finding should clear when many things have been tested. For this family the per-test cutoff is 0.003/16 = 0.00019.
 
-Survive at 0.05: AGI, matches and Worcester alone; AGI and matches given the others. **Do not survive:** Worcester given the others (0.031 → 0.31), the AGI spline (0.007 → 0.074), the matches spline (0.049 → 0.39), AGI × matches (0.036 → 0.33). Every year interaction and gender test was already far from significant.
+| test | raw $p$ | adjusted $p$ (m = 16) | significant |
+|---|---|---|---|
+| one predictor: matches | 6 × 10⁻³² | < 10⁻²⁹ | yes |
+| one predictor: Worcester | 1 × 10⁻⁸ | 2 × 10⁻⁷ | yes |
+| one predictor: AGI | 1 × 10⁻⁶ | 0.00002 | yes |
+| drop one: matches | 2 × 10⁻²⁶ | < 10⁻²⁴ | yes |
+| drop one: AGI | 0.00002 | 0.0003 | yes |
+| spline vs line: AGI | 0.0068 | 0.11 | no |
+| drop one: Worcester | 0.031 | 0.50 | no |
+| AGI × matches | 0.036 | 0.58 | no |
+| spline vs line: matches | 0.049 | 0.79 | no |
+| gender (2 tests), year interactions (5 tests) | 0.24–0.65 | 1 | no |
 
-Caveat: Holm treats the 16 as one family, which is conservative, since several are checks rather than claims. Even so, "Worcester lowers the odds at equal matches" is not established by this model alone.
+The five that were significant at 0.05 with Holm are the same five that are significant now, so tightening the rule changes no call for this model. (It does for the EDA: see `eda_01_regression.md`.)
+
+Caveat: treating the 16 as one family is conservative, since several are checks rather than claims. Even so, "Worcester lowers the odds at equal matches" is not established by this model alone.
+
+Reference: Harvey, C. R., Liu, Y., & Zhu, H. (2016). …and the cross-section of expected returns. *Review of Financial Studies*, 29(1), 5–68.
 
 ### 12.7 Randomized quantile residuals: does the pass depend on the seed?
 

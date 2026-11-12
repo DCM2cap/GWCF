@@ -19,7 +19,7 @@ Predictors (chosen by Conor): AGI, number of matches, Worcester vs elsewhere, ge
      and the change in Brier when each predictor is dropped (paired bootstrap CI)
   8. assumption checks (added 2026-11-05): repeat applicants, the gender exclusion, zero-match
      students, year interactions, an AGI x matches interaction, randomized-residual seeds,
-     and a Holm correction for the number of tests run
+     and a Bonferroni correction at alpha = 0.003 for the number of tests run (testing_rules.py)
 
 Why logistic and not SLR/MLR: the response is 0/1. Normality and equal variance of residuals
 cannot hold for a 0/1 response (residuals take two values; variance is p(1-p)), so the LINE
@@ -378,7 +378,7 @@ def _assumption_checks(a):
     T("assump_rqr_seeds", sq.to_frame("value"))
 
     # ---- 8g. multiple testing ------------------------------------------------------------
-    # Holm: sort the m p-values; the k-th smallest is compared with alpha / (m - k + 1).
+    # Bonferroni at ALPHA = 0.003 (testing_rules.py): adjusted p = min(1, m * p) over the m tests here.
     one = pd.read_csv(TABLE_DIR / "m01_one_predictor.csv", index_col=0)
     lin = pd.read_csv(TABLE_DIR / "m01_linearity.csv", index_col=0)
     drop = pd.read_csv(TABLE_DIR / "m01_drop_one.csv", index_col=0)
@@ -389,11 +389,12 @@ def _assumption_checks(a):
         yi.p.rename(lambda k: f"year interaction: {k}"),
         pd.Series({"AGI x matches": p}),
     ]).rename("p").to_frame()
-    from statsmodels.stats.multitest import multipletests
-    fam["p_holm"] = multipletests(fam.p, method="holm")[1]
-    fam["significant_after_holm"] = fam.p_holm < 0.05
-    print(f"\n--- 8g. Holm correction over the {len(fam)} tests run ---\n" + fam.round(4).to_string())
-    T("assump_holm", fam)
+    from testing_rules import ALPHA, adjust
+    fam["m"] = len(fam)
+    fam["p_adj"] = adjust(fam.p)
+    fam["significant"] = fam.p_adj < ALPHA
+    print(f"\n--- 8g. Bonferroni over the {len(fam)} tests run, alpha = {ALPHA} ---\n" + fam.round(5).to_string())
+    T("assump_multiple_testing", fam)
 
 
 def _residual_checks(f, a):

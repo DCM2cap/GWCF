@@ -3,7 +3,7 @@
 Script: `eda_01_regression.py` · tables `tables/e01_*.csv` · figures `figures/e01_*.png` · 2026-11-10.
 Model under study: award ~ log₂(AGI) + matches + Worcester + woman (+ year), from `model_01_methods.md`. Sample n = 1,602.
 
-**Significance:** α = 0.05, two-sided, family-wise. Holm's method within each family of tests: the six chi-square tests in part 1, each grouping table in part 3 (20 towns, 28 schools, 8 match bins, and so on), the two shape tests in part 5. Every table carries the raw $p$ and the Holm-adjusted $p_{\text{Holm}}$; "significant" means $p_{\text{Holm}} < 0.05$. Holm: sort the $m$ $p$-values, multiply the $k$-th smallest by $m-k+1$, and make the results non-decreasing. It controls the chance of even one false positive in the family, under any dependence between the tests, and is never less powerful than Bonferroni.
+**Significance (rule changed 2026-11-11):** α = 0.003, two-sided, family-wise, Bonferroni within each family of tests (`testing_rules.py`); it replaces α = 0.05 with Holm, and was tightened after the results had been seen. Families: the six chi-square tests in part 1, each grouping table in part 3 (20 towns, 28 schools, 8 match bins, and so on), the two shape tests in part 5. Every table carries the raw $p$, the family size $m$ and the adjusted $p_{\text{adj}} = \min(1, m\,p)$; "significant" means $p_{\text{adj}} < 0.003$. Under this rule **no group-level residual is significant**, including Dudley and Douglas, which were significant at 0.05.
 
 Five parts. Part 1 is the raw bivariate EDA that should have come before the model. Parts 2–5 are EDA *on* the model: what it says, where it's wrong, whether a few students drive it, and what the AGI curve really looks like.
 
@@ -11,16 +11,16 @@ Five parts. Part 1 is the raw bivariate EDA that should have come before the mod
 
 ![](figures/e01_bivariate.png)
 
-| variable | levels | χ² | df | p | p (Holm) | Cramér's V |
+| variable | levels | χ² | df | p | p (adjusted, m = 6) | Cramér's V |
 |---|---|---|---|---|---|---|
 | matches | 8 | 142.3 | 7 | <0.001 | <0.001 | 0.30 |
 | AGI (10 bands) | 10 | 43.3 | 9 | <0.001 | <0.001 | 0.16 |
 | Worcester | 2 | 34.3 | 1 | <0.001 | <0.001 | 0.15 |
-| HS senior vs college | 2 | 6.8 | 1 | 0.009 | 0.028 | 0.07 |
-| gender | 2 | 1.2 | 1 | 0.27 | 0.53 | 0.03 |
-| year | 2 | 0.1 | 1 | 0.77 | 0.77 | 0.01 |
+| HS senior vs college | 2 | 6.8 | 1 | 0.009 | 0.055 | 0.07 |
+| gender | 2 | 1.2 | 1 | 0.27 | 1 | 0.03 |
+| year | 2 | 0.1 | 1 | 0.77 | 1 | 0.01 |
 
-Cramér's V is the effect size (0 = no association, 1 = perfect). Matches is twice as strong as anything else; gender and year are nothing. Same ranking the model gave.
+Cramér's V is the effect size (0 = no association, 1 = perfect). Matches, AGI and Worcester are significant; HS senior vs college is not at this threshold (it was at 0.05). Matches is twice as strong as anything else; gender and year are nothing. Same ranking the model gave.
 
 - **AGI:** 23–29% in every band up to $137.5K, then 21%, 20%, 12%, 15%, 9%. Flat then falling, as expected. Bin edges sit between round numbers so the $150K/$200K heaps are mid-bin.
 - **Matches:** 0% at 0 (75 students), 7–8% at 1–4, 15–18% at 5–8, 29–30% at 9–13, 45% at 14+.
@@ -42,15 +42,15 @@ Lines are the fitted model (outside Worcester); points are observed rates in bin
 
 ## 3. Where the model is wrong
 
-Mean residual (observed − predicted) by group, with a z-score: if the model is right, the sum of residuals in a group is roughly N(0, Σp(1−p)). Two-sided $p$ from z, then Holm within each table.
+Mean residual (observed − predicted) by group, with a z-score: if the model is right, the sum of residuals in a group is roughly N(0, Σp(1−p)). Two-sided $p$ from z, then Bonferroni within each table.
 
 ![](figures/e01_resid_by_group.png)
 
-- **Towns (20):** two are significant after Holm. Dudley: 46% observed vs 18% predicted, z = +3.8, $p_{\text{Holm}}$ = 0.003. Douglas: 45% vs 17%, z = +3.7, $p_{\text{Holm}}$ = 0.005. The 10-06 town analysis found Dudley alone; Douglas now clears the bar too because this model also adjusts for AGI and gender. Spencer (z = +2.0, $p_{\text{Holm}}$ = 0.78) doesn't. Most under-predicted: Northborough, Southborough, Fitchburg, Leominster (z ≈ −1.2 to −1.5, $p_{\text{Holm}}$ = 1).
-- **Schools (28):** none significant. Leicester HS comes closest (48% vs 25%, z = +2.9, $p_{\text{Holm}}$ = 0.095), then Oxford HS and Shepherd Hill; Worcester Tech, Nashoba, Algonquin and Monty Tech are at the bottom (z ≈ −1.7 to −2.0). Leicester, Oxford and Shepherd Hill (Dudley/Charlton) are the same geography as the town result, so the pattern is consistent even though no single school clears the bar.
-- **Match bins (8):** none significant. The largest misses are 0 matches (5.7% predicted, 0% actual, z = −2.1, $p_{\text{Holm}}$ = 0.26), which is mechanical, and 9–10 matches (z = +2.1, $p_{\text{Holm}}$ = 0.27).
-- **College students:** 12.0% observed vs 8.7% predicted (z = +1.4, $p_{\text{Holm}}$ = 0.33). Not significant; the sign says the model is slightly too pessimistic about them given their low match counts.
-- **`low_kept` AGI ($1K–$10K, 26 students):** 23% observed vs 41% predicted (z = −2.0, $p_{\text{Holm}}$ = 0.13). Not significant on its own, but it points the same way as the influence result in part 4: the log line extrapolates to high award chances at tiny incomes, and these students don't win at that rate.
+- **Towns (20):** none is significant at α = 0.003. Dudley (46% observed vs 18% predicted, z = +3.8) has raw $p$ = 0.00015 against a per-test cutoff of 0.003/20 = 0.00015: $p_{\text{adj}}$ = 0.0031, a miss by 3%. Douglas (45% vs 17%, z = +3.7): $p_{\text{adj}}$ = 0.0048. Both were significant at 0.05. So the Dudley–Douglas pattern is **strong but not established under this rule**; it is the closest call in the folder, and `model_03_improved.md` shows what explains it (small funds that make several awards). Spencer (z = +2.0, $p_{\text{adj}}$ = 0.86) is nowhere near. Most under-predicted: Northborough, Southborough, Fitchburg, Leominster (z ≈ −1.2 to −1.5, $p_{\text{adj}}$ = 1).
+- **Schools (28):** none significant. Leicester HS comes closest (48% vs 25%, z = +2.9, $p_{\text{adj}}$ = 0.095), then Oxford HS and Shepherd Hill; Worcester Tech, Nashoba, Algonquin and Monty Tech are at the bottom (z ≈ −1.7 to −2.0). Leicester, Oxford and Shepherd Hill (Dudley/Charlton) are the same geography as the town result, so the pattern is consistent even though no single school clears the bar.
+- **Match bins (8):** none significant. The largest misses are 0 matches (5.7% predicted, 0% actual, z = −2.1, $p_{\text{adj}}$ = 0.26), which is mechanical, and 9–10 matches (z = +2.1, $p_{\text{adj}}$ = 0.31).
+- **College students:** 12.0% observed vs 8.7% predicted (z = +1.4, $p_{\text{adj}}$ = 0.33). Not significant; the sign says the model is slightly too pessimistic about them given their low match counts.
+- **`low_kept` AGI ($1K–$10K, 26 students):** 23% observed vs 41% predicted (z = −2.0, $p_{\text{adj}}$ = 0.13). Not significant on its own, but it points the same way as the influence result in part 4: the log line extrapolates to high award chances at tiny incomes, and these students don't win at that rate.
 - **Funds** (`e01_resid_by_fund.csv`, descriptive only, no test: the same student sits in many funds' pools): among funds with 20+ matched students, the pools of the Arno & Roberta Wagner, December 3rd and Leicester Savings Bank scholarships win *any* award at 50–60% against 18–32% predicted. Wagner and December 3rd each made 8–9 awards themselves, so a match to them is nearly a coin flip. This is the "every match counts the same" problem: a Wagner match is worth far more than a Halvey match and the model can't tell.
 - **The 20 worst-predicted students** are all winners the model gave 4–10%: low match counts (1–5), mostly high AGI, and 12 of 20 are college students. So the big misses are students who won with few matches, which the model can't see coming from these four predictors.
 
@@ -99,8 +99,8 @@ Natural cubic spline on log₂(AGI), other predictors at typical values, 95% ban
 | 10+ matches | 491 | 0.51 | 0.43 | 0.33 | 0.29 | 0.25 | 0.23 |
 
 - **All students:** flat at about 26–27% to roughly $50K, then a steady decline, steepest around $140K (−0.06 per doubling there), down to 8% at $500K. The straight line crosses it twice: too high below $40K, too low $50K–$150K, too high above $250K. The 09-29 description ("flat to about $125K then falls") was a bit generous: on this fit the decline starts earlier, but it is gentle until $100K.
-- **Worcester vs elsewhere:** Worcester's curve sits higher and stays flat to about $100K before falling. The shapes don't differ significantly (spline × Worcester LR test $p$ = 0.30, $p_{\text{Holm}}$ = 0.30), and the Worcester band is wide (n = 372, almost nobody above $250K).
-- **By match band:** the shapes look different, but the test is not significant after Holm (spline × match band $p$ = 0.039, $p_{\text{Holm}}$ = 0.078). 1–4 matches is flat at 5–9% at every income: nothing to lose. 5–9 and 10+ both fall, the 10+ curve from 51% to 23%. The right-hand ends of all three bands are wide; the 10+ curve above $300K rests on about 60 students.
+- **Worcester vs elsewhere:** Worcester's curve sits higher and stays flat to about $100K before falling. The shapes don't differ significantly (spline × Worcester LR test $p$ = 0.30, $p_{\text{adj}}$ = 0.59), and the Worcester band is wide (n = 372, almost nobody above $250K).
+- **By match band:** the shapes look different, but the test is not significant (spline × match band $p$ = 0.039, $p_{\text{adj}}$ = 0.078). 1–4 matches is flat at 5–9% at every income: nothing to lose. 5–9 and 10+ both fall, the 10+ curve from 51% to 23%. The right-hand ends of all three bands are wide; the 10+ curve above $300K rests on about 60 students.
 
 The takeaway for the next model: use the spline for AGI. The income effect *looks* concentrated among well-matched students, as on 10-06 and 10-08, but as then, the difference between bands is not established.
 
@@ -108,8 +108,10 @@ The takeaway for the next model: use the spline for AGI. The income effect *look
 
 1. **The AGI line should be a spline.** Part 2 shows the miss directly; part 5 shows the shape; part 4 shows the line's slope is hostage to 26 students under $10K.
 2. **`n_matched` should be replaced or supplemented** by something that knows a Wagner match from a Halvey match: the sum of each matched fund's award rate (expected awards), or the match-level model with fund effects.
-3. **There is a Dudley–Douglas effect** the model doesn't capture (both significant after Holm; Leicester HS and Spencer point the same way but don't clear the bar). Probably town-restricted funds. Worth a fund-eligibility question to the client and, for prediction, a town or fund-pool feature.
-4. **College students** should be a predictor (12% vs 22%, and the model under-predicts them).
+3. **There is a probable Dudley–Douglas effect** the model doesn't capture (Dudley and Douglas just miss α = 0.003 after Bonferroni, $p_{\text{adj}}$ = 0.0031 and 0.0048; Leicester HS and Spencer point the same way). Probably town-restricted funds. Worth a fund-eligibility question to the client and, for prediction, a town or fund-pool feature.
+4. **College students** were a candidate predictor (12% vs 22%). Tested in `model_03_improved.md`: not significant once expected awards is in.
 5. **Nothing here is driven by outliers.** The high incomes can go in as they are.
 
 These are the things a random forest would find on its own if given town, fund-pool and student-status features. They are also the reason the four-predictor logistic model is a *lower* bar than the best simple model: a spline + expected-awards + status logistic model is the fairer comparison.
+
+**Follow-up (2026-11-11):** `model_03_improved.md` acts on points 1–4. An expected-awards measure replaces the match count, the AGI spline is fitted, and GPA is added. The Dudley and Douglas residuals disappear under that model (z = +3.8 and +3.7 here; +1.1 and −0.3 there).
