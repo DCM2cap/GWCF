@@ -1,0 +1,9 @@
+,value
+n,1602.0
+mean leverage (k/n),0.003745318352059925
+max leverage,0.02690301160180181
+students with leverage > 3k/n,30.0
+max Cook's D,0.01207177426206077
+students with Cook's D > 4/n,81.0
+largest |dfbeta| for l2agi,0.17002149322435223
+largest |dfbeta| for n_matched,0.21133211543105399

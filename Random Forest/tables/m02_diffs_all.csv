@@ -1,0 +1,25 @@
+,bootstrap,family,comparison,delta,lo,hi,share_positive,p_boot,m,p_adj,significant
+0,person (refit),vs base rate,Brier(base rate) − Brier(all four),0.01762910298289247,0.009627866043532742,0.024561106230940828,1.0,0.0001,3,0.00030000000000000003,True
+1,person (refit),vs base rate,Brier(base rate) − Brier(only matches),0.01608259928461578,0.009780099003064096,0.022713170489145524,1.0,0.0001,3,0.00030000000000000003,True
+2,person (refit),vs base rate,Brier(base rate) − Brier(only AGI),0.001246248804570499,-0.0034748813003686596,0.004362440948249908,0.7388,0.5224,3,1.0,False
+3,person (refit),drop one,Brier(all four minus AGI) − Brier(all four),0.001633232658155681,-0.0022892105267233362,0.004263823123543272,0.8275,0.345,4,1.0,False
+4,person (refit),drop one,Brier(all four minus matches) − Brier(all four),0.013294353019185634,0.007797486847486104,0.01923261810183686,1.0,0.0001,4,0.0004,True
+5,person (refit),drop one,Brier(all four minus Worcester) − Brier(all four),0.00018106407776213862,-0.0026177049732476836,0.0018581663544465247,0.5445,0.911,4,1.0,False
+6,person (refit),drop one,Brier(all four minus woman) − Brier(all four),-1.3184093246160211e-05,-0.0019263280228226612,0.0008179675677407931,0.3968,0.7936,4,1.0,False
+7,person (refit),all four vs only matches,Brier(only matches) − Brier(all four),0.001546503698276691,-0.0033727455923226804,0.0042482946532968295,0.7192,0.5616,1,0.5616,False
+0,town (refit),vs base rate,Brier(base rate) − Brier(all four),0.01762910298289247,0.0091049662164492,0.02466580564524701,1.0,0.00025,3,0.00075,True
+1,town (refit),vs base rate,Brier(base rate) − Brier(only matches),0.01608259928461578,0.009493041011863202,0.023062428655504483,1.0,0.00025,3,0.00075,True
+2,town (refit),vs base rate,Brier(base rate) − Brier(only AGI),0.001246248804570499,-0.0039080230256321085,0.004678490299940481,0.72975,0.5405,3,1.0,False
+3,town (refit),drop one,Brier(all four minus AGI) − Brier(all four),0.001633232658155681,-0.0023276693239009266,0.004447731086225785,0.822,0.356,4,1.0,False
+4,town (refit),drop one,Brier(all four minus matches) − Brier(all four),0.013294353019185634,0.007143334423480783,0.019829507946503195,1.0,0.00025,4,0.001,True
+5,town (refit),drop one,Brier(all four minus Worcester) − Brier(all four),0.00018106407776213862,-0.002383377854586327,0.002085556258219044,0.5575,0.885,4,1.0,False
+6,town (refit),drop one,Brier(all four minus woman) − Brier(all four),-1.3184093246160211e-05,-0.0016698614626432509,0.0006875927568167567,0.39875,0.7975,4,1.0,False
+7,town (refit),all four vs only matches,Brier(only matches) − Brier(all four),0.001546503698276691,-0.0031588755747572316,0.004385698381828712,0.716,0.568,1,0.568,False
+0,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(all four),0.01762910298289247,0.010932567315546936,0.024548342659913246,1.0,0.0001,3,0.00030000000000000003,True
+1,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(only matches),0.01608259928461578,0.01008938761191262,0.022312717152066865,1.0,0.0001,3,0.00030000000000000003,True
+2,"old: test only, fit fixed",vs base rate,Brier(base rate) − Brier(only AGI),0.001246248804570499,-0.0018786564219924673,0.00455648168156896,0.7663,0.4674,3,1.0,False
+3,"old: test only, fit fixed",drop one,Brier(all four minus AGI) − Brier(all four),0.001633232658155681,-0.0010481535451552636,0.004445471400340243,0.8713,0.2574,4,1.0,False
+4,"old: test only, fit fixed",drop one,Brier(all four minus matches) − Brier(all four),0.013294353019185634,0.008035837142392963,0.018634709454282923,1.0,0.0001,4,0.0004,True
+5,"old: test only, fit fixed",drop one,Brier(all four minus Worcester) − Brier(all four),0.00018106407776213862,-0.0014547425653880675,0.0017928389248601804,0.587,0.826,4,1.0,False
+6,"old: test only, fit fixed",drop one,Brier(all four minus woman) − Brier(all four),-1.3184093246160211e-05,-4.161426063768597e-05,1.4071103823790749e-05,0.1681,0.3362,4,1.0,False
+7,"old: test only, fit fixed",all four vs only matches,Brier(only matches) − Brier(all four),0.001546503698276691,-0.0013065856431304322,0.004478140186506284,0.8488,0.3024,1,0.3024,False

@@ -1,0 +1,8 @@
+comparison,bootstrap,family,delta,lo,hi,share_positive,p_boot,m,p_adj,significant
+Brier(A original four (AGI line)) − Brier(F final: AGI spline + expected awards + GPA),person (refit),final vs original,0.025458431111767585,0.011437895486542905,0.03752335859124018,0.9994,0.0012,1,0.0012,True
+Brier(A original four (AGI line)) − Brier(B = A with AGI spline),person (refit),what each step adds,0.0016540294176491943,-0.001431988810391376,0.004200766723993841,0.8658,0.2684,4,1.0,False
+Brier(B = A with AGI spline) − Brier(C spline + matches + expected awards),person (refit),what each step adds,0.021467649074136466,0.010711596548224931,0.03213590134717536,1.0,0.0001,4,0.0004,True
+Brier(C spline + matches + expected awards) − Brier(D = C + GPA + HS senior),person (refit),what each step adds,0.0012865964973230726,-0.0057259240730843574,0.00592033843030268,0.6074,0.7852,4,1.0,False
+Brier(D = C + GPA + HS senior) − Brier(E = D + Worcester + woman (everything)),person (refit),what each step adds,0.00014879119248191464,-0.002921684577430366,0.0014177920619239588,0.3854,0.7708,4,1.0,False
+Brier(E = D + Worcester + woman (everything)) − Brier(F final: AGI spline + expected awards + GPA),person (refit),final model checks,0.0009013649301769372,-0.0010166332130501163,0.005685777351957747,0.8707,0.2586,2,0.5172,False
+Brier(F with AGI line) − Brier(F final: AGI spline + expected awards + GPA),person (refit),final model checks,0.0016342388481094816,-0.002236493271431353,0.004045059417122801,0.8107,0.3786,2,0.7572,False

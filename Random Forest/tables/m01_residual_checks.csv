@@ -1,0 +1,12 @@
+,value
+rq_mean,0.0017997432535016632
+rq_sd,1.018996812036726
+rq_skew,0.042843458821001525
+rq_excess_kurtosis,0.11824671749980764
+ks_p,0.5258441695793639
+shapiro_p,0.33402996090901227
+binned_n_bins,40.0
+binned_share_outside_2se,0.0
+rq_sd_low_third_pred,1.0049859848413665
+rq_sd_mid_third_pred,1.030765799390225
+rq_sd_top_third_pred,1.022427119081398

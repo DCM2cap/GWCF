@@ -1,0 +1,14 @@
+predictor,set_to,avg_pred_prob
+AGI,$40K,0.3042567080534345
+AGI,$80K,0.25069039906656154
+AGI,$140K,0.19076535872216482
+AGI,$200K,0.15848643267037413
+AGI,$300K,0.13423684071899436
+expected awards,0.04 (25th pct),0.05697813665545132
+expected awards,0.16 (median),0.1476013034510225
+expected awards,0.30 (75th pct),0.27191353638103466
+expected awards,0.53 (90th pct),0.4918790959655042
+GPA percentile in school,25th,0.14831867656701206
+GPA percentile in school,50th,0.19426157001084127
+GPA percentile in school,75th,0.2489570794011779
+GPA percentile in school,95th,0.29865461607777927

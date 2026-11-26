@@ -1,0 +1,9 @@
+,value
+seeds,500.0
+sd min,0.9526374276760098
+sd max,1.04876516686476
+skew min,-0.17589099177205567
+skew max,0.19688881131326347
+share Shapiro p < 0.05,0.058
+share KS p < 0.05,0.008
+"(if the model is right, both shares are about 0.05)",
