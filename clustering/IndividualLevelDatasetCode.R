@@ -97,3 +97,19 @@ individual_data <- individual_data %>%
     repeat_summary,
     by = c("fake_first", "fake_last")
   )
+
+# Fix amount_awarded so repeated award amounts aren't dropped
+# (collapse_values() removes duplicates, so two $1,000 awards became one)
+amount_fix <- clustering_ready_data %>%
+  group_by(fake_first, fake_last) %>%
+  summarise(
+    amount_awarded = {
+      x <- amount_awarded[!is.na(amount_awarded) & amount_awarded != ""]
+      if (length(x) == 0) NA_character_ else paste(x, collapse = "; ")
+    },
+    .groups = "drop"
+  )
+
+individual_data <- individual_data %>%
+  select(-amount_awarded) %>%
+  left_join(amount_fix, by = c("fake_first", "fake_last"))
