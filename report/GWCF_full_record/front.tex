@@ -1,0 +1,533 @@
+% =============================================================================
+% Part I: written for this document (2026-12-03)
+% =============================================================================
+
+\chapter{Summary}
+\label{ch:summary}
+
+\section{The question and the setup}
+\begin{itemize}
+  \item \textbf{Client:} Greater Worcester Community Foundation (GWCF). Five yearly exports of de-identified scholarship applications, 2022--2026 cycles.
+  \item \textbf{Our question (Q2):} how does reported household income (AGI) relate to who receives an award? Applicant fields (AGI, GPA, school, demographics) exist only for 2025 and 2026, so every AGI result covers two cycles.
+  \item \textbf{Prediction goal (November):} predict \emph{award yes/no} (\texttt{any\_\allowbreak{}award}: won at least one award) for a general applicant. Build a ladder: base rate $\rightarrow$ logistic regression $\rightarrow$ random forest. Ask whether the complex model beats the simple one.
+  \item \textbf{Test design:} fit on the 2025 cycle (775 students), score once on the 2026 cycle (827 students). Scored by Brier score, Brier skill against the base rate, and AUC. Uncertainty from a person-level bootstrap that refits every model.
+  \item \textbf{Significance rule:} $\alpha = 0.003$, two-sided, Bonferroni within each family of tests (adjusted $p = \min(1, m\,p)$).
+\end{itemize}
+
+\section{Headline results}
+\begin{enumerate}
+  \item \textbf{Which funds a student is matched to matters far more than how many.} A new predictor, \emph{expected awards}, triples predictive skill: Brier skill on 2026 goes from 0.108 (original four-predictor model) to 0.265 (final model), AUC from 0.72 to 0.84. It is the only step with detectable out-of-sample value (paired $\Delta$Brier 0.0215, adjusted $p = 0.0004$).
+  \item \textbf{AGI lowers the award chance; GPA raises it.} In the final model, with fund mix and GPA held as they are: 30.4\% at \$40K, 25.1\% at \$80K, 19.1\% at \$140K, 15.8\% at \$200K, 13.4\% at \$300K. GPA from the 25th to the 95th percentile within the student's school: 14.8\% $\rightarrow$ 29.9\%. Both are strongly significant in-sample (AGI LR $\chi^2 = 47.3$; GPA 36.5) but neither detectably improves next-year prediction on its own.
+  \item \textbf{The AGI curve looks bent but the bend is not established.} Spline vs straight line: raw $p = 0.006$, adjusted 0.030--0.049, not significant at 0.003. The spline is kept by design; the line version is carried alongside and predicts the same.
+  \item \textbf{Match count, Worcester, gender, HS senior and prior award add nothing} once expected awards, AGI and GPA are in. The Dudley/Douglas ``town effect'' was a fund effect: their residuals vanish under the final model (largest town $|z|$ falls from 3.8 to 1.1).
+  \item \textbf{The random forest does not beat the logistic model.} Brier 0.1242 vs 0.1196 (skill 0.237 vs 0.265; AUC 0.83 vs 0.84). The difference is not significant (adjusted $p = 0.42$), though the logistic model is ahead in 93\% of bootstrap replicates. Giving the forest every candidate predictor changes nothing. The forest finds no interaction or threshold the logistic model missed; it goes flat at the extremes, which is where it loses.
+  \item \textbf{Boosting has only been screened}, not tested out of time. A 2025-only cross-validation screen put it between the logistic model and the forest (CV Brier 0.1263 vs logistic 0.1237 vs forest 0.1286). See chapter~\ref{ch:boost}.
+  \item \textbf{Earlier (Sept--Oct) descriptive findings still stand:} lower-AGI applicants win more often and get larger awards, despite slightly lower GPAs; the gap opens when funds choose winners, not at matching; it is spread across most funds (25 of 31) rather than a few; geography and student status act through matching. Part~III has the evidence.
+\end{enumerate}
+
+\caveat{\textbf{What none of this shows.} These are patterns in who wins, not causes. AGI is self-reported and unverified. GPA has no recorded scale. Expected awards largely describes GWCF's own matching process, so ``get matched to small, generous funds'' is not advice a student can act on unless students choose their matches (client question 8). One test year, 827 students.}
+
+\section{The final model}
+Logistic regression, pooled 2025--26 for inference (standard errors clustered by person), fitted on 2025 only for prediction:
+\[
+\log\frac{p_i}{1-p_i} = \beta_0 + f\big(\log_2 \text{AGI}_i\big) + \beta_1\sqrt{\text{EA}_i} + \beta_2\,\text{GPApct}_i + \beta_3\,\text{GPAmissing}_i \;[+\; \beta_4\,\text{yr2026}_i \text{ in pooled fits}]
+\]
+\begin{itemize}
+  \item $p_i$: probability that student $i$ wins at least one award.
+  \item $f$: natural cubic spline in $\log_2\text{AGI}$ (patsy \texttt{cr(l2agi, df=4)}: 3 basis columns), knots set from 2025 students only.
+  \item $\text{EA}_i = \sum_{f \in \text{matches}(i)} k_f^{\text{last}} / n_{f,t}$: expected awards. $k_f^{\text{last}}$ = awards the fund made in its most recent earlier cycle on file; $n_{f,t}$ = general applicants matched to the fund this cycle; a fund never seen before counts as 1 award.
+  \item GPApct: percentile (0--1) among HS-senior applicants from the same school (schools with 15+). Missing for 408 students (college students, small schools, no school named): set to 0.5 and flagged.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+term & coefficient & SE & odds ratio (95\% CI) & $z$ \\
+\midrule
+$\sqrt{\text{expected awards}}$ & 5.62 & 0.35 & (use probabilities) & 16.2 \\
+GPA percentile (0 to 1) & 1.75 & 0.30 & 5.8 (3.2--10.4), bottom to top of school & 5.8 \\
+GPA missing & 0.26 & 0.19 & 1.30 (0.90--1.87) & 1.4 \\
+AGI spline (3 columns) & \multicolumn{4}{l}{jointly significant (LR $\chi^2 = 47.3$, 3 df); no single column has a meaning} \\
+2026 & $-0.16$ & 0.15 & 0.85 (0.64--1.13) & $-1.1$ \\
+\bottomrule
+\end{tabular}
+
+Pooled $n = 1{,}602$. Tjur $R^2 = 0.279$ (original model 0.102); McFadden $R^2 = 0.264$ (0.096).
+\end{center}
+\src{Random Forest/tables/m03\_chosen\_model.csv, m03\_effects\_prob.csv}
+
+% -----------------------------------------------------------------------------
+\chapter{Key numbers}
+\label{ch:keynumbers}
+Every number below appears in a table in the repo (source in brackets) or in the write-ups in Parts~II--IV.
+
+\section{Data and sample}
+\begin{longtable}{p{0.42\linewidth}p{0.52\linewidth}}
+\toprule
+\endhead
+\keynum{Cycles in the data}{2022--2026 (five exports, 36 identical columns)}
+\keynum{Raw rows per file}{4,083 / 4,699 / 7,328 / 7,514 / 8,452}
+\keynum{Grain}{one raw row = one student $\times$ process (general application or a fund); rebuilt into \texttt{students\_\allowbreak{}clean} (3,983 rows) and \texttt{matches\_\allowbreak{}clean} (26,527 rows)}
+\keynum{General applicants per year}{718 / 724 / 849 / 822 / 870}
+\keynum{Awarded per year}{172 / 193 / 179 / 174 / 175}
+\keynum{Award rate per year}{24.0\% / 26.7\% / 21.1\% / 21.2\% / 20.1\%}
+\keynum{Matches per student}{4.6 / 5.4 / 7.3 / 8.1 / 7.2}
+\keynum{Award dollars per year}{\$634K / \$551K / \$428K / \$895K / \$1.36M}
+\keynum{Median award}{\$1,500 / \$1,600 / \$1,000 / \$4,000 / \$4,000}
+\keynum{Misfiled rows removed from 2024}{253 (129 general applications of 2025, 123 fund rows of 2025, one 2023 award)}
+\keynum{Duplicate student $\times$ fund rows removed}{54}
+\keynum{Funds after name cleaning}{156 (from 158)}
+\keynum{Applicant fields}{2025 and 2026 only (1,692 students)}
+\keynum{Model sample}{1,602 general applicants 2025--26 (775 in 2025, 827 in 2026); dropped 55 with AGI under \$1,000 and 35 with gender other than Woman/Man}
+\keynum{Award rate in model sample}{20.8\%}
+\keynum{Distinct people}{1,575 (27 people appear in both 2025 and 2026)}
+\keynum{1+ match subsample}{test $n = 777$}
+\keynum{GPA percentile missing}{408 students}
+\keynum{Median AGI}{\$140,000; winners \$110,000, non-winners \$150,000}
+\keynum{AGI heaping}{47\% round thousands; 25\% round ten-thousands; 45 students exactly \$150,000, 44 exactly \$200,000}
+\keynum{Students reporting exactly 4.00 GPA}{208 of 1,528 HS seniors (14\%); up to 76\% at one school}
+\keynum{Halvey fund, 2026}{matched to 667 of 870 students (about 640 in the model sample) for 1 award of \$900}
+\bottomrule
+\end{longtable}
+
+\section{Exploration (Sept--Oct), descriptive}
+\begin{longtable}{p{0.42\linewidth}p{0.52\linewidth}}
+\toprule
+\endhead
+\keynum{Award rate by AGI}{flat about 23--29\% up to about \$125K, then declining to about 12\% above \$200K and about 8\% above \$300K; a gradient, not a step at \$150K}
+\keynum{AGI odds ratio per doubling (HS seniors, AGI+GPA+matches+year)}{0.77 (95\% CI 0.70--0.85), $n = 1{,}485$; 0.70--0.82 under all 13 cleaning variants}
+\keynum{Matches by AGI}{flat: 7.0--8.4 on average at every AGI level}
+\keynum{Decomposition of the 15-point gap (<\$50K vs \$250K+)}{about 3 points from matching, about 12 from selection}
+\keynum{AGI vs GPA}{Spearman 0.20: higher-AGI applicants have slightly higher GPAs}
+\keynum{Median award among winners}{\$4,000--5,200 below \$150K; \$1,950 at \$150--250K; \$1,275 above \$250K}
+\keynum{Dollar share}{<\$50K: 16\% of applicants, 26\% of dollars; \$250K+: 15\% of applicants, 4\% of dollars}
+\keynum{Funds whose winners are poorer than their pool}{25 of 31 (sign test $p = 0.001$); no single fund outside its chance band among large funds}
+\keynum{2026 shortlist (``Evaluations Assigned'' or award)}{50--52\% under \$150K reach it vs 26\% above \$250K; shortlist OR per doubling 0.83 ($p = 0.003$); award given shortlist OR 0.91 ($p = 0.28$)}
+\keynum{Worcester}{12.9 matches vs 6.8 elsewhere; win 34\% vs 18\%; at equal matches OR 0.60 ($p = 0.01$)}
+\keynum{College students}{2.7 matches vs 8.1; win 11\% vs 22\%; at equal AGI and matches OR 1.15 ($p = 0.63$)}
+\keynum{Top match-fifth award rate}{52--56\% (2022--23) $\rightarrow$ 37--40\% (2024--26)}
+\keynum{Household size}{adds nothing given raw AGI ($p = 0.74$)}
+\keynum{Race/ethnicity scan (preliminary)}{no group passes Bonferroni for 7 groups (Hispanic OR 0.60, adj.\ 0.12; White 1.40, adj.\ 0.18); group decision whether to report, full table only}
+\bottomrule
+\end{longtable}
+
+\section{Prediction models (Nov), out of sample on 2026}
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+model (trained on 2025, all students, test $n = 827$) & Brier & Brier skill (95\% CI) & AUC (95\% CI) \\
+\midrule
+base rate & 0.1626 & 0 & 0.50 \\
+A: original four (AGI line, matches, Worcester, woman) & 0.1450 & 0.108 (0.059--0.148) & 0.72 (0.67--0.76) \\
+B: A with AGI spline & 0.1434 & 0.119 (0.065--0.159) & 0.73 (0.68--0.77) \\
+C: spline + matches + expected awards & 0.1219 & 0.251 (0.173--0.306) & 0.83 (0.79--0.86) \\
+D: C + GPA + HS senior & 0.1206 & 0.259 (0.166--0.317) & 0.84 (0.80--0.87) \\
+E: everything & 0.1205 & 0.259 (0.163--0.316) & 0.84 (0.80--0.86) \\
+\textbf{F: final (AGI spline + EA + GPA)} & \textbf{0.1196} & \textbf{0.265 (0.177--0.325)} & \textbf{0.84 (0.80--0.87)} \\
+F with AGI line & 0.1212 & 0.255 (0.171--0.318) & 0.84 (0.80--0.87) \\
+single tree (depth 3) & 0.1347 & 0.172 (0.056--0.255) & 0.80 (0.73--0.83) \\
+forest A (same inputs as F) & 0.1242 & 0.237 (0.151--0.289) & 0.83 (0.79--0.86) \\
+forest B (all inputs) & 0.1241 & 0.237 (0.168--0.289) & 0.83 (0.79--0.86) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Logistic intervals: B = 10,000 person-bootstrap replicates. Forest and tree intervals: B = 2,000. \src{m03\_models\_all.csv, m04\_models\_all.csv}
+
+\textbf{1+ match subsample} (test $n = 777$): A skill 0.094, AUC 0.70; F 0.253 (0.162--0.315), AUC 0.83; forest A 0.224, AUC 0.82; forest B 0.225, AUC 0.82.
+
+\begin{center}\small
+\begin{tabular}{llrrrc}
+\toprule
+family ($m$) & comparison (positive = second better) & $\Delta$Brier & 95\% CI & adj.\ $p$ & sig. \\
+\midrule
+final vs original (1) & A $-$ F & 0.0255 & 0.0114 to 0.0375 & 0.0012 & yes \\
+each step (4) & A $-$ B: spline & 0.0017 & $-0.0014$ to 0.0042 & 1 & no \\
+each step (4) & B $-$ C: expected awards & 0.0215 & 0.0107 to 0.0321 & 0.0004 & yes \\
+each step (4) & C $-$ D: GPA + HS senior & 0.0013 & $-0.0057$ to 0.0059 & 1 & no \\
+each step (4) & D $-$ E: Worcester + woman & 0.0002 & $-0.0029$ to 0.0014 & 1 & no \\
+final checks (2) & E $-$ F: drop non-significant & 0.0009 & $-0.0010$ to 0.0057 & 0.52 & no \\
+final checks (2) & F-line $-$ F: the spline & 0.0016 & $-0.0022$ to 0.0041 & 0.76 & no \\
+forest vs logistic (3) & logistic $-$ forest A & $-0.0046$ & $-0.0131$ to $+0.0020$ & 0.42 & no \\
+forest vs logistic (3) & logistic $-$ forest B & $-0.0045$ & $-0.0112$ to $+0.0031$ & 0.67 & no \\
+forest vs logistic (3) & forest A $-$ forest B & $+0.0001$ & $-0.0015$ to $+0.0039$ & 1 & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{m03\_diffs\_all.csv, m04\_diffs\_all.csv}
+
+\section{Expected awards, AGI and GPA in plain percentages}
+\begin{center}\footnotesize
+\begin{tabular}{lll}
+\toprule
+set every student's\ldots & to & average predicted award chance \\
+\midrule
+AGI & \$40K / \$80K / \$140K / \$200K / \$300K & 30.4\% / 25.1\% / 19.1\% / 15.8\% / 13.4\% \\
+expected awards & 0.04 / 0.16 / 0.30 / 0.53 (pct 25/50/75/90) & 5.7\% / 14.8\% / 27.2\% / 49.2\% \\
+GPA percentile in school & 25th / 50th / 75th / 95th & 14.8\% / 19.4\% / 24.9\% / 29.9\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+fifth of expected awards & $n$ & mean EA & mean matches & award rate \\
+\midrule
+lowest & 321 & 0.01 & 2.5 & 1.9\% \\
+2 & 321 & 0.06 & 6.0 & 5.3\% \\
+3 & 319 & 0.16 & 8.3 & 19.7\% \\
+4 & 320 & 0.27 & 10.8 & 23.1\% \\
+highest & 321 & 0.62 & 10.7 & 53.9\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+The top two fifths have the same mean match count (10.7) and award rates of 23\% and 54\%. Correlation of EA with match count: 0.47. \src{m03\_rate\_by\_exp\_awards.csv}
+
+\section{The random forest}
+\begin{itemize}
+  \item Tuning grid inside 2025: minimum leaf size \{5, 10, 20, 40, 80\} $\times$ predictors per split (A: 1--4; B: 1, 3, 5, 9). 5-fold CV grouped by person $\times$ 4 seeds, 300 trees, Brier.
+  \item One-standard-error rule picked: A leaf 40, 3 per split (CV Brier 0.1284); B leaf 40, 5 per split (0.1299). Best-CV settings: A leaf 20, 2 per split (0.1266); B leaf 20, 5 per split (0.1276).
+  \item Random forest vs bagging: best RF beats best bagging by 0.0006 in both sets (1 SE $\approx$ 0.0022): no real difference.
+  \item OOB calibration good; Platt scaling made Brier worse (A 0.1273 $\rightarrow$ 0.1277), so not used.
+  \item Settings frozen 2026-11-19 14:59:57 before 2026 was scored: 1,000 trees, \texttt{random\_\allowbreak{}state} 20261119.
+  \item Sensitivity (declared, chooses nothing): forest A at best-CV setting scores Brier 0.1229, skill 0.244, AUC 0.832; still 0.0033 behind the logistic model.
+  \item Permutation importance on 2026 (Brier increase when shuffled), set B: expected awards 0.0551, AGI 0.0043, match count 0.0021, GPA 0.0013, Worcester 0.0002, the rest 0. Gini ranks match count (0.127) above AGI (0.093): Gini's bias toward a near-duplicate of the dominant predictor.
+  \item Partial dependence: forest and logistic agree between \$60K and \$200K and EA 0.1--0.6. Forest goes flat above \$200K (17\% vs logistic 12\% at \$600K) and above EA 0.6 (57--64\% vs 79\%), and predicts 4--8\% at EA = 0 where the actual rate is 0.
+  \item Single depth-3 tree on 2025: first split EA at 0.29 (12\% vs 54\% win); then EA again (0.12, 0.58); then AGI on the low side (\$64K, \$183K) and GPA (46th percentile) on the high side. Top leaf (EA $>$ 0.58, 8\% of students) wins 75\%.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\chapter{Timeline of the work}
+\label{ch:timeline}
+Dates are 2026. Commits are on \texttt{DCM2cap/\allowbreak{}GWCF} \texttt{main}; ``Aucoustictrades'' is Conor's GitHub account.
+
+\begin{longtable}{p{0.10\linewidth}p{0.62\linewidth}p{0.20\linewidth}}
+\toprule
+date & what happened & where \\
+\midrule
+\endhead
+09-22 & Data first explored. Grain problem found: one row is a student $\times$ process. Python pipeline built (load $\rightarrow$ checks $\rightarrow$ clean $\rightarrow$ explore). First findings on income, non-recipients, geography. & findings log 09-22 \\
+09-24 & GitHub repo set up; raw and processed data committed temporarily so teammates can run it. & repo \\
+09-29 & Income: matching or selection? Answer: selection. ``\$150K step'' retired; it is a gradient. AGI heaping documented. GPA: group's $\times$25/$\times$20 rescale replaced by per-school scale and within-school percentile. School-name crosswalk. & findings 09-29 \\
+10-01 & Han adds \texttt{Han\_\allowbreak{}Analysis.Rmd} (field of study vs award). Cleaning audit: 253 misfiled 2024 rows and 54 duplicate matches removed; GPA ranking fixed for college students and ``Other''; college field and fund-name merges fixed. Income result unchanged across 13 variants. & findings 10-01, \texttt{CLEANING.md} \\
+10-06 & Figure audit: every figure re-derived; four claims sharpened or withdrawn; figures rebuilt with intervals and tests. & \texttt{figure-rationale.md} \\
+10-08 & Process change: Claude no longer pushes; Conor reviews and pushes. Bins and 8-match cutoff stress-tested. Decision log written. & decision log \\
+10-20 & Desktop setup reproduces every number. Income correlates for the progress report (\texttt{explore\_\allowbreak{}05}): GPA, award size, 2026 shortlist, household size, college students, group scan. Talking points and LaTeX progress report written (race/ethnicity section off by default). & \texttt{report/\allowbreak{}}, talking points \\
+11-05 & Prediction phase begins. Response chosen: award yes/no; scored by Brier. Candidate predictors chosen by Conor: matches, AGI (no bucketing), Worcester, gender. Four-predictor logistic model with SLR-style one-predictor fits, linearity checks, QQ / histogram / residuals-vs-predicted via randomized quantile residuals, VIF, LR tests. \texttt{Random Forest/\allowbreak{}} folder created; Conor pushes it. Twelve assumption checks (repeat applicants, gender, zero-match, year and AGI$\times$matches interactions, RQR seeds), Holm at 0.05. Teammates add school coordinates and R markdown. & commit \texttt{7ae83e1}; \texttt{model\_\allowbreak{}01\_\allowbreak{}methods.md} \\
+11-10 & EDA around the model, all five types: bivariate rates, model curves, where the model is wrong, influence, AGI shape. Bonferroni vs Tukey HSD discussed; Holm chosen at 0.05. & commit \texttt{3a1c99b}; \texttt{eda\_\allowbreak{}01\_\allowbreak{}regression.md} \\
+11-10/11 & Person-level bootstrap with refitting replaces the test-only bootstrap (B = 2,000, then 10,000). Town bootstrap failed in 37\% of replicates (no Worcester student drawn); fixed by stratifying. & commit \texttt{b48be4a}; \texttt{model\_\allowbreak{}02\_\allowbreak{}bootstrap.md} \\
+11-11 & Significance rule tightened to $\alpha = 0.003$ with Bonferroni everywhere (Harvey, Liu \& Zhu $t > 3$); all tests redone. Holm, BH and BHY explained. New predictors searched: expected awards found (skill 0.108 $\rightarrow$ 0.265). AGI spline. GPA percentile with missing flag. Dudley/Douglas explained as a fund effect. & commit \texttt{ee088f7} (11-12); \texttt{model\_\allowbreak{}03\_\allowbreak{}improved.md} \\
+11-12 to 11-18 & Synced to desktop and laptop. Full rerun on the Mac in a virtual environment; reproduction check of 72 tables found 8 that differed, of which 2 were real: row order flipped by rounding dust in \texttt{eda\_\allowbreak{}01}; fixed with a deterministic tie-break. Largest remaining difference about $7\times10^{-6}$. GPA review (cleaning junky, unknown scale) and spline-vs-line debate; both left open. & \texttt{.venv} commit \texttt{c7b3323} (11-19) \\
+11-18 to 11-20 & Write-up (online doc) and slide decks for groupmate and professor: online deck and PowerPoint (14 slides, dated 11-20); timeline slide added; ``one new predictor'' wording corrected. A 34-slide version built in a separate chat. & artifacts; \texttt{GWCF\_\allowbreak{}award\_\allowbreak{}prediction\_\allowbreak{}findings.pptx} \\
+11-19 & Random forest built following ISLP chapter 8: tuning inside 2025, one-SE rule, OOB calibration, settings frozen, one score on 2026, paired bootstrap (B = 2,000), importance, partial dependence, single tree. & \texttt{model\_\allowbreak{}04\_\allowbreak{}forest.py}, \texttt{.md} \\
+11-20 & Forest write-up and slides. Boosting discussed and screened (2025 CV only). Plain-language explanation plan for non-statistical audiences. & chapter~\ref{ch:boost} \\
+11-25 to 12-03 & Teammates push clustering work (Will: AGI/GPA/AP clusters, AGI$\times$household, public-benefits clusters, individual-level dataset with class rank, ACT, SAT; Han: application-level code). No overlap with \texttt{Random Forest/\allowbreak{}}. & commits \texttt{632e48f}--\texttt{2b7fa40} \\
+12-01 & Repo check: model\_04 and the EDA tie-break fix are not on GitHub. Zip of 24 files prepared for Conor to push. & \texttt{RF\_\allowbreak{}model04\_\allowbreak{}update.zip} \\
+12-03 & First push attempt failed (the zip was deleted before unzipping; nothing committed). Second attempt pushed: commit \texttt{9c0754f}, 24 files, verified identical. This document written. & commit \texttt{9c0754f} \\
+\bottomrule
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+\chapter{Decisions in the prediction phase}
+\label{ch:decisions}
+Continues the decision log of Part~III (D1--D41, Sept--Oct). Same format: \textbf{why}, \textbf{rejected}, \textbf{cost}, \textbf{where}.
+
+\section*{A. What to predict and how to score it}
+\textbf{D42. Response: award yes/no (\texttt{any\_\allowbreak{}award}).}
+Why: a rate is not moved by one fund's size (Becker was 31\% of 2026 dollars); every student has a defined outcome; it suits Brier scoring. Rejected: dollars, number of awards. Cost: says nothing about award size. Where: \texttt{model\_\allowbreak{}01\_\allowbreak{}methods.md} \S1.
+
+\textbf{D43. Logistic regression, not SLR/MLR.}
+Why: with a 0/1 response the LINE conditions fail by construction: residuals take two values (not normal), $\text{Var}(y) = \pi(1-\pi)$ (not constant), and a line predicts outside [0, 1]. The SLR/MLR checks were translated: linearity in the log-odds; LR tests replace the $F$-test; Tjur and McFadden $R^2$ replace $R^2$; randomized quantile residuals give the QQ plot, histogram and residuals-vs-predicted Conor asked for. Where: \texttt{model\_\allowbreak{}01\_\allowbreak{}methods.md} \S2--7.
+
+\textbf{D44. Scoring: Brier score first, Brier skill against the base rate, AUC second.}
+Why: Brier is a proper scoring rule for probabilities (it is minimised by the true probability), so it rewards honest, calibrated forecasts; AUC only measures ranking. Accuracy was rejected: with a 21\% award rate, ``no award for everyone'' is 79\% accurate. Cost: Brier differences between good models are small numbers (0.001--0.005) and need paired intervals to read.
+
+\textbf{D45. Out-of-time test: train 2025, test 2026, scored once per model.}
+Why: mimics real use (predict next cycle) and keeps the test year away from every fitting choice. Rejected: random split (leaks the same cycle's fund mix into both halves). Cost: one test year of 827 students; and 2026 was looked at repeatedly through the logistic model's scores (disclosed in every write-up).
+
+\textbf{D46. Candidate predictors chosen by Conor: matches, AGI (continuous, no bucketing), Worcester, gender.}
+Gender coded Woman vs Man; 35 students with other answers dropped because the cells are too small to estimate (and privacy). AGI under \$1,000 treated as missing (55 dropped), as in D19.
+
+\textbf{D47. Standard errors clustered by person} (\texttt{fake\_\allowbreak{}first|fake\_\allowbreak{}last}; 1,575 people, 27 in both years). Why: the same person in two cycles is not independent. Result: clustering changes nothing material.
+
+\textbf{D48. VIF for multicollinearity.} VIFs 1.01--1.46 (AGI 1.11, matches 1.36, Worcester 1.46, woman 1.02, 2026 1.01): no predictor is a near-duplicate of the others in the four-predictor model. (Later, match count and expected awards correlate 0.47; the drop tests handle that.)
+
+\section*{B. Uncertainty and significance}
+\textbf{D49. Person-level bootstrap with refitting} for every out-of-sample comparison. Why: the earlier bootstrap resampled only the test set with fixed coefficients, which ignores training noise and understated intervals. Now people are resampled (keeping both cycles of a repeat applicant together), every model is refit on the resampled 2025 and scored on the resampled 2026, and comparisons are paired (same replicate for both models). B = 10,000 for logistic models (the smallest $p$ a bootstrap can show is $1/B$; with a family of 4 at 0.003 one needs $p < 0.00075$), 2,000 for forests (runtime). Town bootstrap stratified by Worcester after 37\% of replicates failed. Where: \texttt{model\_\allowbreak{}02\_\allowbreak{}bootstrap.md}.
+
+\textbf{D50. Multiple testing: Holm at 0.05 (11-05/11-10), then Bonferroni at $\alpha = 0.003$ for everything (11-11).}
+Why 0.003: Conor asked for the threshold as small as defensible; 0.003 matches the $|t| > 3$ hurdle of Harvey, Liu \& Zhu (2016) for new factors after hundreds of tested ones. Why Bonferroni: simplest to state and check by hand; guarantees family-wise error $\le \alpha$ under any dependence (union bound). Holm gives the same guarantee and never rejects less, so Bonferroni is slightly conservative. Rejected: Tukey HSD (built for all pairwise comparisons of group means in a one-way ANOVA with normal errors; our families are likelihood-ratio tests, binomial residuals and bootstrap differences); BH and BHY (control the false discovery rate, not the family-wise error rate; HLZ use BHY alongside Bonferroni and Holm). Cost: the threshold was tightened \emph{after} results had been seen at 0.05, disclosed in every write-up; and a strict rule turns real but modest effects (the AGI bend, Dudley at adjusted 0.0031) into ``not established''.
+
+\textbf{D51. Families defined per analysis}, not across the whole folder: e.g.\ 16 tests in model\_01, the 20 towns, the 8 drop tests in model E, the 4 step comparisons, the 3 forest comparisons. Tables carry raw $p$, $m$ and adjusted $p$.
+
+\section*{C. The final model}
+\textbf{D52. Expected awards} replaces the match count. Built from the fund's \emph{previous} cycle's awards over this cycle's pool; new funds count as 1 award (the median); enters as $\sqrt{\text{EA}}$, chosen by CV inside 2025. Rejected: this cycle's awards $\div$ pool (uses the outcome, including the student's own: leaks; single-predictor AUC 0.83 for that reason). Cost: assumes funds repeat last cycle's award count (fund-level correlation 0.75 for 2024$\rightarrow$25, 0.91 for 2025$\rightarrow$26, but 0.41 for 2023$\rightarrow$24); needs pool sizes, known only after matching. Becker (new in 2026, 9 awards) counted as 1.
+
+\textbf{D53. AGI as a natural cubic spline on $\log_2$ AGI}, 3 basis columns, knots from 2025 only. Why: the bend (flat then falling) has appeared since 09-29; a spline is continuous with no buckets (Conor's ``no bucketing''). Cost: the bend is not significant at 0.003 (adjusted 0.030 in model F). Kept by design; straight-line version carried in every comparison. \textbf{Open decision} (chapter~\ref{ch:open}).
+
+\textbf{D54. GPA as within-school percentile with a missing flag.} Why: scale-free; the raw GPA column has no recorded scale, maxima run from 4.0 to 7.0, 14\% report exactly 4.00. Missing for 408 students: set to 0.5 with a flag so the model estimates their level. Alternative considered: GPA capped at 4.0 plus AP count. \textbf{Open decision}.
+
+\textbf{D55. Dropped: match count, Worcester, woman, HS senior.} Drop-one LR tests in the all-terms model: $p = 0.73$, 0.62, 0.62, 0.45; CV inside 2025 slightly worse with them. Match count is redundant given EA (odds ratio 1.000).
+
+\textbf{D56. Model choice inside 2025} (5-fold CV repeated 20 times): F, the simplest model within noise of the best (CV Brier 0.1245; noise SD about 0.001).
+
+\textbf{D57. Results reported as probabilities, and the word ``AGI'', not ``income''.} Conor's standing preference: probabilities are what a non-statistician can read; ``AGI'' is what was measured.
+
+\section*{D. Trees}
+\textbf{D58. Random forest per ISLP chapter 8, with four departures:} probabilities scored by Brier (not votes); leaf size tuned for calibration; permutation importance next to Gini; out-of-time test. Two input sets: A (same inputs as the logistic model; any gain = nonlinearity/interactions) and B (all candidates; does the forest find value in dropped predictors?).
+
+\textbf{D59. One-standard-error rule} (ISLP p.~240) for the forest's settings: the simplest setting within one SE of the best CV Brier (largest leaf, then fewest predictors per split). Declared sensitivity at the best-CV setting.
+
+\textbf{D60. Settings frozen and saved before scoring 2026} (\texttt{m04\_\allowbreak{}frozen\_\allowbreak{}settings.csv}), so the test year cannot influence tuning.
+
+\textbf{D61. Platt scaling tested on OOB predictions, not used} (made Brier worse).
+
+\textbf{D62. Lead with permutation importance}, because Gini favours predictors with many split points and near-duplicates (match count vs EA).
+
+\textbf{D63. The logistic model stays the model.} At least as accurate, calibrated, and readable. The forest is reported as a check that passed.
+
+\textbf{D64. Boosting: screened, not adopted.} See chapter~\ref{ch:boost}. Optional \texttt{model\_\allowbreak{}05\_\allowbreak{}boosting.py} if wanted.
+
+\section*{E. Process}
+\textbf{D65. Claude does not push.} Files arrive as zips; Conor unzips into the repo and pushes. Every change documented with its reason.
+
+\textbf{D66. Reproduction check on a second machine} before trusting results: rerun everything in a \texttt{.venv}, compare every table by absolute difference after sorting rows; one real difference (row order from rounding dust) fixed with a deterministic tie-break.
+
+% -----------------------------------------------------------------------------
+\chapter{Boosting: what was done and what was not}
+\label{ch:boost}
+\begin{itemize}
+  \item \textbf{Quick run, old features (11-20, separate chat).} Boosted trees on match count, AGI and GPA, without expected awards. AUC about 0.72 on 2026, the same as the original four-predictor logistic model. Superseded: it did not have the predictor that matters.
+  \item \textbf{Screen with the final features (11-20, this project).} scikit-learn \texttt{HistGradientBoostingClassifier} (ISLP 8.2.3), with and without monotone constraints, cross-validated inside 2025 only. Best CV Brier 0.1263, against 0.1237 for the logistic model and 0.1286 for the forest in the same screen. So boosting landed between the two, behind the logistic model.
+  \item \textbf{What was not done.} No frozen settings, no score on 2026, no bootstrap, no script in the repo. These numbers are a screen, not a result, and should not be put on a slide as a test result.
+  \item \textbf{Expectation if run properly.} The forest found no interactions or thresholds beyond the logistic model's main effects, and the relationships are smooth and monotone. Boosting fits trees in sequence to the previous trees' errors, which reduces bias, but it still predicts in steps and is flat beyond its outermost splits. Prediction: it ties or trails the logistic model by about 0.002--0.004 in Brier, not significant. Monotone constraints (AGI decreasing, EA and GPA increasing) should help it at the extremes.
+  \item \textbf{To finish it properly} (\texttt{model\_\allowbreak{}05\_\allowbreak{}boosting.py}, same style as model\_04): grouped CV inside 2025 over learning rate, depth/leaf size and number of iterations; one-SE rule; freeze settings; one score on 2026; paired person bootstrap against the logistic model and forest A; Bonferroni within the new family.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\chapter{Leakage}
+\label{ch:leakage}
+Leakage = information in training or features that would not be available at prediction time, or that comes from the outcome. Each route, and how it was handled:
+
+\begin{longtable}{p{0.27\linewidth}p{0.36\linewidth}p{0.30\linewidth}}
+\toprule
+route & risk & handling \\
+\midrule
+\endhead
+Post-award fields (\texttt{college\_\allowbreak{}attending}, \texttt{major}, \texttt{out\_\allowbreak{}of\_\allowbreak{}pocket\_\allowbreak{}costs}) & filled only for winners: perfect leaks & never used as predictors \\
+This cycle's awards in expected awards & uses the outcome, including the student's own & EA uses the fund's \emph{previous} cycle's awards only \\
+Repeat applicants across the split (27 people) & same person in train and test & person-clustered SEs; people resampled as units in the bootstrap; \texttt{prior\_\allowbreak{}award} is legitimately known at application; tested in forest B (importance 0) \\
+Match count / pool sizes & reflect GWCF's own process; known only after matching & disclosed: the model predicts once matching is done \\
+Tuning on the test year & would make 2026 scores optimistic & all tuning and model choice inside 2025 CV; forest settings frozen and saved before scoring \\
+Predictor selection on pooled 2025--26 & drop tests used both years & the final model was chosen by 2025 CV; the pooled tests are for inference, but they did inform which terms to keep (disclosed) \\
+2026 seen repeatedly & garden of forking paths & disclosed in each write-up; forest settings fixed on 2025 alone \\
+Threshold tightened after seeing results & & disclosed everywhere \\
+AGI spline knots & 2026 AGI could shape the basis & knots from 2025 only \\
+\textbf{GPA percentile pooled across years} (found 12-03) & \texttt{clean.py} ranks GPA within school across both cycles together, so a 2025 student's percentile depends on 2026 students' GPAs (and the 15-applicant school threshold counts both years) & \textbf{not yet fixed.} Feature information, not outcome information, so the effect should be tiny; fix by ranking within school $\times$ year and rerunning model\_03/04 \\
+\bottomrule
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+\chapter{Every statistical concept, in technical and plain language}
+\label{ch:concepts}
+Each entry: what it is, then a sentence to say out loud to a non-statistical audience.
+
+\newcommand{\concept}[3]{\par\textbf{#1.} #2\par\begin{plain}#3\end{plain}}
+
+\section{Models}
+\concept{Logistic regression}{Models the log-odds of the outcome as a linear function of predictors: $\log\frac{p}{1-p} = \beta_0 + \beta_1 x_1 + \dots$; $p = 1/(1+e^{-\eta})$. Fitted by maximum likelihood. Coefficients are log odds ratios; we convert them to probabilities by setting a predictor to a value for every student and averaging the predicted chances.}{It estimates each student's chance of winning from a few facts about them, and it can never give a chance below 0\% or above 100\%.}
+
+\concept{Odds vs probability}{Odds $= p/(1-p)$. An odds ratio of 0.77 per doubling of AGI is not ``23\% less likely''; it depends on the starting probability. That is why results are reported as probabilities.}{We say ``30\% at \$40,000 vs 13\% at \$300,000'' rather than odds.}
+
+\concept{Natural cubic spline}{A smooth curve made of cubic pieces joined at knots, forced to be linear beyond the outer knots. Here 3 basis columns on $\log_2$ AGI. Continuous, no buckets.}{Instead of forcing a straight line, we let the AGI effect bend if the data say it bends.}
+
+\concept{Expected awards}{$\sum_f k_f^{\text{last}}/n_{f,t}$ over a student's matched funds: the expected number of awards if each fund repeated last cycle's count and picked at random from its pool.}{Each fund is a raffle. A raffle with 8 prizes and 20 entrants is a much better ticket than one with 1 prize and 640 entrants. We add up a student's chances across all their raffles. (8/20 is illustrative; Halvey's 1 prize for about 640 students in our sample is real.)}
+
+\concept{Classification tree}{Recursive binary splits on one predictor at a time, each chosen to make the two groups purer; a student's prediction is the award rate in their final leaf.}{A flowchart of yes/no questions: ``Are their funds generous? Is their AGI below \$64,000?''}
+
+\concept{Bagging and random forest}{Bagging: many trees, each on a bootstrap resample of the training data, predictions averaged. Random forest: same, but each split may only consider a random subset of predictors, which decorrelates the trees. OOB (out-of-bag): each student scored only by trees that did not see them, roughly leave-one-out CV.}{We grew a thousand slightly different flowcharts and averaged their answers, like polling a crowd instead of one person. It did no better than the simple model.}
+
+\concept{Boosting}{Trees fit in sequence, each to the errors of the ones before, with a small learning rate.}{Flowcharts built one at a time, each fixing the last one's mistakes. In a quick check it also did no better.}
+
+\concept{One-standard-error rule}{Among tuning settings, pick the simplest whose CV error is within one SE of the best (ISLP p.~240).}{When two settings are equally good within the noise, take the simpler one.}
+
+\concept{Permutation importance}{Shuffle one predictor in the test data and measure how much Brier worsens. Gini importance (total impurity reduction from splits on a predictor) is biased toward predictors with many values and near-duplicates.}{Scramble one fact and see how much worse the predictions get. Scrambling the fund mix ruins them; scrambling gender changes nothing.}
+
+\concept{Partial dependence}{Set one predictor to a value for every student, average the predictions, repeat over a grid.}{What the model predicts on average if everyone had this AGI.}
+
+\concept{Platt scaling}{A one-variable logistic regression on a model's log-odds to recalibrate its probabilities.}{A correction step for over- or under-confident forecasts. Not needed here.}
+
+\section{Scoring}
+\concept{Brier score}{$\frac1n\sum_i(p_i - y_i)^2$, the mean squared error of probability forecasts; 0 is perfect; a proper scoring rule.}{Like grading a weather forecaster: saying 70\% rain and having it rain scores better than saying 30\%.}
+
+\concept{Brier skill score}{$1 - \text{Brier}_{\text{model}}/\text{Brier}_{\text{base rate}}$: share of the base-rate forecast's error removed. 0 = no better than predicting 20.8\% for everyone.}{Our final model removes about a quarter of the error you'd make by guessing the average for everyone.}
+
+\concept{AUC}{Probability that a randomly chosen winner gets a higher predicted chance than a randomly chosen non-winner; 0.5 = coin flip, 1 = perfect ranking.}{Pick one winner and one non-winner at random: 84\% of the time the model gives the winner the higher chance.}
+
+\concept{Calibration}{Within groups of students with similar predicted chances, does the actual award rate match? Checked by fifths of predicted probability.}{When the model says 30\%, about 30\% of those students win.}
+
+\concept{Train/test, out of time}{Fit on 2025, score on 2026.}{We built it on last year's applicants and checked it on this year's, which it had never seen.}
+
+\concept{Cross-validation}{Split the training year into folds; fit on all but one, score the held-out fold, rotate. Grouped by person so one person is never in both halves.}{Practice tests inside last year's data, used to choose settings without touching this year.}
+
+\section{Inference}
+\concept{Likelihood-ratio test}{$2(\ell_{\text{big}} - \ell_{\text{small}}) \sim \chi^2_{df}$: does adding terms improve fit beyond chance? The logistic replacement for the $F$-test.}{Does this fact improve the model by more than luck would?}
+
+\concept{Tjur and McFadden $R^2$}{Tjur: mean predicted $p$ among winners minus among non-winners. McFadden: $1 - \ell_{\text{model}}/\ell_{\text{null}}$. Neither is ``share of variance explained''.}{How well the model separates winners from non-winners.}
+
+\concept{Clustered standard errors}{Allow observations within a cluster (one person over two cycles) to be correlated.}{We don't count the same person twice as if they were two independent people.}
+
+\concept{Bootstrap (person-level, with refitting)}{Resample people with replacement, refit every model, rescore; repeat B times. Percentile intervals; paired differences computed within each replicate.}{We re-ran the comparison 10,000 times on reshuffled sets of students to see how much the result wobbles.}
+
+\concept{$p$-value and $\alpha$}{$p$: probability of a result at least this extreme if there were no effect. Significant if adjusted $p < \alpha$.}{``Not significant'' means the gap is small enough that it could be luck.}
+
+\concept{Bonferroni correction}{With $m$ tests, test each at $\alpha/m$ (adjusted $p = \min(1, mp)$). Controls the family-wise error rate (chance of any false positive) at $\alpha$ under any dependence, by the union bound.}{We tested many things, so we raised the bar for each one.}
+
+\concept{Holm}{Step-down Bonferroni: sort $p$-values, compare the $k$-th smallest to $\alpha/(m-k+1)$, stop at the first failure. Same FWER guarantee, never rejects less than Bonferroni.}{A slightly less strict version of the same idea.}
+
+\concept{BH and BHY}{Benjamini--Hochberg controls the false discovery rate (expected share of false positives among discoveries) under independence or positive dependence; Benjamini--Hochberg--Yekutieli does so under any dependence, at a cost of a factor $\sum_{i=1}^m 1/i$. FDR control is weaker than FWER control. Harvey, Liu \& Zhu (2016) report Bonferroni, Holm and BHY.}{Rules that allow a small share of false alarms in exchange for finding more.}
+
+\concept{$\alpha = 0.003$ and Harvey, Liu \& Zhu}{HLZ (Review of Financial Studies 29(1), 5--68) argue that after hundreds of factors have been tested in finance, a new factor needs $|t| > 3.0$; a two-sided $p$ for $|t| = 3$ is 0.0027.}{We used a strict bar, the one finance researchers use after testing hundreds of ideas.}
+
+\concept{Tukey HSD (not used)}{Controls FWER for all pairwise comparisons of group means after a one-way ANOVA with normal errors. Our tests were LR tests, binomial residuals and bootstrap differences, so it does not apply.}{}
+
+\section{Diagnostics}
+\concept{Randomized quantile residuals}{For a binary outcome, draw $u_i$ uniformly within the model's CDF jump for $y_i$ and transform with $\Phi^{-1}$; if the model is right they are exactly standard normal (Dunn \& Smyth 1996). Gives a usable QQ plot and histogram. Checked over 500 seeds.}{A way to check a yes/no model with the usual residual plots.}
+
+\concept{Binned residuals}{Average residual within bins of predicted probability, against $\pm2$ SE bands (Gelman \& Hill 2007).}{Are the predictions too high or too low anywhere?}
+
+\concept{VIF}{$1/(1-R_j^2)$ from regressing predictor $j$ on the others; large values mean near-duplicates.}{Are any two facts telling us the same thing?}
+
+\concept{Cook's distance and dfbetas}{Influence of each observation on the fit / on each coefficient (in SE units). A ``drop high Cook's D and refit'' check is not valid for logistic regression as a fix, because the high-influence students are the surprising winners the model should not discard.}{No single student moves the results.}
+
+% -----------------------------------------------------------------------------
+\chapter{Presenting to people without a statistics background}
+\label{ch:lay}
+\textbf{The story in five beats}, each with its evidence:
+\begin{enumerate}
+  \item \textbf{Question.} ``Can we tell, from an application, how likely a student is to win?''
+  \item \textbf{The raffle.} Each fund a student is matched to is a raffle with a number of prizes and a number of entrants. What counts is the chance across their raffles, not how many raffles. Two groups in the same number of raffles (10.7 on average) won 23\% and 54\% of the time.
+  \item \textbf{The flowchart.} The single tree: first question about the funds, then AGI, then grades. Top group wins 75\%.
+  \item \textbf{AGI and grades in plain percentages.} With similar funds and grades: about 30\% at \$40,000 vs about 13\% at \$300,000. Grades in the top 5\% of a school vs the bottom quarter: about 30\% vs 15\%.
+  \item \textbf{The check with more complex methods.} A thousand flowcharts averaged did no better; the simple model already captures the pattern.
+\end{enumerate}
+
+\textbf{Two caveats that must survive translation:}
+\begin{itemize}
+  \item This describes who wins, not why. ``AGI lowers your chances'' is not a rule GWCF has written down; committees may weigh need, or AGI may stand in for something unseen.
+  \item Expected awards mostly describes how matching works. ``Get matched to small funds'' is advice only if students choose their matches, which we don't know (client question 8).
+\end{itemize}
+
+\textbf{Things not to say:} ``income causes''; ``\$150,000 cutoff''; any trend in AGI over time (two near-identical years); naming individual funds as need-selective; GPA comparisons across schools; single-group race/ethnicity claims; ``the forest is worse'' (say ``no better, probably slightly behind'').
+
+% -----------------------------------------------------------------------------
+\chapter{Claims corrected during the prediction phase}
+\label{ch:corrections}
+The Sept--Oct corrections are in the decision log, \S4 (Part~III). Prediction phase:
+
+\begin{longtable}{p{0.32\linewidth}p{0.36\linewidth}p{0.25\linewidth}}
+\toprule
+said & now & why \\
+\midrule
+\endhead
+Worcester given matches and the AGI bend are significant (model\_01, raw $p$ 0.031--0.047 and 0.007) & not significant under $\alpha = 0.003$ & rule tightened 11-11 \\
+Dudley and Douglas residuals significant (at 0.05) & not significant at 0.003 (Dudley adjusted 0.0031); and fully explained by funds in model\_03 & rule; expected awards \\
+Match count matters & redundant once expected awards is in ($p = 0.73$) & model\_03 drop tests \\
+``One new predictor'' (slides) & expected awards is the one predictor with out-of-sample value; GPA and the spline were also added, and HS senior tested and dropped & wording made precise on the slides \\
+Quick boosting run AUC 0.72 compared with the final model & that run lacked expected awards; it matches the original model, not the final one & corrected 11-20 \\
+``The forest loses'' & ``falls behind, not significantly'' & adjusted $p = 0.42$ \\
+Reproduction: ``all tables match'' & first check ran in the wrong directory (0 files compared); relative differences blew up near zero; after fixes, 1 real difference (row order) & check rewritten \\
+\bottomrule
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+\chapter{Limits, open decisions and next steps}
+\label{ch:open}
+\section{Assumptions still standing}
+\begin{itemize}
+  \item \textbf{Independence.} Students compete for a fixed number of awards per fund, so outcomes within a fund are negatively dependent. Untested (\texttt{model\_\allowbreak{}01\_\allowbreak{}methods.md} 12.1). A match-level model with fund fixed effects would address it.
+  \item \textbf{Funds repeat last cycle's award count} (expected awards). Broke down in 2023$\rightarrow$24 (correlation 0.41).
+  \item \textbf{One test year} (827 students). Paired intervals of $\pm$0.003--0.006 in Brier cannot see gains of 0.001--0.002.
+  \item \textbf{2026 is not pristine}; threshold tightened post hoc.
+  \item \textbf{AGI self-reported}; \textbf{GPA scale unknown}; pseudonyms assumed stable across years.
+  \item \textbf{GPA percentile pooled across years} (chapter~\ref{ch:leakage}).
+\end{itemize}
+
+\section{Open decisions (Conor's/the group's)}
+\begin{itemize}
+  \item \textbf{GPA measure:} within-school percentile + missing flag (current) vs GPA capped at 4.0 + AP count; possibly class rank from Will's individual-level dataset (check row count 1,784 vs 1,602, missingness 57\% in raw \texttt{class\_\allowbreak{}rank}, whether values are ranks or percentiles; no class size is recorded, per data notes).
+  \item \textbf{Spline vs straight line for AGI:} recommendation was the line, with the spline as a check (same prediction, bend not established, simpler to explain). Conor on the fence: the spline keeps the logistic curve comparable to the forest's partial dependence.
+  \item \textbf{Whether to include the race/ethnicity scan} (D40).
+\end{itemize}
+
+\section{Next steps}
+\begin{enumerate}
+  \item Fix the pooled GPA percentile (rank within school $\times$ year) and rerun model\_03/04.
+  \item Optional: \texttt{model\_\allowbreak{}05\_\allowbreak{}boosting.py} done properly.
+  \item Test on other splits: train on 2025 and test on 2026 is one direction; the reverse split (train 2026, test 2025) and expected awards back-tested on 2022--24 award counts.
+  \item Match-level model with fund fixed effects (independence; fund-level selection).
+  \item Client questions, priority: 6 (who decides, rubric), 7 (``Evaluations Assigned''), 8 (how matching works), 5 (AGI verification), 1--2 (GPA entry).
+  \item Update the project's decision log and findings log, which stop at 10-20.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\chapter{Repository, reproduction and deliverables}
+\label{ch:repo}
+\section{Status on GitHub (checked 2026-12-03, 15:05)}
+\begin{itemize}
+  \item \texttt{main} is at commit \texttt{9c0754f} (12-03): ``Random Forest: random forest vs final logistic model (model\_04); EDA tie-break fix''. It adds \texttt{model\_04\_forest.py/.md/.pdf}, 13 \texttt{m04\_*} tables, 3 \texttt{m04\_*} figures, the \texttt{eda\_01} tie-break fix with the 3 tables it changes, and the updated \texttt{Random Forest/README.md} (24 files).
+  \item All 24 files were checked byte for byte against the prepared zip: identical. Everything in this document's Part~IV is now on GitHub.
+  \item Teammates' commits before it (11-25 to 12-03) touch only \texttt{clustering/}, \texttt{output/kmeans\_financial/} and R project files; no overlap with \texttt{Random Forest/}.
+  \item Conor's local repo is \texttt{\textasciitilde/vol\_project/working\_gwcf} (virtual environment in \texttt{.venv}).
+\end{itemize}
+
+\section{Run order (from the repo root)}
+\begin{verbatim}
+python3 run_all.py                              # data pipeline + exploration tables/figures
+python "Random Forest/model_01_award.py"        # 1 min
+python "Random Forest/eda_01_regression.py"     # 1 min
+python "Random Forest/model_02_bootstrap.py"    # 15 min
+python "Random Forest/model_03_improved.py"     # 12 min
+python "Random Forest/model_04_forest.py"       # about 2 hours on 2 cores
+\end{verbatim}
+Needs \texttt{pandas}, \texttt{numpy}, \texttt{statsmodels}, \texttt{scikit-learn}, \texttt{patsy}, \texttt{matplotlib}. Use a virtual environment (\texttt{python3 -m venv .venv \&\& source .venv/\allowbreak{}bin/\allowbreak{}activate}).
+
+\section{Code map}
+\begin{longtable}{p{0.27\linewidth}p{0.66\linewidth}}
+\toprule
+file & role \\
+\midrule
+\endhead
+\texttt{src/\allowbreak{}load.py, checks.py, clean.py, config.py} & data pipeline; every threshold in \texttt{config.py}; \texttt{CLEANING.md} regenerated each run \\
+\texttt{src/\allowbreak{}explore\_\allowbreak{}01..05\_\allowbreak{}*.py} & exploration (income, geography, AGI channel, cleaning sensitivity, AGI correlates) \\
+\texttt{testing\_\allowbreak{}rules.py} & $\alpha = 0.003$, Bonferroni: \texttt{adjust(p)}, \texttt{is\_\allowbreak{}sig(p\_\allowbreak{}adj)} \\
+\texttt{model\_\allowbreak{}01\_\allowbreak{}award.py} & sample (\texttt{load\_\allowbreak{}sample}), four-predictor model, diagnostics, 12 assumption checks \\
+\texttt{eda\_\allowbreak{}01\_\allowbreak{}regression.py} & EDA around the model \\
+\texttt{model\_\allowbreak{}02\_\allowbreak{}bootstrap.py} & person bootstrap engine: \texttt{logit\_\allowbreak{}model}, \texttt{one\_\allowbreak{}run}, \texttt{bootstrap}, \texttt{summarize\_\allowbreak{}models}, \texttt{summarize\_\allowbreak{}diffs} \\
+\texttt{model\_\allowbreak{}03\_\allowbreak{}improved.py} & \texttt{add\_\allowbreak{}features} (EA, spline, GPA), model ladder A--F, drop tests, CV, effects \\
+\texttt{model\_\allowbreak{}04\_\allowbreak{}forest.py} & forest: tuning, OOB calibration, tree, frozen settings, 2026 score, bootstrap, importance, partial dependence \\
+\bottomrule
+\end{longtable}
+
+\section{Other deliverables made along the way}
+\begin{itemize}
+  \item Write-ups as \texttt{.md} and \texttt{.pdf} for each script (Part~IV of this document).
+  \item Online document ``Predicting GWCF scholarship awards: models and findings''.
+  \item Online slide deck and PowerPoint \texttt{GWCF\_\allowbreak{}award\_\allowbreak{}prediction\_\allowbreak{}findings.pptx} (14 slides: cover, setup, timeline, headline, ladder, predictors, funds, AGI--GPA, real-vs-useful, forest, tree, dropped, limits, next); a 34-slide version from a separate chat.
+  \item October progress report (\texttt{report/\allowbreak{}progress\_\allowbreak{}report.tex}) and talking points (Part~III).
+\end{itemize}
+
+\section{References}
+\begin{itemize}
+  \item Breiman, L. (2001). Random forests. \emph{Machine Learning}, 45(1), 5--32.
+  \item Dunn, P. K., \& Smyth, G. K. (1996). Randomized quantile residuals. \emph{Journal of Computational and Graphical Statistics}, 5(3), 236--244.
+  \item Gelman, A., \& Hill, J. (2007). \emph{Data Analysis Using Regression and Multilevel/Hierarchical Models}. Cambridge University Press.
+  \item Harrell, F. E. (2015). \emph{Regression Modeling Strategies}, 2nd ed., Springer (restricted cubic splines).
+  \item Harvey, C. R., Liu, Y., \& Zhu, H. (2016). \ldots and the cross-section of expected returns. \emph{Review of Financial Studies}, 29(1), 5--68.
+  \item James, G., Witten, D., Hastie, T., Tibshirani, R., \& Taylor, J. (2023). \emph{An Introduction to Statistical Learning with Applications in Python}. Springer. Chapter 8.
+  \item Platt, J. (1999). Probabilistic outputs for support vector machines. \emph{Advances in Large Margin Classifiers}, 61--74.
+  \item Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 6(2), 65--70.
+  \item Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate. \emph{JRSS B}, 57(1), 289--300.
+  \item Benjamini, Y., \& Yekutieli, D. (2001). The control of the false discovery rate in multiple testing under dependency. \emph{Annals of Statistics}, 29(4), 1165--1188.
+  \item Tjur, T. (2009). Coefficients of determination in logistic regression models. \emph{The American Statistician}, 63(4), 366--372.
+\end{itemize}

@@ -1,0 +1,213 @@
+\chapter{Questions for GWCF (client)}\label{part:client-questions}
+
+Grouped by what they unlock. Italic line under
+each = why we're asking (internal, not for the
+client). Revised 2026-10-01 after the cleaning
+audit: questions the data answered are at the
+bottom, with what we found.
+
+\section{For the GPA callback (voicemail left
+2026-10-01)}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Is GPA typed in by the student, or supplied by
+  the school? Does the form say whether to enter
+  weighted or unweighted, and on what scale?
+  \emph{36 of 37 large schools have applicants on
+  both sides of 4.0, so the choice is being made
+  student by student.}
+\item
+  At several schools most applicants report
+  exactly 4.00: Nipmuc 76\%, Narragansett 75\%,
+  David Prouty 69\%, Blackstone Valley 67\%,
+  Sutton 55\%. Do these schools grade on a
+  100-point scale, with students converting to
+  ``4.0''? Is there a cap on the field? \emph{208
+  of 1,528 seniors report exactly 4.00. At those
+  schools GPA cannot rank applicants at all,
+  whatever we do with scales.}
+\item
+  Do evaluators see the GPA the student typed, or
+  a transcript? If a transcript, the typed GPA is
+  not what decisions are based on. \emph{Decides
+  whether GPA in our data is the merit signal the
+  committee used or a noisy copy of it.}
+\item
+  For college-student applicants, is the GPA field
+  their college GPA? \emph{155 college students
+  have a mean of 3.61 and almost none above 4.0,
+  so we have assumed yes.}
+\item
+  While you have them: is household income
+  verified (FAFSA, tax return) or self-reported,
+  and do evaluators see it? \emph{The income
+  finding rests on this field. 40 zeros, 14 values
+  under \$1,000, 27 between \$1,000 and \$10,000,
+  and one student who submitted twice with
+  \$510,000 and \$300,000.}
+\end{enumerate}
+
+\section{Priority for the income question}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  Who decides awards and how? One committee per
+  fund or central? Is there a rubric weighing need
+  against merit? \emph{Income acts after matching
+  (09-29 finding). Is that written policy or
+  accumulated judgment?}
+\item
+  What does the 2026 status ``Evaluations
+  Assigned'' mean? 351 fund applications across
+  103 funds have it and no award, three or four
+  per fund. Is that a shortlist sent to reviewers?
+  \emph{If yes, 2026 has an observable middle
+  stage and we can ask where income enters:
+  shortlist or final pick.}
+\item
+  How does a student get matched to a scholarship?
+  Automatic from application answers, staff
+  review, or both? Can students add or remove
+  matches themselves? \emph{Decides whether
+  \texttt{n\_\allowbreak{}matched} measures eligibility or
+  student choice.}
+\item
+  Some funds are matched to nearly everyone in one
+  year and almost no one in another (Halvey: 667
+  students in 2026, none in 2025; Robert Thomson:
+  1 a year, then 345; Harold R. Jensen: 485 in
+  2025, 139 in 2026). Did eligibility rules
+  change, or how matching is run? \emph{These
+  funds dominate the match count.}
+\item
+  Can you share each fund's eligibility criteria
+  (geographic restriction, income cap, required
+  school or field, HS senior vs college student)?
+  \emph{Explains the Worcester matching advantage;
+  tests whether any fund has an income rule.}
+\end{enumerate}
+
+\section{Data mechanics}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\tightlist
+\item
+  Becker Scholarship 2026 awards (\$104K, \$80K,
+  \$68K): single-year or multi-year commitments
+  recorded up front? Same for any award over
+  \$20K. \emph{31\% of 2026 dollars.}
+\item
+  ``Household members currently in college'': does
+  the form say whether to include the applicant?
+  \emph{231 seniors answer 0 and 897 answer 1.
+  Unusable for a need adjustment until we know.}
+\item
+  The 2025 export has no zip codes and no typed
+  high-school name for students who chose
+  ``Other'' (37 students). Both are present in
+  2026. Not collected in 2025, or not exported?
+  \emph{Zip-level comparison to census income is
+  2026 only without it.}
+\item
+  2022, 2023 and 2024 files have no applicant
+  fields at all. Not collected, or not exported?
+  \emph{Would more than double the demographic
+  sample.}
+\item
+  In 2022--24, about 45 students a year have a
+  single awarded scholarship and no general
+  application (mostly Middlesex Savings Charitable
+  Foundation). Were those awarded through a
+  separate process? Did that stop in 2025, or are
+  those awards missing from the 2025--26 exports?
+  \emph{If missing, 2025--26 dollar totals are
+  understated relative to earlier years.}
+\item
+  In 2026, 158 fund-specific applications are in
+  ``Application Draft'' for students who submitted
+  the general application. Do some funds require a
+  supplemental application the student must
+  finish? \emph{We exclude these from matches. If
+  the student was still considered, they should
+  count.}
+\item
+  Four awards in 2022--24 have an amount of \$0.
+  Declined, forfeited, or paid outside the system?
+\item
+  Could a future export include an anonymous
+  applicant ID? \emph{One confirmed name
+  collision; six resubmissions; matches for the
+  collided pair cannot be separated.}
+\item
+  Are fake names consistent for the same real
+  person across years? \emph{The data says yes
+  (116 cross-year matches vs 9 expected by chance;
+  fields agree). Confirming lets us say so.}
+\item
+  What does \texttt{Submission\ Status} record
+  (the ``Submitted; Assigned; Complete'' list)?
+\item
+  Funds named ``NEXT AWARD 2029'' / ``AWARD AGAIN
+  in 2027'': are students still matched in off
+  years, and do those count as applications?
+  \emph{149 rows.}
+\end{enumerate}
+
+\section{What they'd act on}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{21}
+\tightlist
+\item
+  For students who apply and get nothing, what
+  would you want to be able to do --- change fund
+  criteria, advise donors, change outreach, change
+  the rubric?
+\item
+  Is there a target for who the money should reach
+  (income band, geography, first-gen)?
+\item
+  Is the current applicant pool the pool you want?
+  Median reported household income is \$140,000.
+  \emph{Reframes client question 1 as ``who never
+  applies.''}
+\item
+  Any policy changes since 2022 --- matching
+  rules, award sizes, number of funds? Matches per
+  student jump in 2024; awards become fewer and
+  larger in 2025.
+\item
+  Anything you already believe about the data that
+  you'd like confirmed or challenged?
+\end{enumerate}
+
+\section{Answered from the data (worth telling
+them)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The 2024 export contains 253 rows from
+  other years}: 129 general applications from the
+  2025 cycle, 123 rows of three funds labeled 2025
+  (Carrick, Burgholzer, Hugo), and one 2023 award.
+  All are exact copies of rows in the right year's
+  file. We removed them. They may want to check
+  how that export was filtered.
+\item
+  \textbf{The 2026 cycle is complete in the
+  export}: 120 of 124 funds have made an award.
+\item
+  \textbf{Renewals are rare}: about six awards a
+  year go to the same person at the same fund as
+  the year before.
+\end{itemize}
