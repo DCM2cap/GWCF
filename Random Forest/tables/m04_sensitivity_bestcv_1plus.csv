@@ -1,0 +1,5 @@
+,value
+setting,"{'min_samples_leaf': 20, 'max_features': 2}"
+brier,0.1307544500477618
+bss,0.23174609211013308
+auc,0.8198185923388354
