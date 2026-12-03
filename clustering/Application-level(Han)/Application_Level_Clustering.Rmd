@@ -1,0 +1,526 @@
+---
+title: "Application-Level Scholarship Clustering"
+author: "Han Pham"
+date: "2026-12-03"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+---
+
+# Research objective
+
+**Question:** What distinct financial profiles exist among scholarship applications, and how do their characteristics differ from the profiles identified among unique individuals?
+
+The primary comparison is between independently fitted financial K-means models at the application and individual levels. Each application is an observation in my analysis; each grouped student is an observation in Will's. We will compare median AGI, household size, public benefits participation, and cluster representation. Scholarship outcomes are secondary and do not define the clusters.
+
+## Methodology alignment
+
+| Choice | Will's individual-level model | My application-level baseline |
+|---|---|---|
+| Input | `individual_data.csv` | `Application_Level_data(Han).csv` |
+| Observation | Grouped fake first/last name | Application record |
+| Features | Natural log AGI, household size, benefits 0/1 | Same, in same order |
+| Nonpositive AGI | Exclude; describe separately | Same |
+| Missing features | Complete cases | Same |
+| Scaling | `scale()` within individual sample | `scale()` within application sample |
+| Algorithm | R `kmeans()` (default Hartigan-Wong) | Same |
+| Diagnostics | Silhouette, K=2–6 | Same plus WSS |
+| Random settings | Seed 123, 25 starts | Same |
+| Comparative solution | K=3 | K=3, also report diagnostic preference |
+| Outcomes | Ever awarded, cumulative dollars | Recorded award per application, dollars per application |
+
+Will's script reports approximate silhouette scores 0.59, 0.40, 0.43, 0.40, 0.40 for K=2–6. He chose three clusters because two largely separate benefits recipients from nonrecipients. Three is a comparison choice, not the proven optimal K. Separate scaling means the feature weights in original units may differ; a fixed-center sensitivity check below addresses this.
+
+# Setup and data audit
+
+Place this Rmd beside the two CSV files, or modify the paths. Install packages once if needed: `install.packages(c("readr", "dplyr", "tidyr", "ggplot2", "cluster", "scales", "rmarkdown"))`. Run chunks in order or Knit. No source CSV is overwritten.
+
+```{r setup}
+knitr::opts_chunk$set(echo = TRUE, warning = TRUE, message = FALSE)
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(cluster)
+library(scales)
+
+# Explicit character IDs preserve identifiers; numeric financial fields are inferred.
+application_data <- read_csv("Application_Level_data(Han).csv",
+  col_types = cols(applicant_id = col_character()), show_col_types = FALSE)
+individual_data <- read_csv("individual_data.csv", show_col_types = FALSE)
+output_dir <- "output/application_kmeans_financial"
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+
+# Save input checksums so both analysts can identify the data version used.
+input_versions <- data.frame(file = c("Application_Level_data(Han).csv", "individual_data.csv"),
+  md5 = unname(tools::md5sum(c("Application_Level_data(Han).csv", "individual_data.csv"))))
+input_versions
+```
+
+## Check observations and repeated applications
+
+The shared cleaning script removes negative AGI and household sizes outside 1–15 (also excluding missing values in those filters). It creates `applicant_id` from year and row number, so this is a record identifier, not a stable person ID. Will groups on `fake_first` and `fake_last` and takes the first nonmissing value separately for each student variable; this is not necessarily the latest application or a single coherent historical profile.
+
+```{r audit}
+# Check that the key variables exist and that the application ID is unique.
+features_raw <- c("agi", "household_size", "public_benefits")
+stopifnot(all(features_raw %in% names(application_data)),
+          all(features_raw %in% names(individual_data)),
+          !anyNA(application_data$applicant_id),
+          anyDuplicated(application_data$applicant_id) == 0)
+
+audit <- function(d) {
+  summarise(d, records = n(), missing_agi = sum(is.na(agi)),
+    missing_household = sum(is.na(household_size)),
+    missing_benefits = sum(is.na(public_benefits)),
+    nonpositive_agi = sum(agi <= 0, na.rm = TRUE))
+}
+bind_rows(Application = audit(application_data),
+          Individual = audit(individual_data), .id = "level")
+count(application_data, year)
+count(application_data, `Request Status`, sort = TRUE)
+
+# Use the same name grouping as Will; audit missing keys and possible collisions.
+sum(is.na(application_data$fake_first) | is.na(application_data$fake_last))
+application_frequency <- application_data |>
+  group_by(fake_first, fake_last) |>
+  summarise(total_applications = n(), total_years = n_distinct(year, na.rm = TRUE),
+    total_processes = n_distinct(`Process Name`, na.rm = TRUE),
+    distinct_agi = n_distinct(agi, na.rm = TRUE),
+    distinct_household = n_distinct(household_size, na.rm = TRUE),
+    distinct_benefits = n_distinct(public_benefits, na.rm = TRUE), .groups = "drop")
+application_frequency |> summarise(individuals = n(),
+  mean_applications = mean(total_applications), median_applications = median(total_applications),
+  min_applications = min(total_applications), max_applications = max(total_applications),
+  multi_year = sum(total_years > 1), changing_agi = sum(distinct_agi > 1),
+  changing_household = sum(distinct_household > 1), changing_benefits = sum(distinct_benefits > 1))
+
+# More than one record for a person/year/process may be legitimate. Do not delete yet.
+overlapping_keys <- application_data |>
+  count(fake_first, fake_last, year, `Process Name`, name = "records") |>
+  filter(records > 1)
+overlapping_keys |> summarise(groups = n(), additional_rows = sum(records - 1))
+
+ggplot(application_frequency, aes(total_applications)) +
+  geom_histogram(binwidth = 1, fill = "steelblue", color = "white") +
+  labs(title = "Application records per grouped individual", x = "Records", y = "Individuals") + theme_minimal()
+```
+
+The uploaded snapshots contain 14,922 application rows and 1,784 grouped individuals (8.36 rows per individual on average). There are 365 and 40 nonpositive AGI observations respectively; six missing benefits values in each dataset. These are descriptive checks, not clustering results. Multiple applications can reflect different programs or years, not necessarily duplicates. Retain records for the baseline until their meaning is confirmed.
+
+# Prepare the financial variables
+
+```{r preparation}
+# Same rules as Will, applied to both input files through one function.
+prepare <- function(d) {
+  d |> mutate(
+    public_benefits_num = case_when(
+      is.na(public_benefits) ~ NA_real_,
+      public_benefits %in% c("None of the Above", "No") ~ 0,
+      TRUE ~ 1),
+    # log() is the natural log. Replace nonpositive values BEFORE taking logs.
+    log_agi = log(if_else(agi > 0, agi, NA_real_)))
+}
+app_prepared <- prepare(application_data)
+ind_prepared <- prepare(individual_data)
+
+# Audit actual survey responses before accepting the binary coding.
+count(app_prepared, public_benefits, public_benefits_num, sort = TRUE)
+app_prepared |> summarise(contradictory_responses = sum(
+  grepl("None of the Above", public_benefits, fixed = TRUE) &
+    public_benefits != "None of the Above", na.rm = TRUE))
+
+# The rule treats mixed 'None of the Above' + named benefits as positive.
+# Keep the same rule for comparability; discuss ambiguous responses with Will.
+
+ggplot(app_prepared, aes(agi)) + geom_histogram(bins = 60) +
+  scale_x_continuous(labels = dollar) + labs(title = "Raw AGI") + theme_minimal()
+ggplot(filter(app_prepared, agi > 0), aes(log_agi)) + geom_histogram(bins = 60) +
+  labs(title = "Natural log of positive AGI") + theme_minimal()
+
+# Zero AGI is not necessarily a reporting error. Describe rather than erase it.
+zero_agi_summary <- function(d) {
+  d |> filter(agi <= 0) |> summarise(records = n(),
+    mean_household_size = mean(household_size, na.rm = TRUE),
+    pct_public_benefits = 100 * mean(public_benefits_num, na.rm = TRUE))
+}
+bind_rows(Application = zero_agi_summary(app_prepared),
+  Individual = zero_agi_summary(ind_prepared), .id = "level")
+
+features <- c("log_agi", "household_size", "public_benefits_num")
+complete_financial <- function(d) {
+  d |> filter(if_all(all_of(features), ~ is.finite(.x)))
+}
+app_cluster <- complete_financial(app_prepared)
+ind_cluster <- complete_financial(ind_prepared)
+attrition <- data.frame(level = c("Application", "Individual"),
+  original = c(nrow(app_prepared), nrow(ind_prepared)),
+  retained = c(nrow(app_cluster), nrow(ind_cluster))) |>
+  mutate(excluded = original - retained, pct_retained = 100 * retained / original)
+attrition
+# Expected from current snapshots: 14,551 applications and 1,738 individuals.
+
+# scale() subtracts the column mean and divides by its sample SD.
+# Equal variance does not guarantee equal influence on the clusters.
+make_matrix <- function(d) {
+  x <- as.matrix(select(d, all_of(features)))
+  stopifnot(all(apply(x, 2, sd) > 0))
+  scale(x)
+}
+app_matrix <- make_matrix(app_cluster)
+ind_matrix <- make_matrix(ind_cluster)
+colMeans(app_matrix)
+apply(app_matrix, 2, sd)
+```
+
+# Choose K and fit the baseline models
+
+K-means minimizes within-cluster squared Euclidean distances. WSS decreases as K increases; look for diminishing improvement. Silhouette measures separation on a scale from -1 to 1. We use K=3 for comparison but retain all diagnostics. Will sets seed 123 before the K=2–6 loop, then resets it for his final K=3 fit; we mirror this, and report the actual final fit's score because resetting does not guarantee the identical solution.
+
+A full application-level distance object alone requires approximately 0.85 GB (plus additional working memory). The function below computes exact full-data silhouettes in blocks of rows instead, using the same Euclidean definition and retaining repeated observations. For the smaller individual dataset we use Will's original `cluster::silhouette()` approach. The block method is checked against the package on a small subset. Runtime may be substantial. Set `use_sampled_app_silhouette <- TRUE` only if needed; this changes the diagnostic to an approximation, not the fitted model.
+
+```{r diagnostics}
+# Fit the full data, never the silhouette evaluation sample.
+fit_models <- function(x) {
+  set.seed(123)
+  setNames(lapply(2:6, function(k) kmeans(x, centers = k, nstart = 25)), 2:6)
+}
+app_fits <- fit_models(app_matrix)
+ind_fits <- fit_models(ind_matrix)
+
+# Exact silhouette in blocks: for each observation compute average distance
+# to its own cluster (excluding itself) and to each other cluster.
+# The silhouette is (nearest-other mean - own mean) / max(the two).
+block_silhouette <- function(x, labels, block_size = 256L) {
+  g <- as.integer(factor(labels)); n <- nrow(x); k <- max(g)
+  membership <- outer(g, seq_len(k), `==`) * 1
+  sizes <- colSums(membership)
+  norms <- rowSums(x^2)
+  ans <- numeric(n)
+  for (start in seq.int(1L, n, by = block_size)) {
+    rows <- start:min(n, start + block_size - 1L)
+    dsq <- outer(norms[rows], norms, `+`) - 2 * tcrossprod(x[rows, , drop = FALSE], x)
+    distances <- sqrt(pmax(dsq, 0))
+    distances[cbind(seq_along(rows), rows)] <- 0
+    sums <- distances %*% membership
+    own_index <- cbind(seq_along(rows), g[rows])
+    own <- sums[own_index] / pmax(sizes[g[rows]] - 1, 1)
+    other <- sweep(sums, 2, sizes, `/`)
+    other[own_index] <- Inf
+    nearest <- apply(other, 1, min)
+    denom <- pmax(own, nearest)
+    ans[rows] <- ifelse(sizes[g[rows]] == 1 | denom == 0, 0,
+                       (nearest - own) / denom)
+  }
+  mean(ans)
+}
+# Validate the custom calculation against the standard R package on a subset.
+set.seed(123)
+check_rows <- sample(seq_len(nrow(app_matrix)), min(300, nrow(app_matrix)))
+check_x <- app_matrix[check_rows, , drop = FALSE]
+check_fit <- kmeans(check_x, centers = 3, nstart = 25)
+stopifnot(isTRUE(all.equal(block_silhouette(check_x, check_fit$cluster),
+  mean(silhouette(check_fit$cluster, dist(check_x))[, "sil_width"]), tolerance = 1e-6)))
+
+use_sampled_app_silhouette <- FALSE
+set.seed(123)
+eval_rows <- sample(seq_len(nrow(app_matrix)), min(3000, nrow(app_matrix)))
+app_score <- function(labels) {
+  if (use_sampled_app_silhouette) {
+    mean(silhouette(as.integer(factor(labels[eval_rows])),
+      dist(app_matrix[eval_rows, , drop = FALSE]))[, "sil_width"])
+  } else block_silhouette(app_matrix, labels)
+}
+ind_dist <- dist(ind_matrix)
+ind_score <- function(labels) mean(silhouette(labels, ind_dist)[, "sil_width"])
+
+diagnostics <- function(x, fits, score, level) {
+  data.frame(level = level, k = 2:6,
+    wss = sapply(fits, function(f) f$tot.withinss),
+    avg_silhouette = sapply(fits, function(f) score(f$cluster)), row.names = NULL)
+}
+app_diagnostics <- diagnostics(app_matrix, app_fits, app_score, "Application")
+ind_diagnostics <- diagnostics(ind_matrix, ind_fits, ind_score, "Individual")
+all_diagnostics <- bind_rows(app_diagnostics, ind_diagnostics)
+all_diagnostics
+all_diagnostics |> group_by(level) |> slice_max(avg_silhouette, n = 1, with_ties = TRUE)
+
+ggplot(all_diagnostics, aes(k, avg_silhouette, color = level)) +
+  geom_line() + geom_point() + scale_x_continuous(breaks = 2:6) +
+  labs(title = "Silhouette comparison", subtitle = if (use_sampled_app_silhouette) "Application scores sampled; individual scores exact" else "Full-data scores at both levels") + theme_minimal()
+
+# Normalize WSS by total sum of squares for comparison across sample sizes.
+wss_plot <- bind_rows(all_diagnostics,
+  data.frame(level = c("Application", "Individual"), k = 1,
+    wss = c(app_fits[[1]]$totss, ind_fits[[1]]$totss), avg_silhouette = NA_real_)) |>
+  group_by(level) |> mutate(wss_share = wss / wss[k == 1]) |> ungroup()
+ggplot(wss_plot, aes(k, wss_share, color = level)) + geom_line() + geom_point() +
+  scale_x_continuous(breaks = 1:6) + scale_y_continuous(labels = percent) +
+  labs(title = "Elbow comparison", y = "WSS / total SS") + theme_minimal()
+
+# Refit K=3 with the same settings as Will's final model.
+set.seed(123)
+app_final <- kmeans(app_matrix, centers = 3, nstart = 25)
+set.seed(123)
+ind_final <- kmeans(ind_matrix, centers = 3, nstart = 25)
+app_cluster$cluster <- factor(app_final$cluster)
+ind_cluster$cluster <- factor(ind_final$cluster)
+final_scores <- data.frame(level = c("Application", "Individual"), k = 3,
+  avg_silhouette = c(app_score(app_final$cluster), ind_score(ind_final$cluster)))
+final_scores
+table(app_cluster$cluster, app_cluster$public_benefits_num)
+table(ind_cluster$cluster, ind_cluster$public_benefits_num)
+```
+
+# Describe and compare the financial profiles
+
+Cluster labels are arbitrary. Never assume application Cluster 1 equals individual Cluster 1. First inspect profiles in original units. Will's comments describe approximately $43K median AGI with benefits, $84K without benefits and smaller households, and $178K without benefits and larger households. These are reference values from his script, not guaranteed results from this rerun.
+
+```{r profiles}
+profile <- function(d) {
+  d |> group_by(cluster) |> summarise(
+    records = n(), mean_agi = mean(agi), median_agi = median(agi),
+    agi_q25 = quantile(agi, .25), agi_q75 = quantile(agi, .75),
+    mean_household_size = mean(household_size),
+    median_household_size = median(household_size),
+    pct_public_benefits = mean(public_benefits_num) * 100,
+    .groups = "drop") |> mutate(pct_records = 100 * records / sum(records))
+}
+app_profiles <- profile(app_cluster)
+ind_profiles <- profile(ind_cluster)
+app_profiles
+ind_profiles
+
+# Match clusters using their centroids in a COMMON coordinate system.
+# Convert application cluster centers back to original feature units (log AGI,
+# household size, binary-benefit fraction), then scale with Will's parameters.
+# This avoids matching centers measured in different standardized units.
+app_centers_raw <- sweep(sweep(app_final$centers, 2,
+  attr(app_matrix, "scaled:scale"), `*`), 2, attr(app_matrix, "scaled:center"), `+`)
+app_centers_common <- sweep(sweep(app_centers_raw, 2,
+  attr(ind_matrix, "scaled:center"), `-`), 2, attr(ind_matrix, "scaled:scale"), `/`)
+
+# Try all six possible one-to-one matches for three clusters.
+# Choose the assignment minimizing total squared centroid distance.
+# This is an exploratory match, not proof that the profiles are equivalent.
+permutations <- rbind(c(1,2,3), c(1,3,2), c(2,1,3), c(2,3,1), c(3,1,2), c(3,2,1))
+match_costs <- apply(permutations, 1, function(p)
+  sum((app_centers_common - ind_final$centers[p, , drop = FALSE])^2))
+best_match <- permutations[which.min(match_costs), ]
+cluster_mapping <- data.frame(app_cluster = as.character(1:3),
+  ind_cluster = as.character(best_match),
+  centroid_distance = sqrt(rowSums((app_centers_common - ind_final$centers[best_match, , drop = FALSE])^2)))
+cluster_mapping
+sort(match_costs)
+
+# Inspect the mapping and profile characteristics before assigning substantive names.
+# A large distance or near-tie between mappings means the correspondence is uncertain.
+comparison <- app_profiles |> mutate(cluster = as.character(cluster)) |>
+  rename(app_cluster = cluster) |> left_join(cluster_mapping, by = "app_cluster") |>
+  left_join(ind_profiles |> mutate(cluster = as.character(cluster)) |>
+    rename(ind_cluster = cluster), by = "ind_cluster", suffix = c("_app", "_ind")) |>
+  mutate(representation_difference_pp = pct_records_app - pct_records_ind,
+    median_agi_difference = median_agi_app - median_agi_ind,
+    household_difference = mean_household_size_app - mean_household_size_ind,
+    benefits_difference_pp = pct_public_benefits_app - pct_public_benefits_ind)
+comparison |> select(app_cluster, ind_cluster, centroid_distance,
+  median_agi_app, median_agi_ind, median_agi_difference,
+  mean_household_size_app, mean_household_size_ind, household_difference,
+  pct_public_benefits_app, pct_public_benefits_ind, benefits_difference_pp)
+comparison |> select(app_cluster, ind_cluster, records_app, records_ind,
+  pct_records_app, pct_records_ind, representation_difference_pp)
+```
+
+## Side-by-side visualizations
+
+```{r visualization}
+# Use matched individual cluster numbers so colors are comparable across panels.
+plot_data <- bind_rows(
+  app_cluster |> transmute(agi, household_size, public_benefits_num, profile = as.character(best_match[as.integer(cluster)]), level = "Application"),
+  ind_cluster |> transmute(agi, household_size, public_benefits_num, profile = as.character(cluster), level = "Individual")
+) |> mutate(profile = factor(profile), benefits = factor(public_benefits_num,
+    levels = c(0, 1), labels = c("No benefits", "Benefits")))
+```
+
+```{r plots}
+# Jitter is visual only; it does not modify the clustering variables.
+cluster_plot <- ggplot(plot_data, aes(agi, household_size, color = profile, shape = benefits)) +
+  geom_point(position = position_jitter(width = 0, height = .2, seed = 123), alpha = .35, size = 1.4) +
+  scale_x_log10(labels = dollar) + facet_wrap(~level) +
+  labs(title = "Financial clusters by unit of analysis", x = "AGI (log scale)",
+    y = "Household size", color = "Matched profile", shape = NULL) + theme_minimal()
+cluster_plot
+
+# Compare three characteristics and representation, using the same profile labels.
+comparison_long <- comparison |> select(ind_cluster, median_agi_app, median_agi_ind,
+  mean_household_size_app, mean_household_size_ind,
+  pct_public_benefits_app, pct_public_benefits_ind, pct_records_app, pct_records_ind) |>
+  pivot_longer(-ind_cluster, names_to = c("metric", "level"),
+    names_pattern = "(.*)_(app|ind)$", values_to = "value") |>
+  mutate(level = recode(level, app = "Application", ind = "Individual"),
+    metric = recode(metric, median_agi = "Median AGI ($)",
+      mean_household_size = "Mean household size", pct_public_benefits = "Benefits (%)",
+      pct_records = "Share of records (%)"))
+profile_plot <- ggplot(comparison_long, aes(ind_cluster, value, fill = level)) +
+  geom_col(position = "dodge") + facet_wrap(~metric, scales = "free_y") +
+  labs(title = "Matched financial profiles", x = "Individual reference profile", y = NULL, fill = NULL) + theme_minimal()
+profile_plot
+```
+
+# Application frequency and scholarship outcomes
+
+```{r behavior}
+# The same person can occur in multiple application clusters.
+# Do not sum within-cluster unique-person counts to obtain a total.
+application_behavior <- app_cluster |> group_by(cluster) |> summarise(
+  applications = n(), unique_individuals = n_distinct(fake_first, fake_last),
+  applications_per_individual = applications / unique_individuals, .groups = "drop")
+application_behavior
+app_cluster |> group_by(fake_first, fake_last) |> summarise(
+  distinct_clusters = n_distinct(cluster), .groups = "drop") |> count(distinct_clusters)
+
+# Awarded is defined in clean_data.Rmd as positive amount_awarded; missing
+# amounts are marked FALSE. This is recorded award incidence, NOT necessarily
+# a final success rate, because draft and unresolved records are included.
+application_outcomes <- app_cluster |> group_by(cluster) |> summarise(
+  applications = n(), recorded_awards = sum(awarded, na.rm = TRUE),
+  recorded_award_pct = mean(awarded, na.rm = TRUE) * 100,
+  mean_recorded_dollars_all = mean(coalesce(amount_awarded, 0)),
+  mean_dollars_awarded = mean(amount_awarded[awarded %in% TRUE], na.rm = TRUE),
+  .groups = "drop")
+application_outcomes
+app_cluster |> count(cluster, `Request Status`)
+
+# Mirror Will's individual-level outcomes for context, not direct equality tests.
+individual_outcomes <- ind_cluster |> mutate(
+  ever_awarded = grepl("TRUE", awarded),
+  total_awarded_per_student = sapply(strsplit(as.character(amount_awarded), ";"),
+    function(x) sum(as.numeric(trimws(x)), na.rm = TRUE))) |>
+  group_by(cluster) |> summarise(individuals = n(),
+    ever_awarded_pct = 100 * mean(ever_awarded),
+    mean_total_dollars_all = mean(total_awarded_per_student),
+    mean_total_dollars_awarded = mean(total_awarded_per_student[ever_awarded]), .groups = "drop")
+individual_outcomes
+```
+
+These award measures have different denominators and time horizons. Before interpreting finalized success rates, agree on eligible/submitted/decided statuses and confirm how award dollars and missing amounts are recorded. Ordinary application-level significance tests would incorrectly treat repeat records as independent; use person-level resampling or clustered inference if needed.
+
+# Robustness checks
+
+## Fixed individual-level cluster definitions
+
+Independent clustering tests whether similar profiles emerge. The fixed-center check holds the profile definition constant by applying the individual model's scaling and centers to every eligible application. Do not use the application scaling here.
+
+```{r fixed-centers}
+app_in_ind_scale <- scale(as.matrix(select(app_cluster, all_of(features))),
+  center = attr(ind_matrix, "scaled:center"), scale = attr(ind_matrix, "scaled:scale"))
+# Compute squared distance from each application to each individual centroid.
+center_distances <- sapply(1:3, function(j)
+  rowSums(sweep(app_in_ind_scale, 2, ind_final$centers[j, ], `-`)^2))
+app_fixed <- app_cluster |> mutate(cluster = factor(max.col(-center_distances, ties.method = "first"), levels = 1:3))
+fixed_profiles <- profile(app_fixed)
+fixed_comparison <- fixed_profiles |> select(cluster, records, pct_records) |>
+  left_join(ind_profiles |> select(cluster, records, pct_records), by = "cluster", suffix = c("_app", "_ind")) |>
+  mutate(difference_pp = pct_records_app - pct_records_ind)
+fixed_comparison
+# Check applications switching profiles relative to the independently fitted model.
+table(independent_matched = best_match[as.integer(app_cluster$cluster)], fixed = app_fixed$cluster)
+```
+
+## Public benefits dominance and zero AGI
+
+```{r sensitivity}
+# Same eligible records, but exclude benefits as an input. Keep it for profiling.
+fit_without_benefits <- function(d) {
+  set.seed(123)
+  fit <- kmeans(scale(select(d, log_agi, household_size)), centers = 3, nstart = 25)
+  profile(mutate(d, cluster = factor(fit$cluster)))
+}
+app_no_benefits <- fit_without_benefits(app_cluster)
+ind_no_benefits <- fit_without_benefits(ind_cluster)
+app_no_benefits
+ind_no_benefits
+
+# Alternative log(1 + AGI) retains zeros; apply the same rule to both levels.
+# This is a different specification, not a replacement for the baseline.
+fit_with_zeros <- function(d) {
+  d <- d |> filter(agi >= 0) |> mutate(log_agi = log1p(agi)) |> complete_financial()
+  set.seed(123)
+  fit <- kmeans(make_matrix(d), centers = 3, nstart = 25)
+  profile(mutate(d, cluster = factor(fit$cluster)))
+}
+app_with_zeros <- fit_with_zeros(app_prepared)
+ind_with_zeros <- fit_with_zeros(ind_prepared)
+app_with_zeros
+ind_with_zeros
+```
+
+Future sensitivity checks: inverse application-frequency weighted clustering (base R kmeans has no weights argument; use a validated weighted algorithm), common scaling for independent fits, one coherent application per person (earliest/latest), and program/year-specific analysis. Re-evaluate K in alternate specifications before treating them as final models. Do not automatically add GPA, AP, or intended field of study until this baseline comparison is understood.
+
+# Export results
+
+```{r export}
+# Export aggregate results only, not name keys or individual assignments.
+# Keep source datasets and sensitive row-level information out of public repositories.
+tables <- list(input_versions = input_versions, attrition = attrition,
+  diagnostics = all_diagnostics, final_scores = final_scores, application_profiles = app_profiles,
+  individual_profiles = ind_profiles, cluster_mapping = cluster_mapping,
+  comparative_profiles = comparison, application_behavior = application_behavior,
+  application_outcomes = application_outcomes, individual_outcomes = individual_outcomes,
+  fixed_center_comparison = fixed_comparison, fixed_profiles = fixed_profiles,
+  application_no_benefits = app_no_benefits, individual_no_benefits = ind_no_benefits,
+  application_with_zeros = app_with_zeros, individual_with_zeros = ind_with_zeros)
+for (nm in names(tables)) write_csv(tables[[nm]], file.path(output_dir, paste0(nm, ".csv")))
+ggsave(file.path(output_dir, "matched_clusters.png"), cluster_plot, width = 11, height = 5, dpi = 300)
+ggsave(file.path(output_dir, "profile_comparison.png"), profile_plot, width = 10, height = 7, dpi = 300)
+writeLines(capture.output(sessionInfo()), file.path(output_dir, "session_info.txt"))
+writeLines(paste("Application silhouette sampled:", use_sampled_app_silhouette), file.path(output_dir, "diagnostic_method.txt"))
+```
+
+# Decision-making record
+
+Initial record: December 3, 2026. These are proposed analytical choices, except where an existing source method or observed data fact is explicitly identified. Update status and evidence with Will before finalizing. Keep this log under version control.
+
+| ID | Decision | Reason / evidence | Status or follow-up |
+|---|---|---|---|
+| D01 | One row per application | Preserve application circumstances and volume | Proposed baseline |
+| D02 | Same shared cleaned source | Isolate unit-of-analysis differences; checksum files | Source files verified; confirm version with Will |
+| D03 | Retain repeat applications | Application population is target; frequent applicants contribute more | Proposed |
+| D04 | Audit overlapping person/year/process keys | Repeated key does not prove duplicate | Pending verification |
+| D05 | Use log AGI, household size, benefits | Match Will's financial model | Proposed |
+| D06 | Natural log of positive AGI | Reduce high-income influence | Match Will |
+| D07 | Exclude AGI <= 0 from baseline | log undefined; 365 application rows, 40 individuals | Match Will |
+| D08 | Describe nonpositive AGI separately | Zero income may be genuine or reporting error | Proposed |
+| D09 | Same binary benefits recoding | Match Will's exact string rule | Proposed; audit response values |
+| D10 | Mixed benefits/none treated as positive | Same rule as Will; inconsistent answers | Pending discussion |
+| D11 | Complete finite cases | K-means requires complete finite features | Proposed; expected retained 14,551 and 1,738 |
+| D12 | Separate sample scaling | Replicate Will's scale(); equal variance not equal influence | Proposed; fixed scaling sensitivity |
+| D13 | K-means, default algorithm | Same algorithm as Will | Proposed |
+| D14 | Test K=2–6 | Same diagnostic range as Will | Proposed |
+| D15 | Silhouette and WSS | Evaluate separation and compactness; normalized WSS for comparisons | Proposed |
+| D16 | Blockwise exact application silhouette | Same metric with lower peak memory; validate against package | Proposed; sampled fallback documented |
+| D17 | Seed 123, 25 starts | Reproducible and consistent with Will | Proposed |
+| D18 | Report K=3 plus diagnostic preference | Compare profiles without claiming K=3 is optimal | Proposed |
+| D19 | Exclude outcomes from clustering | Avoid defining profiles by the outcome being evaluated | Match Will |
+| D20 | Match centroids in common units | Labels arbitrary; inspect match quality | Proposed |
+| D21 | Median AGI primary | Skewed income; include IQR and mean | Proposed |
+| D22 | Fixed individual centers | Compare representation under the same definition | Proposed robustness check |
+| D23 | Remove benefits in sensitivity check | Binary variable may dominate | Proposed robustness check |
+| D24 | Audit award status | Missing amount coded FALSE; unresolved rows exist | Pending before final outcome claims |
+| D25 | Test log1p AGI | Assess impact of excluding zero income | Proposed robustness check |
+| D26 | Audit first-nonmissing individual construction | May combine characteristics from different records | Pending with Will |
+| D27 | Export aggregate tables only | Reproducibility and data minimization | Proposed |
+
+
+
+Key limitations: separate scaling and first-nonmissing consolidation can affect differences beyond application frequency; name keys may not uniquely identify people; records from different programs have different eligibility rules; applications are not statistically independent; clusters are descriptive and do not establish causal effects or scholarship fairness. Matched profiles can be imperfect. The supplied code has not been executed in R in the preparation environment; run it in RStudio and review all diagnostics before interpreting results.
+
+# Source files used
+
+- `clean_data.Rmd`: shared cleaning, identifier and award definitions.
+- `IndividualLevelDatasetCode.R`: person grouping, first-nonmissing consolidation and award amount handling.
+- `IndividualClusterAndCode(Will).R`, sections 1–8: primary financial K-means methodology, documented scores, profile and outcome definitions.
+- `Application_Level_data(Han).csv` and `individual_data.csv`: current input snapshots, checked for row counts and missing clustering fields.
+- Other Will scripts use PAM/Gower or financial-academic variables; they are not the baseline comparator.
