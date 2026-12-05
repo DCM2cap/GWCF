@@ -1,0 +1,4 @@
+cluster,records,mean_agi,median_agi,mean_log_agi,sd_log_agi,agi_q25,agi_q75,mean_household_size,median_household_size,pct_public_benefits,pct_records,profile_name,profile_detail
+1,8071,169395.28763721968,150000,11.774907499703778,0.7880167601983871,87770,203000,3.5310370462148404,4,0,55.4669782145557,"Higher income, smaller households","Higher income, smaller households — median AGI $150,000, mean HH 3.53, benefits 0.0%"
+2,2478,71566.20772800675,42978,10.380192702978848,1.6354989740152954,25250,70000,4.162631154156578,4,96.65052461662631,17.029757404989347,"Lower income, public benefits","Lower income, public benefits — median AGI $42,978, mean HH 4.16, benefits 96.7%"
+3,4002,186140.30461519246,154957,11.91245654853753,0.7329931577636434,103202,227790,5.395802098950524,5,0.17491254372813955,27.50326438045495,"Higher income, larger households","Higher income, larger households — median AGI $154,957, mean HH 5.40, benefits 0.2%"

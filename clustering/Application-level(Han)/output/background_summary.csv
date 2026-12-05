@@ -1,0 +1,587 @@
+profile,category,records,denominator,pct,level,definition,variable
+"Higher income, larger households",I prefer not to respond,26,4004,0.6493506493506493,Application,Independent,sex
+"Higher income, larger households",Man,1556,4004,38.86113886113886,Application,Independent,sex
+"Higher income, larger households",Missing,NA,4004,NA,Application,Independent,sex
+"Higher income, larger households",Non-binary,11,4004,0.27472527472527475,Application,Independent,sex
+"Higher income, larger households",Transgender,10,4004,0.24975024975024976,Application,Independent,sex
+"Higher income, larger households",Woman,2400,4004,59.94005994005994,Application,Independent,sex
+"Higher income, smaller households",I prefer not to respond,30,8093,0.3706907203756333,Application,Independent,sex
+"Higher income, smaller households",Intersex,NA,8093,NA,Application,Independent,sex
+"Higher income, smaller households",Man,2589,8093,31.99060916841715,Application,Independent,sex
+"Higher income, smaller households",Non-binary,70,8093,0.864945014209811,Application,Independent,sex
+"Higher income, smaller households",Transgender,35,8093,0.4324725071049055,Application,Independent,sex
+"Higher income, smaller households",Woman,5366,8093,66.30421351785493,Application,Independent,sex
+"Lower income, public benefits",I prefer not to respond,43,2454,1.752241238793806,Application,Independent,sex
+"Lower income, public benefits",Man,649,2454,26.446617766911164,Application,Independent,sex
+"Lower income, public benefits",Non-binary,45,2454,1.8337408312958434,Application,Independent,sex
+"Lower income, public benefits",Transgender,NA,2454,NA,Application,Independent,sex
+"Lower income, public benefits",Woman,1716,2454,69.92665036674816,Application,Independent,sex
+"Higher income, larger households",I prefer not to respond,NA,995,NA,Individual,Independent,sex
+"Higher income, larger households",Man,383,995,38.49246231155779,Individual,Independent,sex
+"Higher income, larger households",Non-binary,9,995,0.9045226130653267,Individual,Independent,sex
+"Higher income, larger households",Transgender,NA,995,NA,Individual,Independent,sex
+"Higher income, larger households",Woman,596,995,59.89949748743719,Individual,Independent,sex
+"Lower income, public benefits",I prefer not to respond,NA,267,NA,Individual,Independent,sex
+"Lower income, public benefits",Man,81,267,30.337078651685392,Individual,Independent,sex
+"Lower income, public benefits",Non-binary,5,267,1.8726591760299625,Individual,Independent,sex
+"Lower income, public benefits",Transgender,NA,267,NA,Individual,Independent,sex
+"Lower income, public benefits",Woman,177,267,66.29213483146067,Individual,Independent,sex
+"Moderate income, smaller households",I prefer not to respond,NA,476,NA,Individual,Independent,sex
+"Moderate income, smaller households",Intersex,NA,476,NA,Individual,Independent,sex
+"Moderate income, smaller households",Man,162,476,34.03361344537815,Individual,Independent,sex
+"Moderate income, smaller households",Non-binary,NA,476,NA,Individual,Independent,sex
+"Moderate income, smaller households",Transgender,NA,476,NA,Individual,Independent,sex
+"Moderate income, smaller households",Woman,302,476,63.445378151260506,Individual,Independent,sex
+"Higher income, larger households",I prefer not to respond,42,8164,0.514453699167075,Application,Fixed,sex
+"Higher income, larger households",Man,2897,8164,35.48505634492896,Application,Fixed,sex
+"Higher income, larger households",Missing,NA,8164,NA,Application,Fixed,sex
+"Higher income, larger households",Non-binary,52,8164,0.6369426751592356,Application,Fixed,sex
+"Higher income, larger households",Transgender,27,8164,0.3307202351788339,Application,Fixed,sex
+"Higher income, larger households",Woman,5145,8164,63.02057814796668,Application,Fixed,sex
+"Lower income, public benefits",I prefer not to respond,43,2430,1.7695473251028806,Application,Fixed,sex
+"Lower income, public benefits",Man,640,2430,26.337448559670783,Application,Fixed,sex
+"Lower income, public benefits",Non-binary,45,2430,1.8518518518518519,Application,Fixed,sex
+"Lower income, public benefits",Transgender,NA,2430,NA,Application,Fixed,sex
+"Lower income, public benefits",Woman,1701,2430,70,Application,Fixed,sex
+"Moderate income, smaller households",I prefer not to respond,14,3957,0.3538033864038413,Application,Fixed,sex
+"Moderate income, smaller households",Intersex,NA,3957,NA,Application,Fixed,sex
+"Moderate income, smaller households",Man,1257,3957,31.766489764973464,Application,Fixed,sex
+"Moderate income, smaller households",Non-binary,29,3957,0.7328784432650999,Application,Fixed,sex
+"Moderate income, smaller households",Transgender,18,3957,0.45489006823351025,Application,Fixed,sex
+"Moderate income, smaller households",Woman,2636,3957,66.61612332575183,Application,Fixed,sex
+"Higher income, larger households",I prefer not to respond,NA,995,NA,Individual,Fixed,sex
+"Higher income, larger households",Man,383,995,38.49246231155779,Individual,Fixed,sex
+"Higher income, larger households",Non-binary,9,995,0.9045226130653267,Individual,Fixed,sex
+"Higher income, larger households",Transgender,NA,995,NA,Individual,Fixed,sex
+"Higher income, larger households",Woman,596,995,59.89949748743719,Individual,Fixed,sex
+"Lower income, public benefits",I prefer not to respond,NA,267,NA,Individual,Fixed,sex
+"Lower income, public benefits",Man,81,267,30.337078651685392,Individual,Fixed,sex
+"Lower income, public benefits",Non-binary,5,267,1.8726591760299625,Individual,Fixed,sex
+"Lower income, public benefits",Transgender,NA,267,NA,Individual,Fixed,sex
+"Lower income, public benefits",Woman,177,267,66.29213483146067,Individual,Fixed,sex
+"Moderate income, smaller households",I prefer not to respond,NA,476,NA,Individual,Fixed,sex
+"Moderate income, smaller households",Intersex,NA,476,NA,Individual,Fixed,sex
+"Moderate income, smaller households",Man,162,476,34.03361344537815,Individual,Fixed,sex
+"Moderate income, smaller households",Non-binary,NA,476,NA,Individual,Fixed,sex
+"Moderate income, smaller households",Transgender,NA,476,NA,Individual,Fixed,sex
+"Moderate income, smaller households",Woman,302,476,63.445378151260506,Individual,Fixed,sex
+"Higher income, larger households",American Indian or Alaskan Native,9,4004,0.22477522477522477,Application,Independent,eth_group
+"Higher income, larger households",Asian,259,4004,6.468531468531468,Application,Independent,eth_group
+"Higher income, larger households",Black or African American,588,4004,14.685314685314685,Application,Independent,eth_group
+"Higher income, larger households",I prefer not to respond,146,4004,3.6463536463536466,Application,Independent,eth_group
+"Higher income, larger households",Middle Eastern or North African,87,4004,2.172827172827173,Application,Independent,eth_group
+"Higher income, larger households",Missing,NA,4004,NA,Application,Independent,eth_group
+"Higher income, larger households",Native Hawaiian or Other Pacific Islander,NA,4004,NA,Application,Independent,eth_group
+"Higher income, larger households",Two or more races,324,4004,8.091908091908092,Application,Independent,eth_group
+"Higher income, larger households",White,2588,4004,64.63536463536464,Application,Independent,eth_group
+"Higher income, smaller households",American Indian or Alaskan Native,19,8093,0.2347707895712344,Application,Independent,eth_group
+"Higher income, smaller households",Asian,737,8093,9.106635363894723,Application,Independent,eth_group
+"Higher income, smaller households",Black or African American,862,8093,10.651180032126529,Application,Independent,eth_group
+"Higher income, smaller households",I prefer not to respond,447,8093,5.523291733596936,Application,Independent,eth_group
+"Higher income, smaller households",Middle Eastern or North African,41,8093,0.5066106511800321,Application,Independent,eth_group
+"Higher income, smaller households",Missing,NA,8093,NA,Application,Independent,eth_group
+"Higher income, smaller households",Two or more races,429,8093,5.300877301371556,Application,Independent,eth_group
+"Higher income, smaller households",White,5557,8093,68.66427777091313,Application,Independent,eth_group
+"Lower income, public benefits",American Indian or Alaskan Native,16,2454,0.6519967400162999,Application,Independent,eth_group
+"Lower income, public benefits",Asian,267,2454,10.880195599022004,Application,Independent,eth_group
+"Lower income, public benefits",Black or African American,854,2454,34.800325998370006,Application,Independent,eth_group
+"Lower income, public benefits",I prefer not to respond,234,2454,9.5354523227383865,Application,Independent,eth_group
+"Lower income, public benefits",Middle Eastern or North African,58,2454,2.363488182559087,Application,Independent,eth_group
+"Lower income, public benefits",Native Hawaiian or Other Pacific Islander,NA,2454,NA,Application,Independent,eth_group
+"Lower income, public benefits",Two or more races,153,2454,6.234718826405868,Application,Independent,eth_group
+"Lower income, public benefits",White,871,2454,35.49307253463733,Application,Independent,eth_group
+"Higher income, larger households",American Indian or Alaskan Native,NA,995,NA,Individual,Independent,eth_group
+"Higher income, larger households",Asian,87,995,8.743718592964823,Individual,Independent,eth_group
+"Higher income, larger households",Black or African American,72,995,7.236180904522613,Individual,Independent,eth_group
+"Higher income, larger households",I prefer not to respond,38,995,3.8190954773869348,Individual,Independent,eth_group
+"Higher income, larger households",Middle Eastern or North African,9,995,0.9045226130653267,Individual,Independent,eth_group
+"Higher income, larger households",Missing,NA,995,NA,Individual,Independent,eth_group
+"Higher income, larger households",Native Hawaiian or Other Pacific Islander,NA,995,NA,Individual,Independent,eth_group
+"Higher income, larger households",Two or more races,63,995,6.331658291457287,Individual,Independent,eth_group
+"Higher income, larger households",White,722,995,72.56281407035176,Individual,Independent,eth_group
+"Lower income, public benefits",American Indian or Alaskan Native,NA,267,NA,Individual,Independent,eth_group
+"Lower income, public benefits",Asian,27,267,10.112359550561798,Individual,Independent,eth_group
+"Lower income, public benefits",Black or African American,86,267,32.20973782771536,Individual,Independent,eth_group
+"Lower income, public benefits",I prefer not to respond,27,267,10.112359550561798,Individual,Independent,eth_group
+"Lower income, public benefits",Middle Eastern or North African,6,267,2.247191011235955,Individual,Independent,eth_group
+"Lower income, public benefits",Two or more races,16,267,5.992509363295881,Individual,Independent,eth_group
+"Lower income, public benefits",White,103,267,38.57677902621723,Individual,Independent,eth_group
+"Moderate income, smaller households",American Indian or Alaskan Native,NA,476,NA,Individual,Independent,eth_group
+"Moderate income, smaller households",Asian,32,476,6.722689075630252,Individual,Independent,eth_group
+"Moderate income, smaller households",Black or African American,75,476,15.756302521008404,Individual,Independent,eth_group
+"Moderate income, smaller households",I prefer not to respond,36,476,7.563025210084033,Individual,Independent,eth_group
+"Moderate income, smaller households",Middle Eastern or North African,6,476,1.2605042016806722,Individual,Independent,eth_group
+"Moderate income, smaller households",Missing,NA,476,NA,Individual,Independent,eth_group
+"Moderate income, smaller households",Native Hawaiian or Other Pacific Islander,NA,476,NA,Individual,Independent,eth_group
+"Moderate income, smaller households",Two or more races,21,476,4.411764705882353,Individual,Independent,eth_group
+"Moderate income, smaller households",White,302,476,63.445378151260506,Individual,Independent,eth_group
+"Higher income, larger households",American Indian or Alaskan Native,16,8164,0.19598236158745713,Application,Fixed,eth_group
+"Higher income, larger households",Asian,740,8164,9.064184223419891,Application,Fixed,eth_group
+"Higher income, larger households",Black or African American,746,8164,9.137677609015189,Application,Fixed,eth_group
+"Higher income, larger households",I prefer not to respond,336,8164,4.1156295933366,Application,Fixed,eth_group
+"Higher income, larger households",Middle Eastern or North African,93,8164,1.1391474767270946,Application,Fixed,eth_group
+"Higher income, larger households",Missing,NA,8164,NA,Application,Fixed,eth_group
+"Higher income, larger households",Native Hawaiian or Other Pacific Islander,NA,8164,NA,Application,Fixed,eth_group
+"Higher income, larger households",Two or more races,574,8164,7.030867221950024,Application,Fixed,eth_group
+"Higher income, larger households",White,5656,8164,69.2797648211661,Application,Fixed,eth_group
+"Lower income, public benefits",American Indian or Alaskan Native,16,2430,0.6584362139917695,Application,Fixed,eth_group
+"Lower income, public benefits",Asian,272,2430,11.193415637860083,Application,Fixed,eth_group
+"Lower income, public benefits",Black or African American,814,2430,33.497942386831276,Application,Fixed,eth_group
+"Lower income, public benefits",I prefer not to respond,245,2430,10.08230452674897,Application,Fixed,eth_group
+"Lower income, public benefits",Middle Eastern or North African,58,2430,2.3868312757201644,Application,Fixed,eth_group
+"Lower income, public benefits",Two or more races,153,2430,6.296296296296297,Application,Fixed,eth_group
+"Lower income, public benefits",White,872,2430,35.88477366255144,Application,Fixed,eth_group
+"Moderate income, smaller households",American Indian or Alaskan Native,12,3957,0.3032600454890068,Application,Fixed,eth_group
+"Moderate income, smaller households",Asian,251,3957,6.343189284811726,Application,Fixed,eth_group
+"Moderate income, smaller households",Black or African American,744,3957,18.802122820318424,Application,Fixed,eth_group
+"Moderate income, smaller households",I prefer not to respond,246,3957,6.21683093252464,Application,Fixed,eth_group
+"Moderate income, smaller households",Middle Eastern or North African,35,3957,0.8845084660096032,Application,Fixed,eth_group
+"Moderate income, smaller households",Missing,NA,3957,NA,Application,Fixed,eth_group
+"Moderate income, smaller households",Native Hawaiian or Other Pacific Islander,NA,3957,NA,Application,Fixed,eth_group
+"Moderate income, smaller households",Two or more races,179,3957,4.523629011877685,Application,Fixed,eth_group
+"Moderate income, smaller households",White,2488,3957,62.875916098054084,Application,Fixed,eth_group
+"Higher income, larger households",American Indian or Alaskan Native,NA,995,NA,Individual,Fixed,eth_group
+"Higher income, larger households",Asian,87,995,8.743718592964823,Individual,Fixed,eth_group
+"Higher income, larger households",Black or African American,72,995,7.236180904522613,Individual,Fixed,eth_group
+"Higher income, larger households",I prefer not to respond,38,995,3.8190954773869348,Individual,Fixed,eth_group
+"Higher income, larger households",Middle Eastern or North African,9,995,0.9045226130653267,Individual,Fixed,eth_group
+"Higher income, larger households",Missing,NA,995,NA,Individual,Fixed,eth_group
+"Higher income, larger households",Native Hawaiian or Other Pacific Islander,NA,995,NA,Individual,Fixed,eth_group
+"Higher income, larger households",Two or more races,63,995,6.331658291457287,Individual,Fixed,eth_group
+"Higher income, larger households",White,722,995,72.56281407035176,Individual,Fixed,eth_group
+"Lower income, public benefits",American Indian or Alaskan Native,NA,267,NA,Individual,Fixed,eth_group
+"Lower income, public benefits",Asian,27,267,10.112359550561798,Individual,Fixed,eth_group
+"Lower income, public benefits",Black or African American,86,267,32.20973782771536,Individual,Fixed,eth_group
+"Lower income, public benefits",I prefer not to respond,27,267,10.112359550561798,Individual,Fixed,eth_group
+"Lower income, public benefits",Middle Eastern or North African,6,267,2.247191011235955,Individual,Fixed,eth_group
+"Lower income, public benefits",Two or more races,16,267,5.992509363295881,Individual,Fixed,eth_group
+"Lower income, public benefits",White,103,267,38.57677902621723,Individual,Fixed,eth_group
+"Moderate income, smaller households",American Indian or Alaskan Native,NA,476,NA,Individual,Fixed,eth_group
+"Moderate income, smaller households",Asian,32,476,6.722689075630252,Individual,Fixed,eth_group
+"Moderate income, smaller households",Black or African American,75,476,15.756302521008404,Individual,Fixed,eth_group
+"Moderate income, smaller households",I prefer not to respond,36,476,7.563025210084033,Individual,Fixed,eth_group
+"Moderate income, smaller households",Middle Eastern or North African,6,476,1.2605042016806722,Individual,Fixed,eth_group
+"Moderate income, smaller households",Missing,NA,476,NA,Individual,Fixed,eth_group
+"Moderate income, smaller households",Native Hawaiian or Other Pacific Islander,NA,476,NA,Individual,Fixed,eth_group
+"Moderate income, smaller households",Two or more races,21,476,4.411764705882353,Individual,Fixed,eth_group
+"Moderate income, smaller households",White,302,476,63.445378151260506,Individual,Fixed,eth_group
+"Higher income, larger households",Missing,NA,4004,NA,Application,Independent,hisp
+"Higher income, larger households",No,3556,4004,88.81118881118881,Application,Independent,hisp
+"Higher income, larger households",Yes,446,4004,11.138861138861138,Application,Independent,hisp
+"Higher income, smaller households",No,7104,8093,87.77956258494996,Application,Independent,hisp
+"Higher income, smaller households",Yes,989,8093,12.220437415050043,Application,Independent,hisp
+"Lower income, public benefits",No,1836,2454,74.81662591687042,Application,Independent,hisp
+"Lower income, public benefits",Yes,618,2454,25.183374083129586,Application,Independent,hisp
+"Higher income, larger households",Missing,NA,995,NA,Individual,Independent,hisp
+"Higher income, larger households",No,907,995,91.15577889447236,Individual,Independent,hisp
+"Higher income, larger households",Yes,87,995,8.743718592964823,Individual,Independent,hisp
+"Lower income, public benefits",No,195,267,73.03370786516854,Individual,Independent,hisp
+"Lower income, public benefits",Yes,72,267,26.96629213483146,Individual,Independent,hisp
+"Moderate income, smaller households",No,391,476,82.14285714285714,Individual,Independent,hisp
+"Moderate income, smaller households",Yes,85,476,17.857142857142858,Individual,Independent,hisp
+"Higher income, larger households",Missing,NA,8164,NA,Application,Fixed,hisp
+"Higher income, larger households",No,7422,8164,90.91131798138167,Application,Fixed,hisp
+"Higher income, larger households",Yes,740,8164,9.064184223419891,Application,Fixed,hisp
+"Lower income, public benefits",No,1802,2430,74.15637860082305,Application,Fixed,hisp
+"Lower income, public benefits",Yes,628,2430,25.843621399176953,Application,Fixed,hisp
+"Moderate income, smaller households",No,3272,3957,82.6889057366692,Application,Fixed,hisp
+"Moderate income, smaller households",Yes,685,3957,17.311094263330805,Application,Fixed,hisp
+"Higher income, larger households",Missing,NA,995,NA,Individual,Fixed,hisp
+"Higher income, larger households",No,907,995,91.15577889447236,Individual,Fixed,hisp
+"Higher income, larger households",Yes,87,995,8.743718592964823,Individual,Fixed,hisp
+"Lower income, public benefits",No,195,267,73.03370786516854,Individual,Fixed,hisp
+"Lower income, public benefits",Yes,72,267,26.96629213483146,Individual,Fixed,hisp
+"Moderate income, smaller households",No,391,476,82.14285714285714,Individual,Fixed,hisp
+"Moderate income, smaller households",Yes,85,476,17.857142857142858,Individual,Fixed,hisp
+"Higher income, larger households",arts,90,4003,2.248313764676493,Application,Independent,career_clean
+"Higher income, larger households",business,799,4003,19.96002997751686,Application,Independent,career_clean
+"Higher income, larger households",communications,80,4003,1.9985011241568824,Application,Independent,career_clean
+"Higher income, larger households",engineering,514,4003,12.840369722707969,Application,Independent,career_clean
+"Higher income, larger households",firefighting,8,4003,0.19985011241568823,Application,Independent,career_clean
+"Higher income, larger households",journalism,34,4003,0.849362977766675,Application,Independent,career_clean
+"Higher income, larger households",law enforcement,145,4003,3.622283287534349,Application,Independent,career_clean
+"Higher income, larger households",medical doctor,639,4003,15.963027729203098,Application,Independent,career_clean
+"Higher income, larger households",nonprofit work,37,4003,0.9243067699225581,Application,Independent,career_clean
+"Higher income, larger households",nursing,426,4003,10.642018486135399,Application,Independent,career_clean
+"Higher income, larger households",other,470,4003,11.741194104421684,Application,Independent,career_clean
+"Higher income, larger households",public service,236,4003,5.895578316262803,Application,Independent,career_clean
+"Higher income, larger households",sciences,217,4003,5.420934299275543,Application,Independent,career_clean
+"Higher income, larger households",teaching,263,4003,6.570072445665751,Application,Independent,career_clean
+"Higher income, larger households",veterinary medicine,45,4003,1.1241568823382464,Application,Independent,career_clean
+"Higher income, smaller households",arts,213,8093,2.6319041146669964,Application,Independent,career_clean
+"Higher income, smaller households",business,1631,8093,20.153218831088594,Application,Independent,career_clean
+"Higher income, smaller households",communications,125,8093,1.5445446682318054,Application,Independent,career_clean
+"Higher income, smaller households",engineering,957,8093,11.8250339799827,Application,Independent,career_clean
+"Higher income, smaller households",firefighting,23,8093,0.2841962189546522,Application,Independent,career_clean
+"Higher income, smaller households",journalism,56,8093,0.6919560113678488,Application,Independent,career_clean
+"Higher income, smaller households",law enforcement,238,8093,2.940813048313357,Application,Independent,career_clean
+"Higher income, smaller households",medical doctor,847,8093,10.465834671938712,Application,Independent,career_clean
+"Higher income, smaller households",nonprofit work,80,8093,0.9885085876683554,Application,Independent,career_clean
+"Higher income, smaller households",nursing,909,8093,11.231928827381688,Application,Independent,career_clean
+"Higher income, smaller households",other,1124,8093,13.888545656740392,Application,Independent,career_clean
+"Higher income, smaller households",public service,400,8093,4.942542938341777,Application,Independent,career_clean
+"Higher income, smaller households",sciences,932,8093,11.51612504633634,Application,Independent,career_clean
+"Higher income, smaller households",teaching,503,8093,6.215247744964785,Application,Independent,career_clean
+"Higher income, smaller households",veterinary medicine,55,8093,0.6795996540219943,Application,Independent,career_clean
+"Lower income, public benefits",arts,81,2451,3.3047735618115057,Application,Independent,career_clean
+"Lower income, public benefits",business,375,2451,15.299877600979192,Application,Independent,career_clean
+"Lower income, public benefits",communications,56,2451,2.284781721746226,Application,Independent,career_clean
+"Lower income, public benefits",engineering,251,2451,10.240718074255406,Application,Independent,career_clean
+"Lower income, public benefits",firefighting,NA,2451,NA,Application,Independent,career_clean
+"Lower income, public benefits",journalism,36,2451,1.4687882496940023,Application,Independent,career_clean
+"Lower income, public benefits",law enforcement,156,2451,6.364749082007344,Application,Independent,career_clean
+"Lower income, public benefits",medical doctor,275,2451,11.219910240718074,Application,Independent,career_clean
+"Lower income, public benefits",nonprofit work,21,2451,0.8567931456548348,Application,Independent,career_clean
+"Lower income, public benefits",nursing,414,2451,16.891064871481028,Application,Independent,career_clean
+"Lower income, public benefits",other,335,2451,13.667890656874745,Application,Independent,career_clean
+"Lower income, public benefits",public service,85,2451,3.4679722562219504,Application,Independent,career_clean
+"Lower income, public benefits",sciences,222,2451,9.057527539779683,Application,Independent,career_clean
+"Lower income, public benefits",teaching,120,2451,4.8959608323133414,Application,Independent,career_clean
+"Lower income, public benefits",veterinary medicine,23,2451,0.9383924928600571,Application,Independent,career_clean
+"Higher income, larger households",arts,29,995,2.9145728643216082,Individual,Independent,career_clean
+"Higher income, larger households",business,200,995,20.100502512562816,Individual,Independent,career_clean
+"Higher income, larger households",communications,19,995,1.9095477386934674,Individual,Independent,career_clean
+"Higher income, larger households",engineering,133,995,13.366834170854272,Individual,Independent,career_clean
+"Higher income, larger households",firefighting,NA,995,NA,Individual,Independent,career_clean
+"Higher income, larger households",journalism,8,995,0.8040201005025126,Individual,Independent,career_clean
+"Higher income, larger households",law enforcement,26,995,2.613065326633166,Individual,Independent,career_clean
+"Higher income, larger households",medical doctor,111,995,11.155778894472363,Individual,Independent,career_clean
+"Higher income, larger households",nonprofit work,11,995,1.1055276381909547,Individual,Independent,career_clean
+"Higher income, larger households",nursing,96,995,9.64824120603015,Individual,Independent,career_clean
+"Higher income, larger households",other,144,995,14.472361809045227,Individual,Independent,career_clean
+"Higher income, larger households",public service,50,995,5.025125628140704,Individual,Independent,career_clean
+"Higher income, larger households",sciences,97,995,9.748743718592964,Individual,Independent,career_clean
+"Higher income, larger households",teaching,60,995,6.030150753768845,Individual,Independent,career_clean
+"Higher income, larger households",veterinary medicine,9,995,0.9045226130653267,Individual,Independent,career_clean
+"Lower income, public benefits",arts,10,264,3.787878787878788,Individual,Independent,career_clean
+"Lower income, public benefits",business,39,264,14.772727272727273,Individual,Independent,career_clean
+"Lower income, public benefits",communications,6,264,2.272727272727273,Individual,Independent,career_clean
+"Lower income, public benefits",engineering,31,264,11.742424242424242,Individual,Independent,career_clean
+"Lower income, public benefits",firefighting,NA,264,NA,Individual,Independent,career_clean
+"Lower income, public benefits",journalism,NA,264,NA,Individual,Independent,career_clean
+"Lower income, public benefits",law enforcement,18,264,6.818181818181818,Individual,Independent,career_clean
+"Lower income, public benefits",medical doctor,26,264,9.848484848484848,Individual,Independent,career_clean
+"Lower income, public benefits",nonprofit work,NA,264,NA,Individual,Independent,career_clean
+"Lower income, public benefits",nursing,36,264,13.636363636363637,Individual,Independent,career_clean
+"Lower income, public benefits",other,42,264,15.909090909090908,Individual,Independent,career_clean
+"Lower income, public benefits",public service,8,264,3.0303030303030303,Individual,Independent,career_clean
+"Lower income, public benefits",sciences,26,264,9.848484848484848,Individual,Independent,career_clean
+"Lower income, public benefits",teaching,13,264,4.924242424242424,Individual,Independent,career_clean
+"Lower income, public benefits",veterinary medicine,NA,264,NA,Individual,Independent,career_clean
+"Moderate income, smaller households",arts,16,476,3.361344537815126,Individual,Independent,career_clean
+"Moderate income, smaller households",business,75,476,15.756302521008404,Individual,Independent,career_clean
+"Moderate income, smaller households",communications,5,476,1.050420168067227,Individual,Independent,career_clean
+"Moderate income, smaller households",engineering,69,476,14.495798319327731,Individual,Independent,career_clean
+"Moderate income, smaller households",firefighting,NA,476,NA,Individual,Independent,career_clean
+"Moderate income, smaller households",journalism,NA,476,NA,Individual,Independent,career_clean
+"Moderate income, smaller households",law enforcement,25,476,5.2521008403361344,Individual,Independent,career_clean
+"Moderate income, smaller households",medical doctor,35,476,7.352941176470588,Individual,Independent,career_clean
+"Moderate income, smaller households",nonprofit work,NA,476,NA,Individual,Independent,career_clean
+"Moderate income, smaller households",nursing,50,476,10.504201680672269,Individual,Independent,career_clean
+"Moderate income, smaller households",other,78,476,16.386554621848738,Individual,Independent,career_clean
+"Moderate income, smaller households",public service,23,476,4.831932773109243,Individual,Independent,career_clean
+"Moderate income, smaller households",sciences,60,476,12.605042016806722,Individual,Independent,career_clean
+"Moderate income, smaller households",teaching,29,476,6.092436974789916,Individual,Independent,career_clean
+"Moderate income, smaller households",veterinary medicine,7,476,1.4705882352941178,Individual,Independent,career_clean
+"Higher income, larger households",arts,207,8163,2.535832414553473,Application,Fixed,career_clean
+"Higher income, larger households",business,1728,8163,21.168687982359426,Application,Fixed,career_clean
+"Higher income, larger households",communications,153,8163,1.8743109151047408,Application,Fixed,career_clean
+"Higher income, larger households",engineering,916,8163,11.221364694352566,Application,Fixed,career_clean
+"Higher income, larger households",firefighting,14,8163,0.17150557393115276,Application,Fixed,career_clean
+"Higher income, larger households",journalism,79,8163,0.9677814528972192,Application,Fixed,career_clean
+"Higher income, larger households",law enforcement,205,8163,2.511331618277594,Application,Fixed,career_clean
+"Higher income, larger households",medical doctor,1089,8163,13.340683572216097,Application,Fixed,career_clean
+"Higher income, larger households",nonprofit work,96,8163,1.1760382212421903,Application,Fixed,career_clean
+"Higher income, larger households",nursing,876,8163,10.731348768834987,Application,Fixed,career_clean
+"Higher income, larger households",other,1019,8163,12.483155702560333,Application,Fixed,career_clean
+"Higher income, larger households",public service,464,8163,5.68418473600392,Application,Fixed,career_clean
+"Higher income, larger households",sciences,724,8163,8.869288251868186,Application,Fixed,career_clean
+"Higher income, larger households",teaching,535,8163,6.553963003797623,Application,Fixed,career_clean
+"Higher income, larger households",veterinary medicine,58,8163,0.71052309200049,Application,Fixed,career_clean
+"Lower income, public benefits",arts,81,2427,3.3374536464771323,Application,Fixed,career_clean
+"Lower income, public benefits",business,375,2427,15.451174289245984,Application,Fixed,career_clean
+"Lower income, public benefits",communications,56,2427,2.3073753605274,Application,Fixed,career_clean
+"Lower income, public benefits",engineering,251,2427,10.341985990935312,Application,Fixed,career_clean
+"Lower income, public benefits",firefighting,NA,2427,NA,Application,Fixed,career_clean
+"Lower income, public benefits",journalism,36,2427,1.4833127317676142,Application,Fixed,career_clean
+"Lower income, public benefits",law enforcement,166,2427,6.839719818706222,Application,Fixed,career_clean
+"Lower income, public benefits",medical doctor,265,2427,10.91882983106716,Application,Fixed,career_clean
+"Lower income, public benefits",nonprofit work,21,2427,0.865265760197775,Application,Fixed,career_clean
+"Lower income, public benefits",nursing,399,2427,16.440049443757726,Application,Fixed,career_clean
+"Lower income, public benefits",other,331,2427,13.638236505974454,Application,Fixed,career_clean
+"Lower income, public benefits",public service,85,2427,3.5022661722290893,Application,Fixed,career_clean
+"Lower income, public benefits",sciences,221,2427,9.105892047795633,Application,Fixed,career_clean
+"Lower income, public benefits",teaching,116,2427,4.779563246806758,Application,Fixed,career_clean
+"Lower income, public benefits",veterinary medicine,23,2427,0.9476720230737536,Application,Fixed,career_clean
+"Moderate income, smaller households",arts,96,3957,2.4260803639120545,Application,Fixed,career_clean
+"Moderate income, smaller households",business,702,3957,17.740712661106897,Application,Fixed,career_clean
+"Moderate income, smaller households",communications,52,3957,1.3141268637856962,Application,Fixed,career_clean
+"Moderate income, smaller households",engineering,555,3957,14.025777103866565,Application,Fixed,career_clean
+"Moderate income, smaller households",firefighting,17,3957,0.429618397776093,Application,Fixed,career_clean
+"Moderate income, smaller households",journalism,11,3957,0.2779883750315896,Application,Fixed,career_clean
+"Moderate income, smaller households",law enforcement,168,3957,4.245640636846096,Application,Fixed,career_clean
+"Moderate income, smaller households",medical doctor,407,3957,10.285569876168815,Application,Fixed,career_clean
+"Moderate income, smaller households",nonprofit work,21,3957,0.530705079605762,Application,Fixed,career_clean
+"Moderate income, smaller households",nursing,474,3957,11.978771796815769,Application,Fixed,career_clean
+"Moderate income, smaller households",other,579,3957,14.632297194844579,Application,Fixed,career_clean
+"Moderate income, smaller households",public service,172,3957,4.3467273186757645,Application,Fixed,career_clean
+"Moderate income, smaller households",sciences,426,3957,10.765731614859742,Application,Fixed,career_clean
+"Moderate income, smaller households",teaching,235,3957,5.93884255749305,Application,Fixed,career_clean
+"Moderate income, smaller households",veterinary medicine,42,3957,1.061410159211524,Application,Fixed,career_clean
+"Higher income, larger households",arts,29,995,2.9145728643216082,Individual,Fixed,career_clean
+"Higher income, larger households",business,200,995,20.100502512562816,Individual,Fixed,career_clean
+"Higher income, larger households",communications,19,995,1.9095477386934674,Individual,Fixed,career_clean
+"Higher income, larger households",engineering,133,995,13.366834170854272,Individual,Fixed,career_clean
+"Higher income, larger households",firefighting,NA,995,NA,Individual,Fixed,career_clean
+"Higher income, larger households",journalism,8,995,0.8040201005025126,Individual,Fixed,career_clean
+"Higher income, larger households",law enforcement,26,995,2.613065326633166,Individual,Fixed,career_clean
+"Higher income, larger households",medical doctor,111,995,11.155778894472363,Individual,Fixed,career_clean
+"Higher income, larger households",nonprofit work,11,995,1.1055276381909547,Individual,Fixed,career_clean
+"Higher income, larger households",nursing,96,995,9.64824120603015,Individual,Fixed,career_clean
+"Higher income, larger households",other,144,995,14.472361809045227,Individual,Fixed,career_clean
+"Higher income, larger households",public service,50,995,5.025125628140704,Individual,Fixed,career_clean
+"Higher income, larger households",sciences,97,995,9.748743718592964,Individual,Fixed,career_clean
+"Higher income, larger households",teaching,60,995,6.030150753768845,Individual,Fixed,career_clean
+"Higher income, larger households",veterinary medicine,9,995,0.9045226130653267,Individual,Fixed,career_clean
+"Lower income, public benefits",arts,10,264,3.787878787878788,Individual,Fixed,career_clean
+"Lower income, public benefits",business,39,264,14.772727272727273,Individual,Fixed,career_clean
+"Lower income, public benefits",communications,6,264,2.272727272727273,Individual,Fixed,career_clean
+"Lower income, public benefits",engineering,31,264,11.742424242424242,Individual,Fixed,career_clean
+"Lower income, public benefits",firefighting,NA,264,NA,Individual,Fixed,career_clean
+"Lower income, public benefits",journalism,NA,264,NA,Individual,Fixed,career_clean
+"Lower income, public benefits",law enforcement,18,264,6.818181818181818,Individual,Fixed,career_clean
+"Lower income, public benefits",medical doctor,26,264,9.848484848484848,Individual,Fixed,career_clean
+"Lower income, public benefits",nonprofit work,NA,264,NA,Individual,Fixed,career_clean
+"Lower income, public benefits",nursing,36,264,13.636363636363637,Individual,Fixed,career_clean
+"Lower income, public benefits",other,42,264,15.909090909090908,Individual,Fixed,career_clean
+"Lower income, public benefits",public service,8,264,3.0303030303030303,Individual,Fixed,career_clean
+"Lower income, public benefits",sciences,26,264,9.848484848484848,Individual,Fixed,career_clean
+"Lower income, public benefits",teaching,13,264,4.924242424242424,Individual,Fixed,career_clean
+"Lower income, public benefits",veterinary medicine,NA,264,NA,Individual,Fixed,career_clean
+"Moderate income, smaller households",arts,16,476,3.361344537815126,Individual,Fixed,career_clean
+"Moderate income, smaller households",business,75,476,15.756302521008404,Individual,Fixed,career_clean
+"Moderate income, smaller households",communications,5,476,1.050420168067227,Individual,Fixed,career_clean
+"Moderate income, smaller households",engineering,69,476,14.495798319327731,Individual,Fixed,career_clean
+"Moderate income, smaller households",firefighting,NA,476,NA,Individual,Fixed,career_clean
+"Moderate income, smaller households",journalism,NA,476,NA,Individual,Fixed,career_clean
+"Moderate income, smaller households",law enforcement,25,476,5.2521008403361344,Individual,Fixed,career_clean
+"Moderate income, smaller households",medical doctor,35,476,7.352941176470588,Individual,Fixed,career_clean
+"Moderate income, smaller households",nonprofit work,NA,476,NA,Individual,Fixed,career_clean
+"Moderate income, smaller households",nursing,50,476,10.504201680672269,Individual,Fixed,career_clean
+"Moderate income, smaller households",other,78,476,16.386554621848738,Individual,Fixed,career_clean
+"Moderate income, smaller households",public service,23,476,4.831932773109243,Individual,Fixed,career_clean
+"Moderate income, smaller households",sciences,60,476,12.605042016806722,Individual,Fixed,career_clean
+"Moderate income, smaller households",teaching,29,476,6.092436974789916,Individual,Fixed,career_clean
+"Moderate income, smaller households",veterinary medicine,7,476,1.4705882352941178,Individual,Fixed,career_clean
+"Higher income, larger households","Arts, Music or Theater",101,4004,2.5224775224775224,Application,Independent,field_of_study
+"Higher income, larger households",Business,824,4004,20.579420579420578,Application,Independent,field_of_study
+"Higher income, larger households",Criminal Justice or Law Enforcement,110,4004,2.7472527472527473,Application,Independent,field_of_study
+"Higher income, larger households",Education,225,4004,5.619380619380619,Application,Independent,field_of_study
+"Higher income, larger households",Engineering,494,4004,12.337662337662337,Application,Independent,field_of_study
+"Higher income, larger households",Healthcare,1104,4004,27.57242757242757,Application,Independent,field_of_study
+"Higher income, larger households",Humanities,93,4004,2.3226773226773227,Application,Independent,field_of_study
+"Higher income, larger households",Law,246,4004,6.143856143856143,Application,Independent,field_of_study
+"Higher income, larger households",Missing,NA,4004,NA,Application,Independent,field_of_study
+"Higher income, larger households",Other,276,4004,6.893106893106893,Application,Independent,field_of_study
+"Higher income, larger households",Sciences,306,4004,7.642357642357642,Application,Independent,field_of_study
+"Higher income, larger households",Social Services,105,4004,2.6223776223776225,Application,Independent,field_of_study
+"Higher income, larger households",Technology or Computer Sciences,62,4004,1.5484515484515484,Application,Independent,field_of_study
+"Higher income, larger households",Trades/Vocational Field,6,4004,0.14985014985014986,Application,Independent,field_of_study
+"Higher income, larger households",Veterinary Science/Animal Welfare,51,4004,1.2737262737262738,Application,Independent,field_of_study
+"Higher income, smaller households","Arts, Music or Theater",256,8093,3.1632274805387373,Application,Independent,field_of_study
+"Higher income, smaller households",Business,1601,8093,19.782528110712963,Application,Independent,field_of_study
+"Higher income, smaller households",Criminal Justice or Law Enforcement,210,8093,2.5948350426294327,Application,Independent,field_of_study
+"Higher income, smaller households",Education,462,8093,5.708637093784752,Application,Independent,field_of_study
+"Higher income, smaller households",Engineering,869,8093,10.73767453354751,Application,Independent,field_of_study
+"Higher income, smaller households",Healthcare,1995,8093,24.650932904979612,Application,Independent,field_of_study
+"Higher income, smaller households",Humanities,256,8093,3.1632274805387373,Application,Independent,field_of_study
+"Higher income, smaller households",Law,365,8093,4.510070431236872,Application,Independent,field_of_study
+"Higher income, smaller households",Other,418,8093,5.164957370567157,Application,Independent,field_of_study
+"Higher income, smaller households",Sciences,1058,8093,13.073026071914,Application,Independent,field_of_study
+"Higher income, smaller households",Social Services,285,8093,3.521561843568516,Application,Independent,field_of_study
+"Higher income, smaller households",Technology or Computer Sciences,247,8093,3.052020264426047,Application,Independent,field_of_study
+"Higher income, smaller households",Trades/Vocational Field,42,8093,0.5189670085258866,Application,Independent,field_of_study
+"Higher income, smaller households",Veterinary Science/Animal Welfare,29,8093,0.35833436302977884,Application,Independent,field_of_study
+"Lower income, public benefits","Arts, Music or Theater",100,2454,4.074979625101874,Application,Independent,field_of_study
+"Lower income, public benefits",Business,301,2454,12.265688671556642,Application,Independent,field_of_study
+"Lower income, public benefits",Criminal Justice or Law Enforcement,96,2454,3.9119804400977993,Application,Independent,field_of_study
+"Lower income, public benefits",Education,108,2454,4.400977995110025,Application,Independent,field_of_study
+"Lower income, public benefits",Engineering,236,2454,9.616951915240424,Application,Independent,field_of_study
+"Lower income, public benefits",Healthcare,769,2454,31.336593317033415,Application,Independent,field_of_study
+"Lower income, public benefits",Humanities,28,2454,1.1409942950285248,Application,Independent,field_of_study
+"Lower income, public benefits",Law,165,2454,6.723716381418093,Application,Independent,field_of_study
+"Lower income, public benefits",Missing,NA,2454,NA,Application,Independent,field_of_study
+"Lower income, public benefits",Other,223,2454,9.08720456397718,Application,Independent,field_of_study
+"Lower income, public benefits",Sciences,185,2454,7.538712306438468,Application,Independent,field_of_study
+"Lower income, public benefits",Social Services,98,2454,3.993480032599837,Application,Independent,field_of_study
+"Lower income, public benefits",Technology or Computer Sciences,107,2454,4.360228198859006,Application,Independent,field_of_study
+"Lower income, public benefits",Trades/Vocational Field,23,2454,0.9372453137734311,Application,Independent,field_of_study
+"Lower income, public benefits",Veterinary Science/Animal Welfare,14,2454,0.5704971475142624,Application,Independent,field_of_study
+"Higher income, larger households","Arts, Music or Theater",33,995,3.3165829145728645,Individual,Independent,field_of_study
+"Higher income, larger households",Business,201,995,20.201005025125628,Individual,Independent,field_of_study
+"Higher income, larger households",Criminal Justice or Law Enforcement,21,995,2.1105527638190953,Individual,Independent,field_of_study
+"Higher income, larger households",Education,54,995,5.42713567839196,Individual,Independent,field_of_study
+"Higher income, larger households",Engineering,128,995,12.864321608040202,Individual,Independent,field_of_study
+"Higher income, larger households",Healthcare,229,995,23.015075376884422,Individual,Independent,field_of_study
+"Higher income, larger households",Humanities,24,995,2.4120603015075375,Individual,Independent,field_of_study
+"Higher income, larger households",Law,47,995,4.723618090452261,Individual,Independent,field_of_study
+"Higher income, larger households",Other,73,995,7.336683417085427,Individual,Independent,field_of_study
+"Higher income, larger households",Sciences,124,995,12.462311557788945,Individual,Independent,field_of_study
+"Higher income, larger households",Social Services,23,995,2.3115577889447234,Individual,Independent,field_of_study
+"Higher income, larger households",Technology or Computer Sciences,26,995,2.613065326633166,Individual,Independent,field_of_study
+"Higher income, larger households",Trades/Vocational Field,NA,995,NA,Individual,Independent,field_of_study
+"Higher income, larger households",Veterinary Science/Animal Welfare,10,995,1.0050251256281406,Individual,Independent,field_of_study
+"Lower income, public benefits","Arts, Music or Theater",13,267,4.868913857677903,Individual,Independent,field_of_study
+"Lower income, public benefits",Business,32,267,11.985018726591761,Individual,Independent,field_of_study
+"Lower income, public benefits",Criminal Justice or Law Enforcement,14,267,5.2434456928838955,Individual,Independent,field_of_study
+"Lower income, public benefits",Education,13,267,4.868913857677903,Individual,Independent,field_of_study
+"Lower income, public benefits",Engineering,32,267,11.985018726591761,Individual,Independent,field_of_study
+"Lower income, public benefits",Healthcare,67,267,25.093632958801496,Individual,Independent,field_of_study
+"Lower income, public benefits",Humanities,5,267,1.8726591760299625,Individual,Independent,field_of_study
+"Lower income, public benefits",Law,15,267,5.617977528089888,Individual,Independent,field_of_study
+"Lower income, public benefits",Missing,NA,267,NA,Individual,Independent,field_of_study
+"Lower income, public benefits",Other,27,267,10.112359550561798,Individual,Independent,field_of_study
+"Lower income, public benefits",Sciences,21,267,7.865168539325842,Individual,Independent,field_of_study
+"Lower income, public benefits",Social Services,11,267,4.119850187265918,Individual,Independent,field_of_study
+"Lower income, public benefits",Technology or Computer Sciences,13,267,4.868913857677903,Individual,Independent,field_of_study
+"Lower income, public benefits",Trades/Vocational Field,NA,267,NA,Individual,Independent,field_of_study
+"Lower income, public benefits",Veterinary Science/Animal Welfare,NA,267,NA,Individual,Independent,field_of_study
+"Moderate income, smaller households","Arts, Music or Theater",17,476,3.5714285714285716,Individual,Independent,field_of_study
+"Moderate income, smaller households",Business,74,476,15.546218487394958,Individual,Independent,field_of_study
+"Moderate income, smaller households",Criminal Justice or Law Enforcement,22,476,4.621848739495798,Individual,Independent,field_of_study
+"Moderate income, smaller households",Education,22,476,4.621848739495798,Individual,Independent,field_of_study
+"Moderate income, smaller households",Engineering,65,476,13.655462184873949,Individual,Independent,field_of_study
+"Moderate income, smaller households",Healthcare,108,476,22.689075630252102,Individual,Independent,field_of_study
+"Moderate income, smaller households",Humanities,17,476,3.5714285714285716,Individual,Independent,field_of_study
+"Moderate income, smaller households",Law,21,476,4.411764705882353,Individual,Independent,field_of_study
+"Moderate income, smaller households",Other,29,476,6.092436974789916,Individual,Independent,field_of_study
+"Moderate income, smaller households",Sciences,57,476,11.974789915966387,Individual,Independent,field_of_study
+"Moderate income, smaller households",Social Services,17,476,3.5714285714285716,Individual,Independent,field_of_study
+"Moderate income, smaller households",Technology or Computer Sciences,15,476,3.1512605042016806,Individual,Independent,field_of_study
+"Moderate income, smaller households",Trades/Vocational Field,7,476,1.4705882352941178,Individual,Independent,field_of_study
+"Moderate income, smaller households",Veterinary Science/Animal Welfare,5,476,1.050420168067227,Individual,Independent,field_of_study
+"Higher income, larger households","Arts, Music or Theater",252,8164,3.0867221950024497,Application,Fixed,field_of_study
+"Higher income, larger households",Business,1739,8164,21.300832925036747,Application,Fixed,field_of_study
+"Higher income, larger households",Criminal Justice or Law Enforcement,155,8164,1.898579127878491,Application,Fixed,field_of_study
+"Higher income, larger households",Education,507,8164,6.210191082802548,Application,Fixed,field_of_study
+"Higher income, larger households",Engineering,867,8164,10.619794218520333,Application,Fixed,field_of_study
+"Higher income, larger households",Healthcare,2075,8164,25.416462518373347,Application,Fixed,field_of_study
+"Higher income, larger households",Humanities,200,8164,2.449779519843214,Application,Fixed,field_of_study
+"Higher income, larger households",Law,437,8164,5.352768250857423,Application,Fixed,field_of_study
+"Higher income, larger households",Missing,NA,8164,NA,Application,Fixed,field_of_study
+"Higher income, larger households",Other,512,8164,6.271435570798628,Application,Fixed,field_of_study
+"Higher income, larger households",Sciences,924,8164,11.317981381675649,Application,Fixed,field_of_study
+"Higher income, larger households",Social Services,255,8164,3.123468887800098,Application,Fixed,field_of_study
+"Higher income, larger households",Technology or Computer Sciences,175,8164,2.1435570798628123,Application,Fixed,field_of_study
+"Higher income, larger households",Trades/Vocational Field,6,8164,0.07349338559529642,Application,Fixed,field_of_study
+"Higher income, larger households",Veterinary Science/Animal Welfare,59,8164,0.7226849583537481,Application,Fixed,field_of_study
+"Lower income, public benefits","Arts, Music or Theater",100,2430,4.11522633744856,Application,Fixed,field_of_study
+"Lower income, public benefits",Business,297,2430,12.222222222222221,Application,Fixed,field_of_study
+"Lower income, public benefits",Criminal Justice or Law Enforcement,106,2430,4.362139917695473,Application,Fixed,field_of_study
+"Lower income, public benefits",Education,108,2430,4.444444444444445,Application,Fixed,field_of_study
+"Lower income, public benefits",Engineering,236,2430,9.7119341563786,Application,Fixed,field_of_study
+"Lower income, public benefits",Healthcare,743,2430,30.5761316872428,Application,Fixed,field_of_study
+"Lower income, public benefits",Humanities,29,2430,1.1934156378600822,Application,Fixed,field_of_study
+"Lower income, public benefits",Law,165,2430,6.790123456790123,Application,Fixed,field_of_study
+"Lower income, public benefits",Missing,NA,2430,NA,Application,Fixed,field_of_study
+"Lower income, public benefits",Other,218,2430,8.97119341563786,Application,Fixed,field_of_study
+"Lower income, public benefits",Sciences,185,2430,7.613168724279835,Application,Fixed,field_of_study
+"Lower income, public benefits",Social Services,98,2430,4.032921810699588,Application,Fixed,field_of_study
+"Lower income, public benefits",Technology or Computer Sciences,107,2430,4.403292181069959,Application,Fixed,field_of_study
+"Lower income, public benefits",Trades/Vocational Field,23,2430,0.9465020576131687,Application,Fixed,field_of_study
+"Lower income, public benefits",Veterinary Science/Animal Welfare,14,2430,0.5761316872427984,Application,Fixed,field_of_study
+"Moderate income, smaller households","Arts, Music or Theater",105,3957,2.6535253980288096,Application,Fixed,field_of_study
+"Moderate income, smaller households",Business,690,3957,17.437452615617893,Application,Fixed,field_of_study
+"Moderate income, smaller households",Criminal Justice or Law Enforcement,155,3957,3.9171089208996714,Application,Fixed,field_of_study
+"Moderate income, smaller households",Education,180,3957,4.548900682335102,Application,Fixed,field_of_study
+"Moderate income, smaller households",Engineering,496,3957,12.534748546878948,Application,Fixed,field_of_study
+"Moderate income, smaller households",Healthcare,1050,3957,26.535253980288097,Application,Fixed,field_of_study
+"Moderate income, smaller households",Humanities,148,3957,3.7402072276977507,Application,Fixed,field_of_study
+"Moderate income, smaller households",Law,174,3957,4.397270659590599,Application,Fixed,field_of_study
+"Moderate income, smaller households",Other,187,3957,4.725802375537023,Application,Fixed,field_of_study
+"Moderate income, smaller households",Sciences,440,3957,11.119535001263584,Application,Fixed,field_of_study
+"Moderate income, smaller households",Social Services,135,3957,3.411675511751327,Application,Fixed,field_of_study
+"Moderate income, smaller households",Technology or Computer Sciences,134,3957,3.3864038412939097,Application,Fixed,field_of_study
+"Moderate income, smaller households",Trades/Vocational Field,42,3957,1.061410159211524,Application,Fixed,field_of_study
+"Moderate income, smaller households",Veterinary Science/Animal Welfare,21,3957,0.530705079605762,Application,Fixed,field_of_study
+"Higher income, larger households","Arts, Music or Theater",33,995,3.3165829145728645,Individual,Fixed,field_of_study
+"Higher income, larger households",Business,201,995,20.201005025125628,Individual,Fixed,field_of_study
+"Higher income, larger households",Criminal Justice or Law Enforcement,21,995,2.1105527638190953,Individual,Fixed,field_of_study
+"Higher income, larger households",Education,54,995,5.42713567839196,Individual,Fixed,field_of_study
+"Higher income, larger households",Engineering,128,995,12.864321608040202,Individual,Fixed,field_of_study
+"Higher income, larger households",Healthcare,229,995,23.015075376884422,Individual,Fixed,field_of_study
+"Higher income, larger households",Humanities,24,995,2.4120603015075375,Individual,Fixed,field_of_study
+"Higher income, larger households",Law,47,995,4.723618090452261,Individual,Fixed,field_of_study
+"Higher income, larger households",Other,73,995,7.336683417085427,Individual,Fixed,field_of_study
+"Higher income, larger households",Sciences,124,995,12.462311557788945,Individual,Fixed,field_of_study
+"Higher income, larger households",Social Services,23,995,2.3115577889447234,Individual,Fixed,field_of_study
+"Higher income, larger households",Technology or Computer Sciences,26,995,2.613065326633166,Individual,Fixed,field_of_study
+"Higher income, larger households",Trades/Vocational Field,NA,995,NA,Individual,Fixed,field_of_study
+"Higher income, larger households",Veterinary Science/Animal Welfare,10,995,1.0050251256281406,Individual,Fixed,field_of_study
+"Lower income, public benefits","Arts, Music or Theater",13,267,4.868913857677903,Individual,Fixed,field_of_study
+"Lower income, public benefits",Business,32,267,11.985018726591761,Individual,Fixed,field_of_study
+"Lower income, public benefits",Criminal Justice or Law Enforcement,14,267,5.2434456928838955,Individual,Fixed,field_of_study
+"Lower income, public benefits",Education,13,267,4.868913857677903,Individual,Fixed,field_of_study
+"Lower income, public benefits",Engineering,32,267,11.985018726591761,Individual,Fixed,field_of_study
+"Lower income, public benefits",Healthcare,67,267,25.093632958801496,Individual,Fixed,field_of_study
+"Lower income, public benefits",Humanities,5,267,1.8726591760299625,Individual,Fixed,field_of_study
+"Lower income, public benefits",Law,15,267,5.617977528089888,Individual,Fixed,field_of_study
+"Lower income, public benefits",Missing,NA,267,NA,Individual,Fixed,field_of_study
+"Lower income, public benefits",Other,27,267,10.112359550561798,Individual,Fixed,field_of_study
+"Lower income, public benefits",Sciences,21,267,7.865168539325842,Individual,Fixed,field_of_study
+"Lower income, public benefits",Social Services,11,267,4.119850187265918,Individual,Fixed,field_of_study
+"Lower income, public benefits",Technology or Computer Sciences,13,267,4.868913857677903,Individual,Fixed,field_of_study
+"Lower income, public benefits",Trades/Vocational Field,NA,267,NA,Individual,Fixed,field_of_study
+"Lower income, public benefits",Veterinary Science/Animal Welfare,NA,267,NA,Individual,Fixed,field_of_study
+"Moderate income, smaller households","Arts, Music or Theater",17,476,3.5714285714285716,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Business,74,476,15.546218487394958,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Criminal Justice or Law Enforcement,22,476,4.621848739495798,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Education,22,476,4.621848739495798,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Engineering,65,476,13.655462184873949,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Healthcare,108,476,22.689075630252102,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Humanities,17,476,3.5714285714285716,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Law,21,476,4.411764705882353,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Other,29,476,6.092436974789916,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Sciences,57,476,11.974789915966387,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Social Services,17,476,3.5714285714285716,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Technology or Computer Sciences,15,476,3.1512605042016806,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Trades/Vocational Field,7,476,1.4705882352941178,Individual,Fixed,field_of_study
+"Moderate income, smaller households",Veterinary Science/Animal Welfare,5,476,1.050420168067227,Individual,Fixed,field_of_study
+"Higher income, larger households",Current college student,136,4004,3.3966033966033966,Application,Independent,student_status
+"Higher income, larger households",Current high school senior,3863,4004,96.47852147852147,Application,Independent,student_status
+"Higher income, larger households",I'm not currently a student,NA,4004,NA,Application,Independent,student_status
+"Higher income, larger households",Missing,NA,4004,NA,Application,Independent,student_status
+"Higher income, smaller households",Current college student,294,8093,3.632769059681206,Application,Independent,student_status
+"Higher income, smaller households",Current high school senior,7786,8093,96.20659829482268,Application,Independent,student_status
+"Higher income, smaller households",I'm not currently a student,13,8093,0.16063264549610776,Application,Independent,student_status
+"Lower income, public benefits",Current college student,142,2454,5.786471067644662,Application,Independent,student_status
+"Lower income, public benefits",Current high school senior,2308,2454,94.05052974735126,Application,Independent,student_status
+"Lower income, public benefits",I'm not currently a student,NA,2454,NA,Application,Independent,student_status
+"Higher income, larger households",Current college student,56,995,5.628140703517588,Individual,Independent,student_status
+"Higher income, larger households",Current high school senior,937,995,94.17085427135679,Individual,Independent,student_status
+"Higher income, larger households",I'm not currently a student,NA,995,NA,Individual,Independent,student_status
+"Lower income, public benefits",Current college student,36,267,13.48314606741573,Individual,Independent,student_status
+"Lower income, public benefits",Current high school senior,229,267,85.76779026217228,Individual,Independent,student_status
+"Lower income, public benefits",I'm not currently a student,NA,267,NA,Individual,Independent,student_status
+"Moderate income, smaller households",Current college student,46,476,9.663865546218487,Individual,Independent,student_status
+"Moderate income, smaller households",Current high school senior,425,476,89.28571428571429,Individual,Independent,student_status
+"Moderate income, smaller households",I'm not currently a student,5,476,1.050420168067227,Individual,Independent,student_status
+"Higher income, larger households",Current college student,231,8164,2.8294953454189122,Application,Fixed,student_status
+"Higher income, larger households",Current high school senior,7928,8164,97.109260166585,Application,Fixed,student_status
+"Higher income, larger households",I'm not currently a student,NA,8164,NA,Application,Fixed,student_status
+"Higher income, larger households",Missing,NA,8164,NA,Application,Fixed,student_status
+"Lower income, public benefits",Current college student,138,2430,5.679012345679013,Application,Fixed,student_status
+"Lower income, public benefits",Current high school senior,2288,2430,94.15637860082305,Application,Fixed,student_status
+"Lower income, public benefits",I'm not currently a student,NA,2430,NA,Application,Fixed,student_status
+"Moderate income, smaller households",Current college student,203,3957,5.1301491028556985,Application,Fixed,student_status
+"Moderate income, smaller households",Current high school senior,3741,3957,94.54131918119788,Application,Fixed,student_status
+"Moderate income, smaller households",I'm not currently a student,13,3957,0.32853171594642405,Application,Fixed,student_status
+"Higher income, larger households",Current college student,56,995,5.628140703517588,Individual,Fixed,student_status
+"Higher income, larger households",Current high school senior,937,995,94.17085427135679,Individual,Fixed,student_status
+"Higher income, larger households",I'm not currently a student,NA,995,NA,Individual,Fixed,student_status
+"Lower income, public benefits",Current college student,36,267,13.48314606741573,Individual,Fixed,student_status
+"Lower income, public benefits",Current high school senior,229,267,85.76779026217228,Individual,Fixed,student_status
+"Lower income, public benefits",I'm not currently a student,NA,267,NA,Individual,Fixed,student_status
+"Moderate income, smaller households",Current college student,46,476,9.663865546218487,Individual,Fixed,student_status
+"Moderate income, smaller households",Current high school senior,425,476,89.28571428571429,Individual,Fixed,student_status
+"Moderate income, smaller households",I'm not currently a student,5,476,1.050420168067227,Individual,Fixed,student_status
