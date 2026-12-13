@@ -1,0 +1,394 @@
+---
+title: "Who Receives Scholarship Awards? A Student-Level Clustering Analysis"
+author: "Will Troutwine"
+date: today
+format:
+  html:
+    toc: true              # table of contents in the sidebar
+    toc-depth: 3
+    number-sections: true  # numbers sections 1, 1.1, 2 ...
+    code-fold: true        # any code shown is collapsed until clicked
+    embed-resources: true  # one self-contained .html file you can share
+    fig-cap-location: bottom
+    tbl-cap-location: top
+execute:
+  echo: false     # hide code in the main text (shown in the appendix instead)
+  warning: false  # hide R warnings
+  message: false  # hide package loading messages
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# -----------------------------------------------------------------------------
+# Setup: load data and run the analysis scripts
+# -----------------------------------------------------------------------------
+# include: false runs this chunk but shows nothing in the report.
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(knitr)   # kable() for tables
+library(scales)
+
+# 1. Load the cleaned application-level data from your group member.
+
+clustering_ready_data <- read.csv("clustering/clustering_ready_data.csv")
+
+# 2. Restructure to one row per student (creates `individual_data`)
+source("clustering/scripts(Will)/01_restructure.R")
+
+# 3. Run each clustering script in its OWN environment.
+#    Both scripts create objects with the same names (cluster_profiles,
+#    cluster_awards, silhouette_results, final_k ...). Running each in a
+#    separate environment keeps them from overwriting each other.
+#    Access results with pam_env$cluster_profiles, km_env$cluster_profiles, etc.
+pam_env <- new.env()
+source("clustering/scripts(Will)/02_pam_profiles.R", local = pam_env)
+
+km_env <- new.env()
+source("clustering/scripts(Will)/03_kmeans_financial.R", local = km_env)
+
+# Shared plot look (same as the k-means script)
+cluster_colors <- c("1" = "#257de0", "2" = "#f47230", "3" = "#00b894")
+```
+
+# Introduction
+
+1.1 Context
+
+We were provided scholarship data by The Greater Worcester Community Foundation (GWCF) to analyze and find any interesting relationships, patterns, results, etc. in the data that might provide them with more insight in future scholarship award decisions.
+
+The GWCF scholarship program has a variety of scholarships available to students in the Greater Worcester Area, with different individuals being eligible for different scholarships based on certain requirements that they meet. Because of this, applicants are applying to many awards at once. Due to the scholarship funding naturally having a limit, and the goal being to support students financially, it is important that the GWCF team has as much helpful info as possible to guide their award decisions.
+
+1.2 Research Questions
+
+With that in mind, our group set out to address a handful of questions related to providing more info to the GWCF. Each group member had a slightly different area of focus, with some of my main question areas being 1. "Do awards reach applicants with the greatest financial need?" 2. "What applicant profiles exist, based on finances alone and on finances plus academics, and how do award outcomes differ between them?" and 3. "How do results at the student level compare with results at the application level?".
+
+1.3 Group Members' Roles
+
+The original dataset was provided by the GWCF and included scholarship data for 2022-2026. Our group decided to only use the 2025 and 2026 years due to the previous years being mostly incomplete in terms of data. This data was cleaned by Conor, one of our group members. He structured the data into seperate student-level and match-level tables, removed duplicated and misfiled rows, and standardized variables' names.
+
+Conor is focusing on a random forest statistical model with the data. He is also working on a prediction model to help understand the factors that influence award rates and award amounts.
+
+Our other group member, Han, prepared a clustering dataset that herself and I could use, since we both were focusing on clustering in our group. By both using this dataset, it ensured a uniform source between both of our analyses. Han's analysis, however focuses on clustering on an application level, while I focused my own on an individual level.
+
+# Data
+
+## 2.1 Source
+
+*Greater Worcester Community Foundation (GWCF), original data cleaned by Conor McDermot*
+
+## 2.2 From applications to students
+
+The original cleaned data has one row per application. Because many students submitted several applications, the data was restructured to one row per student. Conor still used used these main datasets, but as mentioned earlier, myself and Han constructed datasets for our clustering analysis.
+
+For the clustering analysis, Han first created a match-level dataset that includes 14,922 scholarships applications. Each student applied about 8.4 times on average and around 2% applied in more than one year.
+
+To sort the applicant into the student-level, fake first and fake last names that were assigned to each individual by the GWCF for student confidentiality were used to consolidate each application with the same fake first and fake last into one individual. By doing this, the student-level dataset was created, which includes 1,784 individuals. Student-level variables such as Adjusted Gross Income (AGI), Grade Point Average (GPA), household size, and demographics kept the first non-missing values from the match-level dataset's observations. Application-level variables such as scholarship name, status, award, and amount were combined into one cell per student. New variables such as total applications, years applied, and whether a student applied in more than one year were also created and added to the dataset.
+
+2.3 Data Checks
+
+Combing students with unique() dropped repeated amount, so two \$1,000 awards counted as one. This ended up undercounting 6 students by a total of \$5,450, but after fixing, the totals matched the applicant level data exactly. There were also 38 names that ended up having differing values across applications, but only for AGI or household size, which is reasonable to see change between two years. None were different among the sex or high school categories, which suggests that different people were not merged together. This does bring up a limitation to this student-level dataset. For repeat applicants, AGI comes from the first record, which may not be the most recent year.
+
+```{r}
+#| label: tbl-app-summary
+#| tbl-cap: "Application history per student"
+
+individual_data %>%
+  summarise(
+    Students = n(),
+    `Mean applications per student` = round(mean(total_applications), 1),
+    `Median applications` = median(total_applications),
+    `% repeat applicants (multiple years)` = paste0(round(mean(repeat_applicant) * 100, 1), "%")
+  ) %>%
+  kable()
+```
+
+## 2.4 Variables and transformations
+
+Key variables included these tests can be summarized by four main groups. The first group is financial which includes AGI (the gross income made by a household in a year), household size (the number of members living in a household), household members in college (the amount of household members that have went to college), and public benefits (the applicant selects or writes in the public benefit their household is on, if any). The second group is academic, which includes GPA (a number on a scale that measures the value of a students grades) and number of AP courses (the amount of AP courses an applicant took in high school). The third group is outcomes, which includes ever awarded (applicants who received at least one award/scholarship) and total dollars awarded (the total amount of money in dollars that an applicant has received across all of their awards/scholarships from GWCF). The last group is description which includes sex, race/ethnicity, hispanic (yes or no), and intended career.
+
+Some of the variables were also transformed for ease of understanding and/or for easier use in certain statistical tests that were run. Public benefits was transformed into a yes or no dummy variables. Original answers listed specific programs like Medicaid, SNAP, SSI, WIC, etc. and sometimes several were listed at once. Incorporating all of these selections into clustering would have been a more confusing output so if an applicant selected any public benefit at all, they were assigned yes, and if they selected "none of the above" they were assigned no.
+
+In the Partitioning around Medoids analysis, a variable called income per household member was created, which took AGI and divided it by the amount of household members. The reasoning is that by doing so families of different sizes could be compared more fairly. Household members in college were also capped at 3 for this analysis so a few large values don't act as outliers.
+
+In k-means clustering AGI is log scaled due to the fact that the values are very skewed. Using a log scale helps take this into account for clustering. AGIs of \$0 or less were also excluded from the k-means clustering and reported separately. Half of these were on benefits, which may make a AGI of \$0 or less make more sense, but the other half were not. Because of this, I could not determine concretely the reason behind inputs of \$0, whether these were real incomes of 0 or missing reports, so they were excluded from the main clustering and summary stats from that group were provided separately.
+
+For GPA, values of 0 were treated as missing (3 students) and values above 5 were excluded (22 students) since it could not be determined if those students were on a different scale, or if they just entered high GPA numbers on their application.
+
+Students who left blank on AP courses were marked as missing rather than 0 because there were 250+ students who entered 0 explicitly for AP courses.
+
+## Missing data
+
+```{r}
+#| label: tbl-missing
+#| tbl-cap: "Share of students missing each variable (variables over 1% only)"
+
+individual_data %>%
+  summarise(across(everything(), ~ mean(is.na(.x) | .x == "") * 100)) %>%
+  pivot_longer(everything(), names_to = "Variable", values_to = "pct") %>%
+  filter(pct > 1) %>%
+  arrange(desc(pct)) %>%
+  mutate(`% missing` = paste0(round(pct, 1), "%")) %>%
+  select(Variable, `% missing`) %>%
+  kable()
+```
+
+As shown above, the only variable used from the 14 highest missing observation percentages was AP scores and amount awarded. Amount awarded is expected to have a high missing observation percentage, so 81% is not out of the ordinary. SAT (39%), ACT (95%), class rank (57%) were excluded because they were deemed too incomplete. Zip code (44%) was excluded and town was used instead.
+
+# Methods
+
+## 3.1 Why clustering
+
+Clustering groups students into profiles uses several variables at once without deciding the categories in advance and it works well with simple comparisons. This helps create profiles, not just one variables. Income, household size, and benefits all matter, and they interact with benefits. Regression is a useful tool, but it shows the average effect of one variable while holding others constant. Clustering shows which combinations may exist in the applicant pool and those combinations can be analyzed to understand how each group is made up, both with the variables used for clustering and with those not used, such as award outcomes and demographics.
+
+Two main clustering analyses were used. K-means for the financial clustering model and Partitioning around Medoids (PAM) for need plus academics. It is important to note that these are both on an individual level, not application level, so each person counts once. Also, award variables were never used to form clusters, so comparing award outcomes across clusters is not a circular test.
+
+## Financial Comparison (k-means)
+
+Log AGI, household size, and public benefits were chosen for the k-means clustering model. Using these variables helps sort students into clusters based on financial need and household makeup, something that our group thought would be interesting to analyze cluster outcomes on. Log AGI was chosen because of the skew seen in AGI, AGI of \$0 or less was excluded because it could not be determined if the values were realistic or not, and values were scaled using stndardization. Since clustering compares students by how far apart their values are, variables measured in large units would have more weight. For example, a \$10,000 difference in AGI would outweigh a difference of 3 people for household size. To account for this, each variable was standardized by subtracting its mean and dividing by its standard deviation. By doing this, every variable is measured in standard deviations from the average and helps to ensure a more equal comparison across variables.
+
+K-means clustering divides students into a chosen number of groups based on high silhouette scores. For each student, the silhouette compares the average distance to students in their own cluster with the average distance to students in the nearest other cluster. Values near 1 mean a student belongs to their cluster, 0 means they sit between two clusters, and -1 means they may be in the wrong cluster. Averages of 0.26-0.5 indicate a small structure, 0.51-0.7 a more reasonably strong structure, and above 0.7 is strong structure. For his particular test, k=3 was chosen with an average silhouette of 0.4. K=2 did have a higher score of 0.59, but was split up entirely based on public benefits, while k=3 saw a split that took all of the variables into account.
+
+## Need and Academic Profiles (PAM)
+
+For need and academic profile clustering, log income per household member, household members in college (capped at 3), GPA, and AP courses were used as initial variables. GPAs of 0 were counted as missing, GPAs above 5 were excluded, and missing AP scores were left out instead of set to 0.
+
+PAM works like k-means, but each cluster center must be an actual student rather than an average. This actual student is the medoid in this case. It repeatedly swaps medoids with other students and keeps any swap that reduces the total distance between students and their cluster's medoid. Since centers are actual observations within the sample, PAM is less influenced by extreme variables.
+
+K=3 was chosen for this model since it had the highest silhouette (0.32) which indicates a modest structure in the clusters. Some of the earlier attempts would lead to clusters being split and described by a single variable, such as all of one cluster being public benefits and none in the other cluster being on them. This is why certain variables were scaled and academics were added as a variable.
+
+It is important to reiterate the groups concerns of household members in college being rather ambiguous, do students count themselves? and raw GPA is being compared across schools which almost certainly includes those that use different scales.
+
+## Supporting analyses and tests
+
+Income Quartiles: As a check that does not depend on clustering, students were divided into four equally sized groups by income per household member, and award outcomes were compared across the groups.
+
+Logistic Regression: Logistic Regression estimates how each variable relates to the chance of an outcome that is either yes or no while accounting for the other variables in the model. In this case it is whether an individual recieved an award or not. Results are reported in odds ratios, with a ratio of 1 meaning no relationship, below 1 meaning lower odds of winning, and above 1 meaning higher odds of winning.
+
+*Odds are the chance of winning divided by the chance of not winning. A 26% drop in odds is not the same as a 26-point drop in the award rate.*
+
+Chi-Squared Test (Award Rates): To test whether award rates are different across clusters, a chi-square test compares the observed number of winners and non-winners in each cluster with the numbers expected if every cluster had the same award rate. The larger the gap between observed and expected counts, the larger the test statistic and the smaller the p-value. A small p-value suggests that award rates are unlikely to be equal across all clusters, but it does not say which clusters are different.
+
+Kruskal-Wallis Test (Award Amount): Scholarship dollars are skewed because most recieve \$0 and a few recieve a large amount. This makes tests based on averages misleading. The Kruskal-Wallis test instead ranks every student's total award from lowest to highest and checks whether some clusters have fundamentally higher ranks than others. It also does not assume the data follows a normal distribution. A small p-value indicates at least one other cluster differs, without specifying which one.
+
+# Results
+
+## Financial need and awards
+
+```{r}
+#| label: quartile-setup
+#| include: false
+
+quartile_data <- individual_data %>%
+  filter(complete.cases(agi, household_size, household_members_in_college)) %>%
+  mutate(
+    agi_per_person = agi / household_size,
+    need_quartile = ntile(agi_per_person, 4),
+    multiple_in_college = household_members_in_college >= 2,
+    ever_awarded = grepl("TRUE", awarded),
+    total_awarded = sapply(strsplit(amount_awarded, ";"),
+                           function(x) sum(as.numeric(trimws(x)), na.rm = TRUE))
+  )
+
+award_model <- glm(ever_awarded ~ need_quartile + multiple_in_college,
+                   data = quartile_data, family = binomial)
+```
+
+```{r}
+#| label: tbl-quartiles
+#| tbl-cap: "Award outcomes by income-per-person quartile (1 = lowest income)"
+
+quartile_data %>%
+  group_by(`Income quartile` = need_quartile) %>%
+  summarise(
+    Students = n(),
+    `Median income per person` = dollar(round(median(agi_per_person))),
+    `Award rate` = paste0(round(mean(ever_awarded) * 100, 1), "%"),
+    `Avg dollars per student` = dollar(round(mean(total_awarded)))
+  ) %>%
+  kable()
+```
+
+As seen in the table, award rates fell steadily from 24.1% to 10.6% and the average dollars per student fell from \$1,871 to \$528. The biggest drop is between quartiles 3 and 4, being represented by median incomes of \$40,772 and \$67,611, respectively. The p-value of \<0.001 from the chi-squared test for the quartiles suggests a high likelihood of differences between the quartiles.
+
+```{r}
+#| label: tbl-regression
+#| tbl-cap: "Logistic regression: odds of receiving any award"
+
+broom_like <- summary(award_model)$coefficients
+data.frame(
+  Term = c("Intercept", "Income quartile (per step up)", "2+ household members in college"),
+  `Odds ratio` = round(exp(broom_like[, "Estimate"]), 2),
+  `p-value` = signif(broom_like[, "Pr(>|z|)"], 2),
+  check.names = FALSE
+) %>%
+  kable(row.names = FALSE)
+```
+
+The regression table highlights that each step up in income is linked to about 26% lower odds of an award, and 2+ in college to about 41% higher odds. it should be noted that this is a fairly simple model, so not much is explained, and GPA or any other academics is not included.
+
+## Financial-only clusters (k-means)
+
+```{r}
+#| label: tbl-km-profiles
+#| tbl-cap: "Financial clusters: profiles"
+
+km_env$cluster_profiles %>%
+  mutate(median_agi = dollar(median_agi),
+         mean_household_size = round(mean_household_size, 1),
+         pct_public_benefits = paste0(round(pct_public_benefits, 1), "%")) %>%
+  rename(Cluster = cluster, Students = students, `Median AGI` = median_agi,
+         `Mean household size` = mean_household_size,
+         `% on public benefits` = pct_public_benefits) %>%
+  kable()
+```
+
+Cluster 1 is clearly the group of students with the lowest median AGI and is almost entirely made up of those on public benefits. The household size average sits around 4.1, almost right in the middle of the other two clusters.
+
+Cluster 2 has a median AGI of \$83,500 and has no one on public benefits. The mean household size is the smallest at around 3 and is also the second largest cluster.
+
+Cluster 3 is the largest cluster with a mean AGI significantly higher than both clusters 1 and 2. The household size is also the highest with an average of 4.7. The 0.1% on public benefits is interesting, as you would not expect anyone to be on benefits in this cluster. Perhaps a large mean household size pulled some individuals into this cluster.
+
+```{r}
+#| label: fig-km-clusters
+#| fig-cap: "Students by income, household size, and public benefits, colored by financial cluster."
+#| fig-width: 9
+#| fig-height: 5.5
+
+km_env$fig_clusters
+```
+
+This scatter plot shows the clusters based on color with public benefits being represented by circles and triangles. Household size is on the Y axis and AGI is on the X axis. The clusters are made up by cluster 2, the orange points, centered around the bottom right of the observations, cluster 3, the green points, centered around the top right, and cluster 1, the blue points, spread out to the upper left of both.
+
+```{r}
+#| label: fig-km-award-rate
+#| fig-cap: "Award rate by financial cluster."
+#| fig-width: 8
+#| fig-height: 5
+
+km_env$fig_award_rate
+```
+
+```{r}
+#| label: fig-km-award-size
+#| fig-cap: "Average scholarship dollars per winner and per student, by financial cluster."
+#| fig-width: 11
+#| fig-height: 5
+
+km_env$fig_award_size
+```
+
+Students reporting AGI of $0 or less (n = `r nrow(km_env$zero_agi_students)`) were not clustered; their award rate was`r round(mean(km_env$zero_agi_students$ever_awarded) * 100, 1)`%.
+
+There is a clear pattern visible here. Benefit recipients win most often, get the largest awards, and receive about 2.4 times the dollars per student of the higher-income cluster. No significance tests were run for this analysis.
+
+## Need and academic profiles (PAM)
+
+```{r}
+#| label: tbl-pam-profiles
+#| tbl-cap: "Need and academic profiles"
+
+pam_env$cluster_profiles %>%
+  mutate(median_agi_pp = dollar(round(median_agi_pp)),
+         across(c(mean_college_members, mean_ap), ~ round(.x, 2)),
+         pct_public_benefits = paste0(round(pct_public_benefits, 1), "%")) %>%
+  rename(Cluster = cluster, Students = students,
+         `Median income per person` = median_agi_pp,
+         `Mean members in college` = mean_college_members,
+         `Median GPA` = median_gpa, `Mean AP courses` = mean_ap,
+         `% on public benefits` = pct_public_benefits) %>%
+  kable()
+```
+
+The first cluster and the third cluster each have similar levels of median income per person, with both around \$37,000. However, cluster 3 has 2.21 mean members in college, while cluster 1 has just 0.81. Cluster 1 also has around 2 more mean AP courses. The percentage on public benefits is similar for those two clusters. Cluster stands out a bit more compared to the other two. It has a median income of around \$21,000, a median GPA of 3.30, mean AP courses of 2.53, and around 25% are on public benefits.
+
+```{r}
+#| label: tbl-pam-awards
+#| tbl-cap: "Award outcomes by need and academic profile"
+
+pam_env$cluster_awards %>%
+  transmute(
+    Cluster = cluster, Students = students, Recipients = recipients,
+    `Award rate` = paste0(round(award_rate, 1), "%"),
+    `Avg per student` = dollar(round(mean_per_student)),
+    `Avg per winner` = dollar(round(mean_per_recipient)),
+    `% of students` = paste0(round(pct_of_students, 1), "%"),
+    `% of dollars` = paste0(round(pct_of_all_dollars, 1), "%")
+  ) %>%
+  kable()
+```
+
+```{r}
+#| label: fig-pam-award-rate
+#| fig-cap: "Award rate by need and academic profile."
+#| fig-width: 8
+#| fig-height: 5
+
+pam_env$cluster_awards %>%
+  ggplot(aes(x = cluster, y = award_rate, fill = cluster)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = paste0(round(award_rate, 1), "%")), vjust = -0.5) +
+  scale_fill_manual(values = cluster_colors, guide = "none") +
+  scale_y_continuous(labels = function(x) paste0(x, "%"),
+                     expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Profile", y = "Award rate") +
+  theme_minimal(base_size = 12)
+```
+
+```{r}
+#| label: pam-tests
+#| include: false
+
+pam_chisq <- chisq.test(table(pam_env$profile_data$cluster,
+                              pam_env$profile_data$ever_awarded))
+```
+
+Chi-squared test of award rates across profiles: p = `r signif(pam_chisq$p.value, 2)`.
+
+Award rates do differ overall with a chi-squared p=.0002. The high-need, lower-academics group wins least often and receives less than its share of dollars (21.6% of dollars for 24.6% of students). Also, the two strong-academic groups do equally well, whatever their family's college situation.
+
+Winners in the lower-income profile received the largest average awards (\$7,681 vs about \$5,800-6200). One possible explanation is that need-based scholarships may give larger amounts, and these are the awards this group wins. More future work could be done to test for this.
+
+Overall, it is not the highest-need students who are served less, it is those who combine high need with weaker academics.
+
+## Comparison with the application-level analysis
+
+Both the application and individual-level work found that higher income is linked to lower award chances. The group's finding that the award rate is roughly flat up to about \$125k and then falls sharply fits my quartile result.
+
+# Discussion
+
+### Discussion
+
+#### Answering the research questions
+
+**Do awards reach applicants with the greatest financial need?** Broadly, yes. When students were divided into four groups by income per household member, award rates fell steadily from 24.1% in the lowest-income quartile to 10.6% in the highest, and average scholarship dollars per student fell from \$1,871 to \$528. The financial-only k-means clusters showed the same pattern: students receiving public benefits had the highest award rate (23.6%), the largest average awards among winners (\$8,519), and about 2.4 times the scholarship dollars per student of the higher-income cluster (\$2,010 compared with \$844). However, the support is not even across all students with financial need. When academic variables were added in the PAM analysis, the profile combining the lowest income with the weakest academic indicators had the lowest award rate of any group (14.9%).
+
+**What applicant profiles exist, and how do award outcomes differ between them?** Using financial variables alone, three profiles emerged, lower-income households receiving public benefits, smaller middle-income households, and larger higher-income households. Award rates and dollars decreased from the first to the last of these. When need and academics were considered together, two strong-academic profiles emerged, one higher-income and one with multiple household members in college, along with one lower-income, lower-academic profile. The two strong-academic profiles had similar award rates (21.1% and 24.7%), while the lower-income, lower-academic profile was awarded significantly less often than both.
+
+**How do results at the student level compare with results at the application level?** The overall pattern holds at both levels. The public-benefits profile was nearly identical whether applications or individuals were clustered, and at both levels the lower-income profile had the highest award incidence and the largest average awards among recipients. The levels differed in how applicants not receiving benefits were divided. At the application level they were separated mainly by household size, while at the individual level they were separated by both household size and income, and the relative sizes of the two groups were reversed. This suggests that students who submit many applications influence how the application-level clusters form, which is why looking at both levels is useful.
+
+#### Reconciling the two analyses
+
+At first glance, the two clustering analyses seem to disagree. The financial-only analysis shows lower-income students receiving more awards, while the need-and-academics analysis shows the lowest-income profile receiving fewer. Both results can be true at the same time. Financial need is linked to higher award rates, but academic strength appears to be linked even more strongly. Students who have both high financial need and strong academics do best, while students with high need but weaker academics are left behind.
+
+Two pieces of evidence support this explanation. First, the two strong-academic profiles in the PAM analysis had similar award rates despite their different family situations, which suggests that among academically strong students, household circumstances made little difference. Second, the lower-income profile in the PAM analysis had much weaker academic indicators than the others: a median GPA of 3.3 compared with about 4.0, and about 2.5 AP courses on average compared with roughly 7 to 9 in the other profiles. In the financial-only analysis, these students are mixed in with lower-income students who have strong academics, so the benefits cluster as a whole appears to do well. Overall, financial need appears to help applicants who are already academically competitive, rather than opening access for those who are not.
+
+#### Possible explanations
+
+The data cannot show why this pattern occurs, but several explanations are possible. Selection committees may weigh academic achievement heavily even when awarding need-based scholarships. Some scholarships may have GPA minimums that screen out applicants before financial need is considered. Academic records may also stand in for factors the data does not capture, such as differences in school resources, the quality of essays, or recommendation letters. These remain possibilities rather than findings.
+
+#### Implications for the foundation
+
+These results point to several questions GWCF may want to explore rather than specific actions to take. The foundation could check whether its need-based scholarships are reaching applicants with GPAs below about 3.5, and whether any GPA thresholds or scoring weights are unintentionally screening out high-need students. It may also be worth looking into why lower-income winners receive larger awards on average. If this reflects intentional design, such as need-based scholarships offering larger amounts, it may be a strength worth keeping.
+
+# Future work
+
+Several next steps would strengthen and extend these findings. First, analyzing each scholarship separately would show which awards function as need-based and which as merit-based, and would test whether need-based scholarships explain the larger awards received by lower-income winners. Second, adding GPA to the logistic regression would measure the effects of financial need and academic strength in the same model, directly testing the explanation proposed in this discussion. Third, accounting for the number of applications or scholarship matches each student has would rule out application volume as an explanation for differences in award rates, since our group's work shows that the number of matches strongly affects a student's chance of winning.
+
+# References {.unnumbered}
+
+Claude was used to help with the process of creating code and creating qmd layouts, such as the one this document is in. Our group made sure to spot check code and go over everything that was provided to us by Claude.
+
