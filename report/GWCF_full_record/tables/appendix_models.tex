@@ -1,0 +1,2299 @@
+\section{Model tables: eda\_\allowbreak{}01: EDA around the award model (30 tables)}
+\subsection*{\texttt{e01\_\allowbreak{}agi\_\allowbreak{}shape.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}agi\_\allowbreak{}shape.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.072\linewidth}>{\raggedleft\arraybackslash}p{0.026\linewidth}>{\raggedleft\arraybackslash}p{0.072\linewidth}>{\raggedleft\arraybackslash}p{0.072\linewidth}>{\raggedleft\arraybackslash}p{0.079\linewidth}>{\raggedleft\arraybackslash}p{0.079\linewidth}>{\raggedleft\arraybackslash}p{0.079\linewidth}>{\raggedleft\arraybackslash}p{0.079\linewidth}>{\raggedleft\arraybackslash}p{0.125\linewidth}>{\raggedleft\arraybackslash}p{0.177\linewidth}}
+\toprule
+\textbf{subset} & \textbf{n} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}40K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}80K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}140K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}200K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}300K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}500K} & \textbf{steepest\_\allowbreak{}decline\_\allowbreak{}at} & \textbf{steepest\_\allowbreak{}slope\_\allowbreak{}per\_\allowbreak{}doubling} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{subset} & \textbf{n} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}40K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}80K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}140K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}200K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}300K} & \textbf{prob\_\allowbreak{}at\_\allowbreak{}500K} & \textbf{steepest\_\allowbreak{}decline\_\allowbreak{}at} & \textbf{steepest\_\allowbreak{}slope\_\allowbreak{}per\_\allowbreak{}doubling} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+all & 1602 & 0.2613 & 0.2248 & 0.1783 & 0.1469 & 0.1146 & 0.08094 & 143,012 & -0.06203 \\
+elsewhere & 1230 & 0.2451 & 0.2024 & 0.144 & 0.1099 & 0.08715 & 0.07433 & 127,764 & -0.07714 \\
+Worcester & 372 & 0.3242 & 0.3382 & 0.303 & 0.2427 & 0.1609 & 0.07558 & 251,299 & -0.1419 \\
+1–4 matches & 299 & 0.05236 & 0.0565 & 0.06456 & 0.07274 & 0.08571 & 0.1083 & 15,000 & -0.00401 \\
+5–9 & 737 & 0.277 & 0.2618 & 0.2174 & 0.17 & 0.09907 & 0.03287 & 251,299 & -0.1248 \\
+10+ & 491 & 0.5122 & 0.4248 & 0.3324 & 0.2865 & 0.2522 & 0.2277 & 99,138 & -0.1181 \\
+\end{longtable}}
+{\footnotesize\color{gray}6 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}agi\_\allowbreak{}shape\_\allowbreak{}tests.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}agi\_\allowbreak{}shape\_\allowbreak{}tests.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.275\linewidth}>{\raggedleft\arraybackslash}p{0.058\linewidth}>{\raggedleft\arraybackslash}p{0.101\linewidth}>{\raggedleft\arraybackslash}p{0.043\linewidth}>{\raggedleft\arraybackslash}p{0.101\linewidth}>{\raggedleft\arraybackslash}p{0.043\linewidth}>{\raggedleft\arraybackslash}p{0.101\linewidth}>{\raggedright\arraybackslash}p{0.159\linewidth}}
+\toprule
+\textbf{test} & \textbf{n} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{test} & \textbf{n} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+spline x Worcester & 1602 & 3.69 & 3 & 0.297 & 2 & 0.594 & False \\
+spline x match band & 1527 & 13.25 & 6 & 0.03919 & 2 & 0.07838 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 8 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}chisq.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}chisq.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.123\linewidth}>{\raggedleft\arraybackslash}p{0.082\linewidth}>{\raggedleft\arraybackslash}p{0.095\linewidth}>{\raggedleft\arraybackslash}p{0.041\linewidth}>{\raggedleft\arraybackslash}p{0.109\linewidth}>{\raggedleft\arraybackslash}p{0.123\linewidth}>{\raggedleft\arraybackslash}p{0.041\linewidth}>{\raggedleft\arraybackslash}p{0.109\linewidth}>{\raggedright\arraybackslash}p{0.150\linewidth}}
+\toprule
+\textbf{table} & \textbf{levels} & \textbf{chi2} & \textbf{df} & \textbf{p} & \textbf{cramers\_\allowbreak{}v} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{table} & \textbf{levels} & \textbf{chi2} & \textbf{df} & \textbf{p} & \textbf{cramers\_\allowbreak{}v} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+agi & 10 & 43.29 & 9 & 1.91e-06 & 0.1644 & 6 & 1.14e-05 & True \\
+matches & 8 & 142.3 & 7 & 1.67e-27 & 0.298 & 6 & 1.00e-26 & True \\
+worcester & 2 & 34.32 & 1 & 4.68e-09 & 0.1464 & 6 & 2.81e-08 & True \\
+gender & 2 & 1.235 & 1 & 0.2664 & 0.02777 & 6 & 1 & False \\
+year & 2 & 0.08777 & 1 & 0.767 & 0.007402 & 6 & 1 & False \\
+status & 2 & 6.777 & 1 & 0.009235 & 0.06504 & 6 & 0.05541 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}6 rows $\times$ 9 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}influence\_\allowbreak{}refits.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}influence\_\allowbreak{}refits.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.538\linewidth}>{\raggedleft\arraybackslash}p{0.057\linewidth}>{\raggedleft\arraybackslash}p{0.085\linewidth}>{\raggedleft\arraybackslash}p{0.142\linewidth}>{\raggedleft\arraybackslash}p{0.099\linewidth}}
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}agi} & \textbf{OR\_\allowbreak{}matches} & \textbf{OR\_\allowbreak{}worc} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}agi} & \textbf{OR\_\allowbreak{}matches} & \textbf{OR\_\allowbreak{}worc} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+all students & 1602 & 0.8055 & 1.209 & 0.6773 \\
+drop Cook's D \textgreater{} 4/\allowbreak{}n (not valid,\allowbreak{} see comment) & 1521 & 0.6925 & 1.403 & 0.2481 \\
+drop top 1\% AGI (\textgreater{} \$694K) & 1585 & 0.8131 & 1.209 & 0.6849 \\
+drop AGI \textgreater{} \$500K (high\_\allowbreak{}kept flag) & 1556 & 0.8097 & 1.21 & 0.6825 \\
+drop AGI \textless{} \$10K (low\_\allowbreak{}kept flag) & 1576 & 0.7391 & 1.208 & 0.6242 \\
+drop matches \textgreater{} 15 & 1522 & 0.8166 & 1.228 & 0.6332 \\
+\end{longtable}}
+{\footnotesize\color{gray}6 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}influence\_\allowbreak{}summary.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}influence\_\allowbreak{}summary.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.755\linewidth}>{\raggedleft\arraybackslash}p{0.201\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+n & 1602 \\
+mean leverage (k/\allowbreak{}n) & 0.003745 \\
+max leverage & 0.0269 \\
+students with leverage \textgreater{} 3k/\allowbreak{}n & 30 \\
+max Cook's D & 0.01207 \\
+students with Cook's D \textgreater{} 4/\allowbreak{}n & 81 \\
+largest |\allowbreak{}dfbeta|\allowbreak{} for l2agi & 0.17 \\
+largest |\allowbreak{}dfbeta|\allowbreak{} for n\_\allowbreak{}matched & 0.2113 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}influence\_\allowbreak{}top15.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}influence\_\allowbreak{}top15.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.086\linewidth}>{\raggedleft\arraybackslash}p{0.086\linewidth}>{\raggedright\arraybackslash}p{0.086\linewidth}>{\raggedright\arraybackslash}p{0.057\linewidth}>{\raggedleft\arraybackslash}p{0.029\linewidth}>{\raggedleft\arraybackslash}p{0.066\linewidth}>{\raggedleft\arraybackslash}p{0.076\linewidth}>{\raggedleft\arraybackslash}p{0.076\linewidth}>{\raggedleft\arraybackslash}p{0.095\linewidth}>{\raggedleft\arraybackslash}p{0.104\linewidth}}
+\toprule
+\textbf{} & \textbf{year} & \textbf{agi} & \textbf{n\_\allowbreak{}matched} & \textbf{worc\_\allowbreak{}lab} & \textbf{gender} & \textbf{y} & \textbf{p} & \textbf{hat} & \textbf{cooks} & \textbf{dfb\_\allowbreak{}agi} & \textbf{dfb\_\allowbreak{}matches} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{year} & \textbf{agi} & \textbf{n\_\allowbreak{}matched} & \textbf{worc\_\allowbreak{}lab} & \textbf{gender} & \textbf{y} & \textbf{p} & \textbf{hat} & \textbf{cooks} & \textbf{dfb\_\allowbreak{}agi} & \textbf{dfb\_\allowbreak{}matches} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+3008 & 2025 & 272,233 & 3 & Worcester & Woman & 1 & 0.04497 & 0.003387 & 0.01207 & 0.1256 & -0.2113 \\
+2477 & 2025 & 34,033 & 2 & Worcester & Woman & 1 & 0.06934 & 0.004525 & 0.01021 & -0.01487 & -0.2046 \\
+2976 & 2025 & 300,000 & 23 & elsewhere & Woman & 0 & 0.7506 & 0.01701 & 0.00883 & -0.02013 & -0.2073 \\
+3818 & 2026 & 150,000 & 4 & Worcester & Woman & 1 & 0.07187 & 0.003781 & 0.008199 & 0.0779 & -0.1681 \\
+3122 & 2026 & 161,000 & 4 & Worcester & Man & 1 & 0.07706 & 0.004 & 0.00805 & 0.07436 & -0.148 \\
+3228 & 2026 & 25,000 & 3 & Worcester & Woman & 1 & 0.1007 & 0.005289 & 0.007953 & -0.03858 & -0.1642 \\
+2456 & 2025 & 588,408 & 1 & elsewhere & Man & 1 & 0.03958 & 0.001869 & 0.007587 & 0.1212 & -0.1335 \\
+3746 & 2026 & 35,030 & 4 & Worcester & Man & 1 & 0.1185 & 0.005293 & 0.006635 & -0.0262 & -0.1279 \\
+3579 & 2026 & 54,226 & 5 & Worcester & Man & 1 & 0.1242 & 0.004833 & 0.005737 & -0.0007135 & -0.1139 \\
+3535 & 2026 & 30,000 & 5 & Worcester & Man & 1 & 0.1457 & 0.005766 & 0.005701 & -0.03732 & -0.1061 \\
+3108 & 2025 & 1956 & 10 & elsewhere & Woman & 0 & 0.5507 & 0.0258 & 0.005554 & 0.17 & -0.04031 \\
+2697 & 2025 & 200,000 & 8 & Worcester & Woman & 1 & 0.1182 & 0.004261 & 0.005345 & 0.08444 & -0.1071 \\
+3396 & 2026 & 390,819 & 2 & elsewhere & Woman & 1 & 0.05482 & 0.001787 & 0.005155 & 0.0951 & -0.1154 \\
+3341 & 2026 & 241,000 & 1 & elsewhere & Woman & 1 & 0.05283 & 0.001682 & 0.005042 & 0.06484 & -0.1293 \\
+3185 & 2026 & 1,100,000 & 10 & elsewhere & Man & 1 & 0.1746 & 0.006099 & 0.004865 & 0.1203 & 0.03614 \\
+\end{longtable}}
+{\footnotesize\color{gray}15 rows $\times$ 12 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}obs\_\allowbreak{}vs\_\allowbreak{}pred\_\allowbreak{}agi\_\allowbreak{}matches.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}obs\_\allowbreak{}vs\_\allowbreak{}pred\_\allowbreak{}agi\_\allowbreak{}matches.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.192\linewidth}>{\raggedright\arraybackslash}p{0.210\linewidth}>{\raggedleft\arraybackslash}p{0.052\linewidth}>{\raggedleft\arraybackslash}p{0.140\linewidth}>{\raggedleft\arraybackslash}p{0.157\linewidth}>{\raggedleft\arraybackslash}p{0.157\linewidth}}
+\toprule
+\textbf{mband} & \textbf{agi\_\allowbreak{}bin} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{gap} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{mband} & \textbf{agi\_\allowbreak{}bin} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{gap} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1–4 matches & \textless{}37.5K & 40 & 0.125 & 0.1428 & -0.01781 \\
+1–4 matches & 37.5–62.5K & 33 & 0.0303 & 0.1055 & -0.07516 \\
+1–4 matches & 62.5–87.5K & 33 & 0.0303 & 0.09196 & -0.06165 \\
+1–4 matches & 87.5–112.5K & 27 & 0.03704 & 0.08983 & -0.0528 \\
+1–4 matches & 112.5–137.5K & 23 & 0.04348 & 0.08484 & -0.04136 \\
+1–4 matches & 137.5–162.5K & 28 & 0.1429 & 0.08304 & 0.05982 \\
+1–4 matches & 162.5–187.5K & 28 & 0.07143 & 0.08288 & -0.01145 \\
+1–4 matches & 187.5–237.5K & 35 & 0.05714 & 0.07488 & -0.01773 \\
+1–4 matches & 237.5–312.5K & 28 & 0.1429 & 0.07043 & 0.07243 \\
+1–4 matches & 312.5K+ & 24 & 0.08333 & 0.06304 & 0.02029 \\
+5–9 & \textless{}37.5K & 46 & 0.2174 & 0.2728 & -0.05541 \\
+5–9 & 37.5–62.5K & 71 & 0.1972 & 0.2066 & -0.009394 \\
+5–9 & 62.5–87.5K & 62 & 0.3226 & 0.1892 & 0.1334 \\
+5–9 & 87.5–112.5K & 62 & 0.2419 & 0.1825 & 0.05948 \\
+5–9 & 112.5–137.5K & 69 & 0.2174 & 0.1736 & 0.04376 \\
+5–9 & 137.5–162.5K & 83 & 0.1687 & 0.1675 & 0.001177 \\
+5–9 & 162.5–187.5K & 77 & 0.2208 & 0.1551 & 0.06568 \\
+5–9 & 187.5–237.5K & 99 & 0.1313 & 0.1529 & -0.0216 \\
+5–9 & 237.5–312.5K & 81 & 0.1481 & 0.1442 & 0.00391 \\
+5–9 & 312.5K+ & 87 & 0.04598 & 0.1239 & -0.07797 \\
+10+ & \textless{}37.5K & 71 & 0.4648 & 0.4676 & -0.002802 \\
+10+ & 37.5–62.5K & 55 & 0.4364 & 0.4277 & 0.008648 \\
+10+ & 62.5–87.5K & 51 & 0.4706 & 0.3714 & 0.09919 \\
+10+ & 87.5–112.5K & 54 & 0.3704 & 0.3691 & 0.001262 \\
+10+ & 112.5–137.5K & 48 & 0.5 & 0.3372 & 0.1628 \\
+10+ & 137.5–162.5K & 52 & 0.3269 & 0.336 & -0.009063 \\
+10+ & 162.5–187.5K & 46 & 0.2609 & 0.3098 & -0.04896 \\
+10+ & 187.5–237.5K & 51 & 0.1569 & 0.2999 & -0.1431 \\
+10+ & 237.5–312.5K & 35 & 0.2 & 0.2964 & -0.09641 \\
+10+ & 312.5K+ & 28 & 0.25 & 0.2327 & 0.01734 \\
+\end{longtable}}
+{\footnotesize\color{gray}30 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}predictor\_\allowbreak{}relations.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}predictor\_\allowbreak{}relations.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.709\linewidth}>{\raggedleft\arraybackslash}p{0.247\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI median,\allowbreak{} Worcester & 73,478 \\
+AGI median,\allowbreak{} elsewhere & 154,957 \\
+matches mean,\allowbreak{} Worcester & 11.54 \\
+matches mean,\allowbreak{} elsewhere & 6.501 \\
+matches mean,\allowbreak{} woman & 8.079 \\
+matches mean,\allowbreak{} man & 6.959 \\
+Spearman AGI vs matches & -0.07728 \\
+\end{longtable}}
+{\footnotesize\color{gray}7 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}agi.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}agi.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.253\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.148\linewidth}>{\raggedleft\arraybackslash}p{0.148\linewidth}>{\raggedleft\arraybackslash}p{0.148\linewidth}>{\raggedleft\arraybackslash}p{0.148\linewidth}}
+\toprule
+\textbf{agi\_\allowbreak{}bin} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{agi\_\allowbreak{}bin} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textless{}37.5K & 164 & 48 & 0.2927 & 0.2284 & 0.3664 \\
+37.5–62.5K & 169 & 39 & 0.2308 & 0.1737 & 0.2999 \\
+62.5–87.5K & 153 & 45 & 0.2941 & 0.2277 & 0.3706 \\
+87.5–112.5K & 153 & 36 & 0.2353 & 0.1751 & 0.3085 \\
+112.5–137.5K & 147 & 40 & 0.2721 & 0.2067 & 0.3492 \\
+137.5–162.5K & 169 & 35 & 0.2071 & 0.1528 & 0.2744 \\
+162.5–187.5K & 159 & 31 & 0.195 & 0.1409 & 0.2634 \\
+187.5–237.5K & 191 & 23 & 0.1204 & 0.0816 & 0.1742 \\
+237.5–312.5K & 152 & 23 & 0.1513 & 0.103 & 0.2168 \\
+312.5K+ & 145 & 13 & 0.08966 & 0.05314 & 0.1473 \\
+\end{longtable}}
+{\footnotesize\color{gray}10 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}gender.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}gender.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.151\linewidth}>{\raggedleft\arraybackslash}p{0.101\linewidth}>{\raggedleft\arraybackslash}p{0.177\linewidth}>{\raggedleft\arraybackslash}p{0.151\linewidth}>{\raggedleft\arraybackslash}p{0.151\linewidth}>{\raggedleft\arraybackslash}p{0.177\linewidth}}
+\toprule
+\textbf{gender} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{gender} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Man & 583 & 112 & 0.1921 & 0.1622 & 0.2261 \\
+Woman & 1019 & 221 & 0.2169 & 0.1927 & 0.2432 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}matches.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}matches.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.204\linewidth}>{\raggedleft\arraybackslash}p{0.068\linewidth}>{\raggedleft\arraybackslash}p{0.159\linewidth}>{\raggedleft\arraybackslash}p{0.159\linewidth}>{\raggedleft\arraybackslash}p{0.159\linewidth}>{\raggedleft\arraybackslash}p{0.159\linewidth}}
+\toprule
+\textbf{match\_\allowbreak{}bin} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{match\_\allowbreak{}bin} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 75 & 0 & 0 & 0 & 0.04873 \\
+1–2 & 97 & 8 & 0.08247 & 0.04238 & 0.1544 \\
+3–4 & 202 & 15 & 0.07426 & 0.04551 & 0.1189 \\
+5–6 & 311 & 45 & 0.1447 & 0.1099 & 0.1881 \\
+7–8 & 290 & 53 & 0.1828 & 0.1425 & 0.2313 \\
+9–10 & 248 & 73 & 0.2944 & 0.2411 & 0.3539 \\
+11–13 & 211 & 63 & 0.2986 & 0.2409 & 0.3635 \\
+14+ & 168 & 76 & 0.4524 & 0.379 & 0.5279 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}status.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}status.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.210\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.163\linewidth}>{\raggedleft\arraybackslash}p{0.140\linewidth}>{\raggedleft\arraybackslash}p{0.140\linewidth}>{\raggedleft\arraybackslash}p{0.163\linewidth}}
+\toprule
+\textbf{status} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{status} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+HS senior & 1460 & 316 & 0.2164 & 0.1961 & 0.2383 \\
+college & 142 & 17 & 0.1197 & 0.0761 & 0.1834 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}worcester.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}worcester.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.210\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.163\linewidth}>{\raggedleft\arraybackslash}p{0.140\linewidth}>{\raggedleft\arraybackslash}p{0.140\linewidth}>{\raggedleft\arraybackslash}p{0.163\linewidth}}
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Worcester & 372 & 118 & 0.3172 & 0.272 & 0.3662 \\
+elsewhere & 1230 & 215 & 0.1748 & 0.1546 & 0.197 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}year.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}year.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.110\linewidth}>{\raggedleft\arraybackslash}p{0.083\linewidth}>{\raggedleft\arraybackslash}p{0.193\linewidth}>{\raggedleft\arraybackslash}p{0.165\linewidth}>{\raggedleft\arraybackslash}p{0.165\linewidth}>{\raggedleft\arraybackslash}p{0.193\linewidth}}
+\toprule
+\textbf{year} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{year} & \textbf{n} & \textbf{awarded} & \textbf{rate} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+2025 & 775 & 164 & 0.2116 & 0.1843 & 0.2418 \\
+2026 & 827 & 169 & 0.2044 & 0.1783 & 0.2332 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}agi\_\allowbreak{}flag.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}agi\_\allowbreak{}flag.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedleft\arraybackslash}p{0.046\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.105\linewidth}>{\raggedleft\arraybackslash}p{0.116\linewidth}>{\raggedleft\arraybackslash}p{0.081\linewidth}>{\raggedleft\arraybackslash}p{0.081\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.070\linewidth}>{\raggedright\arraybackslash}p{0.128\linewidth}}
+\toprule
+\textbf{agi\_\allowbreak{}flag} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{agi\_\allowbreak{}flag} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+low\_\allowbreak{}kept & 26 & 0.2308 & 0.4153 & -0.1845 & -2.033 & 0.04206 & 3 & 0.1262 & False \\
+high\_\allowbreak{}kept & 46 & 0.1087 & 0.1199 & -0.01116 & -0.2397 & 0.8106 & 3 & 1 & False \\
+ok & 1530 & 0.2105 & 0.207 & 0.003471 & 0.3532 & 0.7239 & 3 & 1 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}3 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}fund.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}fund.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.356\linewidth}>{\raggedleft\arraybackslash}p{0.084\linewidth}>{\raggedleft\arraybackslash}p{0.103\linewidth}>{\raggedleft\arraybackslash}p{0.159\linewidth}>{\raggedleft\arraybackslash}p{0.122\linewidth}>{\raggedleft\arraybackslash}p{0.084\linewidth}}
+\toprule
+\textbf{fund} & \textbf{n\_\allowbreak{}matched} & \textbf{awards\_\allowbreak{}here} & \textbf{student\_\allowbreak{}any\_\allowbreak{}award} & \textbf{predicted\_\allowbreak{}any} & \textbf{gap} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{fund} & \textbf{n\_\allowbreak{}matched} & \textbf{awards\_\allowbreak{}here} & \textbf{student\_\allowbreak{}any\_\allowbreak{}award} & \textbf{predicted\_\allowbreak{}any} & \textbf{gap} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Reginald Washburn Scholarship & 35 & 0 & 0.2571 & 0.4551 & -0.198 \\
+Chris and Helena Liazos Scholarship for South High Students & 23 & 1 & 0.3478 & 0.494 & -0.1462 \\
+Joyce Minnie Thompson Memorial Scholarship & 34 & 1 & 0.08824 & 0.2171 & -0.1289 \\
+Great Futures Start Here Fund of the Boys \& Girls Club of Worcester Scholarship & 32 & 2 & 0.3438 & 0.4688 & -0.125 \\
+Ben P. Masterman Scholarship & 32 & 2 & 0.3438 & 0.4688 & -0.125 \\
+Norma and Saul F. Feingold Scholarship & 23 & 0 & 0.2609 & 0.3679 & -0.1071 \\
+Deborah A. Kaufman Scholarship & 21 & 1 & 0.3333 & 0.4288 & -0.09543 \\
+Anthony E. Mickunas Memorial Scholarship & 117 & 2 & 0.3248 & 0.409 & -0.0842 \\
+Marilyn M. and Russell J. Fox Scholarship & 69 & 0 & 0.2174 & 0.3001 & -0.08273 \\
+Worcester Latino Coalition Scholarship & 45 & 2 & 0.2444 & 0.3203 & -0.07588 \\
+Paul J. Westberg Memorial Scholarship & 22 & 2 & 0.3182 & 0.3897 & -0.07156 \\
+Webster Square Business Association Scholarship & 38 & 2 & 0.4211 & 0.4906 & -0.06959 \\
+Auburn Woman's Club Scholarship & 27 & 1 & 0.2222 & 0.2881 & -0.06592 \\
+Robert P. Currie Scholarship & 247 & 2 & 0.1781 & 0.2423 & -0.06416 \\
+Jeffrey S. Edinberg Memorial Scholarship & 48 & 2 & 0.2708 & 0.3337 & -0.06288 \\
+Lawrence M. and Augusta L. Keeler Scholarship & 31 & 2 & 0.1613 & 0.2237 & -0.06245 \\
+Bruce S. Bennett Fund for Community Journalism Scholarship & 38 & 2 & 0.1579 & 0.2194 & -0.06148 \\
+Claudia Simonian Scholarship & 36 & 4 & 0.1944 & 0.253 & -0.05855 \\
+Walker Family Scholarship & 24 & 3 & 0.125 & 0.1832 & -0.05817 \\
+Erin Coonan Schmidt Scholarship for Health \& Wellness & 25 & 2 & 0.4 & 0.453 & -0.05304 \\
+Fairlawn Foundation Scholarship & 109 & 2 & 0.2294 & 0.2811 & -0.05172 \\
+William J. Short Scholarship & 176 & 4 & 0.2443 & 0.2939 & -0.04962 \\
+Judge and Mrs. William Garbose Scholarship & 52 & 0 & 0.2115 & 0.2609 & -0.04939 \\
+Daniel Ha Memorial Scholarship & 49 & 2 & 0.4286 & 0.4775 & -0.04891 \\
+Robert Thomson Scholarship & 324 & 2 & 0.1914 & 0.2373 & -0.04594 \\
+Mark W. Tripp Scholarship & 153 & 1 & 0.2876 & 0.3304 & -0.04282 \\
+Hedin Family Memorial Scholarship & 37 & 2 & 0.2162 & 0.2564 & -0.04019 \\
+Catherine Burgholzer Memorial Scholarship & 142 & 2 & 0.3099 & 0.3496 & -0.03974 \\
+Francine "Doc" Smith Memorial Scholarship & 147 & 1 & 0.3061 & 0.3452 & -0.03907 \\
+Marty Hastings Memorial Scholarship & 34 & 1 & 0.3824 & 0.421 & -0.03869 \\
+Patrica A. and Robert M. Bourke Memorial Scholarship & 46 & 4 & 0.2174 & 0.2554 & -0.038 \\
+Daniel Stephen Lussier Athletic Scholarship & 66 & 2 & 0.2121 & 0.2498 & -0.0377 \\
+Herbert D. Sherwin Memorial Scholarship & 277 & 0 & 0.2274 & 0.2635 & -0.03605 \\
+Sarah Daniels Pettit and William O. Pettit Scholarship & 227 & 5 & 0.3744 & 0.4089 & -0.03444 \\
+Mary and John Buckley Memorial Education Scholarship & 46 & 2 & 0.3261 & 0.3579 & -0.03177 \\
+Ida and Murray Rotman Scholarship & 276 & 2 & 0.1993 & 0.2295 & -0.03027 \\
+Harold R. Jensen Memorial Scholarship & 585 & 16 & 0.2615 & 0.2892 & -0.0277 \\
+Worcester Woman's Club Scholarship & 209 & 2 & 0.3876 & 0.4108 & -0.02328 \\
+Edward Carien Scholarship & 55 & 2 & 0.3455 & 0.3676 & -0.02211 \\
+Doris Salzer Memorial Scholarship & 78 & 2 & 0.2308 & 0.252 & -0.02123 \\
+Lieutenant James F. "Jay" Lyons,\allowbreak{} III Memorial Scholarship & 30 & 2 & 0.3667 & 0.3871 & -0.0204 \\
+Arthur J. Remillard Jr. Scholarship & 99 & 2 & 0.3838 & 0.4006 & -0.01671 \\
+Becker Scholarship & 59 & 8 & 0.322 & 0.3367 & -0.01469 \\
+Ken and Pat Jones Scholarship & 424 & 4 & 0.2075 & 0.2198 & -0.01221 \\
+Friends of Rutland Heights Hospital Scholarship & 208 & 2 & 0.2933 & 0.3026 & -0.009316 \\
+Mary T. Cocaine Scholarship & 409 & 10 & 0.3081 & 0.3163 & -0.008276 \\
+John and Fran Duke Scholarship & 359 & 2 & 0.3398 & 0.348 & -0.00821 \\
+Maureen Henrickson Memorial Scholarship & 51 & 2 & 0.2353 & 0.2385 & -0.0032 \\
+GWCF General Scholarship & 1483 & 3 & 0.2198 & 0.2196 & 0.000204 \\
+Joseph F. and Claire L. Halvey Scholarship & 641 & 1 & 0.2371 & 0.2362 & 0.0009483 \\
+Frances F. Mansfield Scholarship & 1290 & 2 & 0.2357 & 0.2347 & 0.001007 \\
+Worcester Area Women in Development Community Service Award & 347 & 2 & 0.2767 & 0.2749 & 0.001724 \\
+Mary Ann Binkoski Scholarship & 88 & 2 & 0.2386 & 0.2342 & 0.004478 \\
+Jenica Lynn Junnila Memorial Scholarship & 48 & 1 & 0.25 & 0.2429 & 0.007076 \\
+Dennis Elroy Barry Memorial Scholarship & 111 & 2 & 0.2703 & 0.2631 & 0.007189 \\
+Sumner B. Tilton Memorial Scholarship & 445 & 12 & 0.3281 & 0.3203 & 0.007795 \\
+Margaret G. Wolcott Scholarship & 49 & 6 & 0.2245 & 0.2151 & 0.009409 \\
+Richard and Jeanne Ahlquist Scholarship & 40 & 2 & 0.225 & 0.2148 & 0.01016 \\
+Stephen G. and Jacqueline A. Economos Scholar Athlete Scholarship & 41 & 2 & 0.2439 & 0.2292 & 0.01465 \\
+Tatum J. Davenport Memorial Scholarship & 70 & 1 & 0.2714 & 0.2523 & 0.01917 \\
+Charles \& Louise Hugo Community Service Award & 43 & 2 & 0.3023 & 0.2794 & 0.0229 \\
+Carrick Foundation Scholarship & 43 & 2 & 0.2326 & 0.2061 & 0.02641 \\
+Emil Haddad Jazz Scholarship & 42 & 1 & 0.2619 & 0.2319 & 0.03003 \\
+Class of Tomorrow Scholarship & 309 & 0 & 0.2848 & 0.2542 & 0.03055 \\
+Richard and Carol Dymek Scholarship & 29 & 1 & 0.3448 & 0.3116 & 0.03318 \\
+Love Your Neighbor Award & 177 & 4 & 0.4124 & 0.3743 & 0.03815 \\
+Cynthia and Harrison Taylor Scholarship & 119 & 2 & 0.1345 & 0.0911 & 0.04335 \\
+Laurie C. Tinsley Scholarship & 63 & 2 & 0.381 & 0.3374 & 0.04353 \\
+Leonide J. Lemire VFW Post 6055 Scholarship & 32 & 4 & 0.25 & 0.2038 & 0.04618 \\
+Magee Family Education Scholarship & 22 & 2 & 0.4545 & 0.3983 & 0.05628 \\
+Vaughn Kaprelian Memorial Scholarship & 23 & 4 & 0.2174 & 0.1499 & 0.06753 \\
+Lieutenant Colonel Irving A. and Colonel Marie C. Lepore Scholarship & 25 & 2 & 0.28 & 0.2119 & 0.06806 \\
+Worcester Swedish Charitable Association Scholarship & 80 & 4 & 0.3625 & 0.2881 & 0.07438 \\
+Swedish National Federation Scholarship & 80 & 2 & 0.3625 & 0.2881 & 0.07438 \\
+Paul M. Gervais Memorial Music Scholarship & 53 & 2 & 0.434 & 0.3567 & 0.07729 \\
+Wallace D. and Dorothy M. Andrews Scholarship & 48 & 8 & 0.4167 & 0.3382 & 0.07842 \\
+Bradford J. Kemp Scholarship & 32 & 2 & 0.3438 & 0.2528 & 0.09093 \\
+Santo J. and Ellen M. DiDonato Memorial Scholarship & 55 & 4 & 0.3455 & 0.2264 & 0.1191 \\
+John N. Engelsted Scholarship & 22 & 1 & 0.3636 & 0.2371 & 0.1265 \\
+Grynsel Educational Scholarship & 24 & 2 & 0.3333 & 0.2057 & 0.1276 \\
+Summers Family Education Scholarship & 24 & 2 & 0.3333 & 0.2057 & 0.1276 \\
+Finnish American Social Club Scholarship & 26 & 2 & 0.3846 & 0.2489 & 0.1357 \\
+Leicester Savings Bank Scholarship & 20 & 2 & 0.6 & 0.3243 & 0.2757 \\
+December 3rd Scholarship & 22 & 9 & 0.5455 & 0.2597 & 0.2857 \\
+Arno and Roberta E. Wagner Scholarship & 20 & 8 & 0.5 & 0.1784 & 0.3216 \\
+\end{longtable}}
+{\footnotesize\color{gray}85 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}gender.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}gender.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.076\linewidth}>{\raggedleft\arraybackslash}p{0.051\linewidth}>{\raggedleft\arraybackslash}p{0.101\linewidth}>{\raggedleft\arraybackslash}p{0.114\linewidth}>{\raggedleft\arraybackslash}p{0.126\linewidth}>{\raggedleft\arraybackslash}p{0.114\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedright\arraybackslash}p{0.139\linewidth}}
+\toprule
+\textbf{gender} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{gender} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Man & 583 & 0.1921 & 0.1921 & -3.05e-17 & -1.95e-15 & 1 & 2 & 1 & False \\
+Woman & 1019 & 0.2169 & 0.2169 & -5.18e-17 & -4.26e-15 & 1 & 2 & 1 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}match\_\allowbreak{}bin.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}match\_\allowbreak{}bin.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.105\linewidth}>{\raggedleft\arraybackslash}p{0.116\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.081\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.070\linewidth}>{\raggedright\arraybackslash}p{0.128\linewidth}}
+\toprule
+\textbf{match\_\allowbreak{}bin} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{match\_\allowbreak{}bin} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 75 & 0 & 0.05693 & -0.05693 & -2.135 & 0.03276 & 8 & 0.2621 & False \\
+3–4 & 202 & 0.07426 & 0.1005 & -0.02623 & -1.246 & 0.2129 & 8 & 1 & False \\
+11–13 & 211 & 0.2986 & 0.3192 & -0.0206 & -0.6493 & 0.5162 & 8 & 1 & False \\
+14+ & 168 & 0.4524 & 0.4735 & -0.02116 & -0.5627 & 0.5736 & 8 & 1 & False \\
+7–8 & 290 & 0.1828 & 0.1842 & -0.001469 & -0.06497 & 0.9482 & 8 & 1 & False \\
+1–2 & 97 & 0.08247 & 0.07276 & 0.009714 & 0.3708 & 0.7108 & 8 & 1 & False \\
+5–6 & 311 & 0.1447 & 0.1345 & 0.01019 & 0.5297 & 0.5963 & 8 & 1 & False \\
+9–10 & 248 & 0.2944 & 0.2388 & 0.05557 & 2.073 & 0.03817 & 8 & 0.3053 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}school.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}school.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.314\linewidth}>{\raggedleft\arraybackslash}p{0.025\linewidth}>{\raggedleft\arraybackslash}p{0.066\linewidth}>{\raggedleft\arraybackslash}p{0.074\linewidth}>{\raggedleft\arraybackslash}p{0.083\linewidth}>{\raggedleft\arraybackslash}p{0.066\linewidth}>{\raggedleft\arraybackslash}p{0.058\linewidth}>{\raggedleft\arraybackslash}p{0.025\linewidth}>{\raggedleft\arraybackslash}p{0.058\linewidth}>{\raggedright\arraybackslash}p{0.091\linewidth}}
+\toprule
+\textbf{high\_\allowbreak{}school} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{high\_\allowbreak{}school} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Worcester Technical High School & 60 & 0.1667 & 0.2749 & -0.1082 & -1.984 & 0.04724 & 28 & 1 & False \\
+Nashoba Regional High School & 21 & 0 & 0.1401 & -0.1401 & -1.93 & 0.05356 & 28 & 1 & False \\
+Algonquin Regional High School & 86 & 0.05814 & 0.1233 & -0.06513 & -1.853 & 0.06387 & 28 & 1 & False \\
+Montachusett Regional Vocational Technical High School & 27 & 0.03704 & 0.1555 & -0.1185 & -1.736 & 0.08261 & 28 & 1 & False \\
+Leominster High School & 54 & 0.09259 & 0.1668 & -0.07421 & -1.497 & 0.1344 & 28 & 1 & False \\
+St. John's High School & 34 & 0.08824 & 0.1642 & -0.07596 & -1.224 & 0.2209 & 28 & 1 & False \\
+Oakmont Regional High School & 35 & 0.08571 & 0.1516 & -0.06585 & -1.11 & 0.2669 & 28 & 1 & False \\
+Northbridge High School & 20 & 0.15 & 0.2437 & -0.09367 & -0.9897 & 0.3223 & 28 & 1 & False \\
+North High School & 48 & 0.25 & 0.3111 & -0.06106 & -0.9644 & 0.3348 & 28 & 1 & False \\
+Narraganset Regional High School & 24 & 0.125 & 0.1832 & -0.05817 & -0.751 & 0.4527 & 28 & 1 & False \\
+Whitinsville Christian School & 20 & 0.15 & 0.1695 & -0.0195 & -0.2407 & 0.8098 & 28 & 1 & False \\
+Bay Path Regional Vocational Technical High School & 43 & 0.1628 & 0.1741 & -0.01131 & -0.1992 & 0.8421 & 28 & 1 & False \\
+Doherty Memorial High School & 61 & 0.3279 & 0.3385 & -0.01059 & -0.1833 & 0.8545 & 28 & 1 & False \\
+South High Community School & 63 & 0.3968 & 0.4044 & -0.007532 & -0.1317 & 0.8952 & 28 & 1 & False \\
+Sutton Memorial Jr/\allowbreak{}Sr High School & 52 & 0.2308 & 0.2355 & -0.004762 & -0.08329 & 0.9336 & 28 & 1 & False \\
+Auburn High School & 50 & 0.24 & 0.243 & -0.002972 & -0.05017 & 0.96 & 28 & 1 & False \\
+Wachusett Regional High School & 65 & 0.2462 & 0.2421 & 0.004089 & 0.07988 & 0.9363 & 28 & 1 & False \\
+Shrewsbury High School & 53 & 0.2075 & 0.2003 & 0.007216 & 0.1348 & 0.8928 & 28 & 1 & False \\
+Westborough High School & 45 & 0.1556 & 0.1434 & 0.01217 & 0.2356 & 0.8138 & 28 & 1 & False \\
+Grafton Memorial High School & 37 & 0.2162 & 0.1979 & 0.01831 & 0.2855 & 0.7753 & 28 & 1 & False \\
+Other & 34 & 0.1176 & 0.09733 & 0.02032 & 0.407 & 0.684 & 28 & 1 & False \\
+Burncoat High School & 48 & 0.3958 & 0.3665 & 0.02929 & 0.4525 & 0.6509 & 28 & 1 & False \\
+St. Paul Diocesan Junior-Senior High School & 20 & 0.25 & 0.1999 & 0.05006 & 0.5735 & 0.5663 & 28 & 1 & False \\
+Nipmuc Regional Middle/\allowbreak{}High School & 27 & 0.2222 & 0.1542 & 0.06805 & 0.9989 & 0.3178 & 28 & 1 & False \\
+Blackstone Valley Regional Vocational Technical High School & 29 & 0.2414 & 0.1733 & 0.06804 & 0.9999 & 0.3174 & 28 & 1 & False \\
+Shepherd Hill Regional High School & 51 & 0.3137 & 0.2008 & 0.1129 & 2.078 & 0.03773 & 28 & 1 & False \\
+Oxford High School & 20 & 0.35 & 0.1664 & 0.1836 & 2.234 & 0.02551 & 28 & 0.7142 & False \\
+Leicester High School & 29 & 0.4828 & 0.2528 & 0.2299 & 2.931 & 0.00338 & 28 & 0.09465 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}28 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}status.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}status.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.106\linewidth}>{\raggedleft\arraybackslash}p{0.047\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.106\linewidth}>{\raggedleft\arraybackslash}p{0.118\linewidth}>{\raggedleft\arraybackslash}p{0.082\linewidth}>{\raggedleft\arraybackslash}p{0.071\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.071\linewidth}>{\raggedright\arraybackslash}p{0.130\linewidth}}
+\toprule
+\textbf{status} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{status} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+HS senior & 1460 & 0.2164 & 0.2196 & -0.003185 & -0.3099 & 0.7566 & 2 & 1 & False \\
+college & 142 & 0.1197 & 0.08697 & 0.03274 & 1.391 & 0.1641 & 2 & 0.3282 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}town.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}town.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.126\linewidth}>{\raggedleft\arraybackslash}p{0.031\linewidth}>{\raggedleft\arraybackslash}p{0.084\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.105\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.031\linewidth}>{\raggedleft\arraybackslash}p{0.084\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}}
+\toprule
+\textbf{town} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{town} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Northborough & 53 & 0.0566 & 0.1217 & -0.0651 & -1.463 & 0.1434 & 20 & 1 & False \\
+Southborough & 41 & 0.04878 & 0.1176 & -0.06881 & -1.379 & 0.168 & 20 & 1 & False \\
+Fitchburg & 27 & 0.07407 & 0.1611 & -0.08698 & -1.243 & 0.214 & 20 & 1 & False \\
+Leominster & 57 & 0.1053 & 0.16 & -0.05474 & -1.15 & 0.25 & 20 & 1 & False \\
+Milford & 22 & 0.09091 & 0.1564 & -0.06545 & -0.8578 & 0.391 & 20 & 1 & False \\
+Westminster & 27 & 0.1111 & 0.1665 & -0.05541 & -0.7935 & 0.4275 & 20 & 1 & False \\
+Auburn & 53 & 0.2075 & 0.2419 & -0.03432 & -0.5985 & 0.5495 & 20 & 1 & False \\
+Grafton & 45 & 0.1778 & 0.1969 & -0.01912 & -0.3313 & 0.7404 & 20 & 1 & False \\
+Sutton & 57 & 0.2105 & 0.2253 & -0.01476 & -0.2751 & 0.7832 & 20 & 1 & False \\
+Shrewsbury & 66 & 0.1818 & 0.1944 & -0.01257 & -0.2656 & 0.7906 & 20 & 1 & False \\
+Holden & 44 & 0.25 & 0.2605 & -0.01052 & -0.1646 & 0.8693 & 20 & 1 & False \\
+Rutland & 22 & 0.1818 & 0.195 & -0.01317 & -0.1597 & 0.8731 & 20 & 1 & False \\
+Worcester & 372 & 0.3172 & 0.3172 & -7.11e-17 & -3.16e-15 & 1 & 20 & 1 & False \\
+Charlton & 34 & 0.1765 & 0.1737 & 0.002762 & 0.04355 & 0.9653 & 20 & 1 & False \\
+Westborough & 48 & 0.1458 & 0.1405 & 0.005371 & 0.1083 & 0.9138 & 20 & 1 & False \\
+Oxford & 34 & 0.2353 & 0.1783 & 0.05698 & 0.887 & 0.3751 & 20 & 1 & False \\
+Webster & 39 & 0.3077 & 0.2254 & 0.0823 & 1.263 & 0.2065 & 20 & 1 & False \\
+Spencer & 22 & 0.4091 & 0.2332 & 0.1759 & 2.023 & 0.04303 & 20 & 0.8607 & False \\
+Douglas & 22 & 0.4545 & 0.168 & 0.2865 & 3.67 & 0.0002422 & 20 & 0.004844 & False \\
+Dudley & 26 & 0.4615 & 0.1812 & 0.2803 & 3.784 & 0.0001542 & 20 & 0.003084 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}20 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}worcester.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}worcester.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.109\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.097\linewidth}>{\raggedleft\arraybackslash}p{0.109\linewidth}>{\raggedleft\arraybackslash}p{0.121\linewidth}>{\raggedleft\arraybackslash}p{0.109\linewidth}>{\raggedleft\arraybackslash}p{0.036\linewidth}>{\raggedleft\arraybackslash}p{0.036\linewidth}>{\raggedleft\arraybackslash}p{0.061\linewidth}>{\raggedright\arraybackslash}p{0.133\linewidth}}
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Worcester & 372 & 0.3172 & 0.3172 & -7.11e-17 & -3.16e-15 & 1 & 2 & 1 & False \\
+elsewhere & 1230 & 0.1748 & 0.1748 & -3.59e-17 & -3.42e-15 & 1 & 2 & 1 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}year.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}resid\_\allowbreak{}by\_\allowbreak{}year.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.053\linewidth}>{\raggedleft\arraybackslash}p{0.040\linewidth}>{\raggedleft\arraybackslash}p{0.106\linewidth}>{\raggedleft\arraybackslash}p{0.119\linewidth}>{\raggedleft\arraybackslash}p{0.132\linewidth}>{\raggedleft\arraybackslash}p{0.119\linewidth}>{\raggedleft\arraybackslash}p{0.040\linewidth}>{\raggedleft\arraybackslash}p{0.040\linewidth}>{\raggedleft\arraybackslash}p{0.066\linewidth}>{\raggedright\arraybackslash}p{0.146\linewidth}}
+\toprule
+\textbf{year} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{year} & \textbf{n} & \textbf{observed} & \textbf{predicted} & \textbf{mean\_\allowbreak{}resid} & \textbf{z} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+2025 & 775 & 0.2116 & 0.2116 & -4.08e-17 & -2.94e-15 & 1 & 2 & 1 & False \\
+2026 & 827 & 0.2044 & 0.2044 & -4.76e-17 & -3.59e-15 & 1 & 2 & 1 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}agi\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}n.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}agi\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}n.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.268\linewidth}>{\raggedleft\arraybackslash}p{0.067\linewidth}>{\raggedleft\arraybackslash}p{0.067\linewidth}>{\raggedleft\arraybackslash}p{0.067\linewidth}>{\raggedleft\arraybackslash}p{0.067\linewidth}>{\raggedleft\arraybackslash}p{0.067\linewidth}>{\raggedleft\arraybackslash}p{0.089\linewidth}>{\raggedleft\arraybackslash}p{0.112\linewidth}>{\raggedleft\arraybackslash}p{0.067\linewidth}}
+\toprule
+\textbf{agi\_\allowbreak{}bin} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{agi\_\allowbreak{}bin} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textless{}37.5K & 7 & 11 & 29 & 15 & 20 & 22 & 32 & 28 \\
+37.5–62.5K & 10 & 12 & 21 & 24 & 33 & 21 & 20 & 28 \\
+62.5–87.5K & 7 & 15 & 18 & 31 & 23 & 16 & 24 & 19 \\
+87.5–112.5K & 10 & 7 & 20 & 24 & 30 & 15 & 25 & 22 \\
+112.5–137.5K & 7 & 9 & 14 & 28 & 29 & 23 & 20 & 17 \\
+137.5–162.5K & 6 & 6 & 22 & 34 & 33 & 34 & 15 & 19 \\
+162.5–187.5K & 8 & 7 & 21 & 37 & 27 & 23 & 26 & 10 \\
+187.5–237.5K & 6 & 12 & 23 & 45 & 31 & 44 & 18 & 12 \\
+237.5–312.5K & 8 & 10 & 18 & 35 & 30 & 22 & 19 & 10 \\
+312.5K+ & 6 & 8 & 16 & 38 & 34 & 28 & 12 & 3 \\
+\end{longtable}}
+{\footnotesize\color{gray}10 rows $\times$ 9 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}agi\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}rate.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}agi\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}rate.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.169\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.098\linewidth}>{\raggedleft\arraybackslash}p{0.098\linewidth}>{\raggedleft\arraybackslash}p{0.098\linewidth}>{\raggedleft\arraybackslash}p{0.098\linewidth}>{\raggedleft\arraybackslash}p{0.084\linewidth}>{\raggedleft\arraybackslash}p{0.084\linewidth}>{\raggedleft\arraybackslash}p{0.098\linewidth}}
+\toprule
+\textbf{agi\_\allowbreak{}bin} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{agi\_\allowbreak{}bin} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textless{}37.5K & 0 & 0.09091 & 0.1379 & 0.06667 & 0.25 & 0.4545 & 0.3125 & 0.6071 \\
+37.5–62.5K & 0 & 0 & 0.04762 & 0.3333 & 0.09091 & 0.2381 & 0.45 & 0.4643 \\
+62.5–87.5K & 0 & 0 & 0.05556 & 0.3226 & 0.3478 & 0.5625 & 0.4167 & 0.3684 \\
+87.5–112.5K & 0 & 0.1429 & 0 & 0.08333 & 0.2333 & 0.4667 & 0.32 & 0.5 \\
+112.5–137.5K & 0 & 0.1111 & 0 & 0.1071 & 0.2759 & 0.3913 & 0.5 & 0.5294 \\
+137.5–162.5K & 0 & 0.1667 & 0.1364 & 0.1765 & 0.09091 & 0.2941 & 0.2667 & 0.4211 \\
+162.5–187.5K & 0 & 0 & 0.09524 & 0.2162 & 0.1852 & 0.3043 & 0.1923 & 0.4 \\
+187.5–237.5K & 0 & 0.08333 & 0.04348 & 0.06667 & 0.2258 & 0.1591 & 0.1667 & 0.08333 \\
+237.5–312.5K & 0 & 0.1 & 0.1667 & 0.1143 & 0.1333 & 0.2273 & 0 & 0.6 \\
+312.5K+ & 0 & 0.25 & 0 & 0 & 0.08824 & 0.1429 & 0.3333 &  \\
+\end{longtable}}
+{\footnotesize\color{gray}10 rows $\times$ 9 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}agi\_\allowbreak{}n.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}agi\_\allowbreak{}n.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.068\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.075\linewidth}>{\raggedleft\arraybackslash}p{0.075\linewidth}>{\raggedleft\arraybackslash}p{0.083\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}}
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{\textless{}37.5K} & \textbf{37.5–62.5K} & \textbf{62.5–87.5K} & \textbf{87.5–112.5K} & \textbf{112.5–137.5K} & \textbf{137.5–162.5K} & \textbf{162.5–187.5K} & \textbf{187.5–237.5K} & \textbf{237.5–312.5K} & \textbf{312.5K+} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{\textless{}37.5K} & \textbf{37.5–62.5K} & \textbf{62.5–87.5K} & \textbf{87.5–112.5K} & \textbf{112.5–137.5K} & \textbf{137.5–162.5K} & \textbf{162.5–187.5K} & \textbf{187.5–237.5K} & \textbf{237.5–312.5K} & \textbf{312.5K+} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Worcester & 88 & 73 & 46 & 41 & 34 & 26 & 21 & 19 & 18 & 6 \\
+elsewhere & 76 & 96 & 107 & 112 & 113 & 143 & 138 & 172 & 134 & 139 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 11 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}agi\_\allowbreak{}rate.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}agi\_\allowbreak{}rate.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.068\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.075\linewidth}>{\raggedleft\arraybackslash}p{0.075\linewidth}>{\raggedleft\arraybackslash}p{0.083\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}}
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{\textless{}37.5K} & \textbf{37.5–62.5K} & \textbf{62.5–87.5K} & \textbf{87.5–112.5K} & \textbf{112.5–137.5K} & \textbf{137.5–162.5K} & \textbf{162.5–187.5K} & \textbf{187.5–237.5K} & \textbf{237.5–312.5K} & \textbf{312.5K+} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{\textless{}37.5K} & \textbf{37.5–62.5K} & \textbf{62.5–87.5K} & \textbf{87.5–112.5K} & \textbf{112.5–137.5K} & \textbf{137.5–162.5K} & \textbf{162.5–187.5K} & \textbf{187.5–237.5K} & \textbf{237.5–312.5K} & \textbf{312.5K+} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Worcester & 0.3636 & 0.2466 & 0.3261 & 0.4146 & 0.3824 & 0.3846 & 0.2381 & 0.1053 & 0.3333 & 0 \\
+elsewhere & 0.2105 & 0.2188 & 0.2804 & 0.1696 & 0.2389 & 0.1748 & 0.1884 & 0.1221 & 0.1269 & 0.09353 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 11 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}n.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}n.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.218\linewidth}>{\raggedleft\arraybackslash}p{0.073\linewidth}>{\raggedleft\arraybackslash}p{0.073\linewidth}>{\raggedleft\arraybackslash}p{0.073\linewidth}>{\raggedleft\arraybackslash}p{0.073\linewidth}>{\raggedleft\arraybackslash}p{0.073\linewidth}>{\raggedleft\arraybackslash}p{0.097\linewidth}>{\raggedleft\arraybackslash}p{0.121\linewidth}>{\raggedleft\arraybackslash}p{0.073\linewidth}}
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Worcester & 2 & 18 & 31 & 10 & 28 & 39 & 98 & 146 \\
+elsewhere & 73 & 79 & 171 & 301 & 262 & 209 & 113 & 22 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 9 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}rate.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}twoway\_\allowbreak{}worc\_\allowbreak{}x\_\allowbreak{}matches\_\allowbreak{}rate.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\linewidth}>{\raggedleft\arraybackslash}p{0.047\linewidth}>{\raggedleft\arraybackslash}p{0.109\linewidth}>{\raggedleft\arraybackslash}p{0.109\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}}
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{worc\_\allowbreak{}lab} & \textbf{0} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8} & \textbf{9–10} & \textbf{11–13} & \textbf{14+} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Worcester &  & 0.05556 & 0.1613 & 0.2 & 0.1429 & 0.2308 & 0.2959 & 0.4658 \\
+elsewhere & 0 & 0.08861 & 0.05848 & 0.1429 & 0.187 & 0.3062 & 0.3009 & 0.3636 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 9 columns.}
+
+\subsection*{\texttt{e01\_\allowbreak{}worst\_\allowbreak{}20.csv}}
+\addcontentsline{toc}{subsection}{\texttt{e01\_\allowbreak{}worst\_\allowbreak{}20.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.036\linewidth}>{\raggedleft\arraybackslash}p{0.036\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.081\linewidth}>{\raggedright\arraybackslash}p{0.081\linewidth}>{\raggedright\arraybackslash}p{0.054\linewidth}>{\raggedright\arraybackslash}p{0.081\linewidth}>{\raggedright\arraybackslash}p{0.340\linewidth}>{\raggedleft\arraybackslash}p{0.027\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}}
+\toprule
+\textbf{} & \textbf{year} & \textbf{agi} & \textbf{n\_\allowbreak{}matched} & \textbf{worc\_\allowbreak{}lab} & \textbf{gender} & \textbf{status} & \textbf{high\_\allowbreak{}school} & \textbf{y} & \textbf{p} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{year} & \textbf{agi} & \textbf{n\_\allowbreak{}matched} & \textbf{worc\_\allowbreak{}lab} & \textbf{gender} & \textbf{status} & \textbf{high\_\allowbreak{}school} & \textbf{y} & \textbf{p} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+2456 & 2025 & 588,408 & 1 & elsewhere & Man & HS senior & Other & 1 & 0.03958 \\
+3008 & 2025 & 272,233 & 3 & Worcester & Woman & college & Other & 1 & 0.04497 \\
+3341 & 2026 & 241,000 & 1 & elsewhere & Woman & HS senior & Chatham High School & 1 & 0.05283 \\
+3396 & 2026 & 390,819 & 2 & elsewhere & Woman & HS senior & Needham High School & 1 & 0.05482 \\
+3939 & 2026 & 138,587 & 1 & elsewhere & Woman & HS senior & Medway High School & 1 & 0.06217 \\
+3780 & 2026 & 130,449 & 1 & elsewhere & Man & HS senior & Killingly High School & 1 & 0.06931 \\
+2477 & 2025 & 34,033 & 2 & Worcester & Woman & college & South High Community School & 1 & 0.06934 \\
+3818 & 2026 & 150,000 & 4 & Worcester & Woman & college & Stoughton High School & 1 & 0.07187 \\
+3241 & 2026 & 200,000 & 2 & elsewhere & Man & HS senior & Blackstone Valley Regional Vocational Technical High School & 1 & 0.07304 \\
+3406 & 2026 & 100,000 & 1 & elsewhere & Man & college & Auburn High School & 1 & 0.07485 \\
+3122 & 2026 & 161,000 & 4 & Worcester & Man & college & Doherty Memorial High School & 1 & 0.07706 \\
+3702 & 2026 & 265,878 & 4 & elsewhere & Woman & college & Marianapolis Preparatory School & 1 & 0.08728 \\
+2845 & 2025 & 174,000 & 4 & elsewhere & Woman & college & Bay Path Regional Vocational Technical High School & 1 & 0.08814 \\
+2383 & 2025 & 168,550 & 4 & elsewhere & Woman & college & Nipmuc Regional Middle/\allowbreak{}High School & 1 & 0.08894 \\
+2859 & 2025 & 244,954 & 5 & elsewhere & Woman & college & Other & 1 & 0.09506 \\
+2734 & 2025 & 239,095 & 5 & elsewhere & Woman & college & Shepherd Hill Regional High School & 1 & 0.09571 \\
+3223 & 2026 & 188,364 & 4 & elsewhere & Woman & college & Nipmuc Regional Middle/\allowbreak{}High School & 1 & 0.09624 \\
+3505 & 2026 & 245,410 & 4 & elsewhere & Man & HS senior & Bay Path Regional Vocational Technical High School & 1 & 0.09754 \\
+2688 & 2025 & 205,948 & 5 & elsewhere & Woman & HS senior & Algonquin Regional High School & 1 & 0.09982 \\
+3561 & 2026 & 297,700 & 5 & elsewhere & Woman & college & Shepherd Hill Regional High School & 1 & 0.1004 \\
+\end{longtable}}
+{\footnotesize\color{gray}20 rows $\times$ 10 columns.}
+
+\section{Model tables: model 01: four-predictor logistic model (22 tables)}
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}agi\_\allowbreak{}x\_\allowbreak{}matches.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}agi\_\allowbreak{}x\_\allowbreak{}matches.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.789\linewidth}>{\raggedleft\arraybackslash}p{0.167\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+lr\_\allowbreak{}chi2 & 4.39 \\
+df & 1 \\
+p & 0.03616 \\
+OR\_\allowbreak{}interaction & 0.9757 \\
+AGI OR per doubling at 3 matches & 0.9284 \\
+AGI OR per doubling at 7 matches & 0.8415 \\
+AGI OR per doubling at 12 matches & 0.7441 \\
+\end{longtable}}
+{\footnotesize\color{gray}7 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}gender.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}gender.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.297\linewidth}>{\raggedleft\arraybackslash}p{0.031\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.086\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}}
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}l2agi} & \textbf{OR\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{OR\_\allowbreak{}worc} & \textbf{OR\_\allowbreak{}woman} & \textbf{p\_\allowbreak{}l2agi} & \textbf{p\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{p\_\allowbreak{}worc} & \textbf{p\_\allowbreak{}woman} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}l2agi} & \textbf{OR\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{OR\_\allowbreak{}worc} & \textbf{OR\_\allowbreak{}woman} & \textbf{p\_\allowbreak{}l2agi} & \textbf{p\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{p\_\allowbreak{}worc} & \textbf{p\_\allowbreak{}woman} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Woman/\allowbreak{}Man only,\allowbreak{} gender in model (as reported) & 1602 & 0.8055 & 1.209 & 0.6773 & 0.9072 & 4.48e-06 & 5.26e-22 & 0.04669 & 0.4921 \\
+Woman/\allowbreak{}Man only,\allowbreak{} gender left out & 1602 & 0.8071 & 1.207 & 0.6824 &  & 4.88e-06 & 4.09e-22 & 0.05081 &  \\
+every gender answer,\allowbreak{} gender left out & 1637 & 0.8088 & 1.205 & 0.6732 &  & 4.89e-06 & 1.64e-22 & 0.0412 &  \\
+\end{longtable}}
+{\footnotesize\color{gray}3 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}multiple\_\allowbreak{}testing.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}multiple\_\allowbreak{}testing.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.507\linewidth}>{\raggedleft\arraybackslash}p{0.107\linewidth}>{\raggedleft\arraybackslash}p{0.040\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}>{\raggedright\arraybackslash}p{0.147\linewidth}}
+\toprule
+\textbf{} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+one predictor: AGI (log2) & 9.58e-07 & 16 & 1.53e-05 & True \\
+one predictor: matches & 6.00e-32 & 16 & 9.60e-31 & True \\
+one predictor: Worcester & 1.04e-08 & 16 & 1.67e-07 & True \\
+one predictor: woman & 0.2406 & 16 & 1 & False \\
+spline vs line: AGI (log2) & 0.006761 & 16 & 0.1082 & False \\
+spline vs line: matches & 0.04909 & 16 & 0.7854 & False \\
+drop one: AGI (log2) & 1.75e-05 & 16 & 0.0002808 & True \\
+drop one: matches & 1.80e-26 & 16 & 2.88e-25 & True \\
+drop one: Worcester & 0.03121 & 16 & 0.4994 & False \\
+drop one: woman & 0.4823 & 16 & 1 & False \\
+year interaction: l2agi x 2026 & 0.6341 & 16 & 1 & False \\
+year interaction: n\_\allowbreak{}matched x 2026 & 0.2403 & 16 & 1 & False \\
+year interaction: worc x 2026 & 0.3633 & 16 & 1 & False \\
+year interaction: woman x 2026 & 0.5479 & 16 & 1 & False \\
+year interaction: all four x 2026 (joint) & 0.6519 & 16 & 1 & False \\
+AGI x matches & 0.03616 & 16 & 0.5785 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}16 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}repeats.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}repeats.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.845\linewidth}>{\raggedleft\arraybackslash}p{0.111\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+people in the sample & 1575 \\
+student-years in the sample & 1602 \\
+people with a row in both 2025 and 2026 & 27 \\
+  their 2025 award rate & 0.519 \\
+  their 2026 award rate & 0.259 \\
+  same award outcome in both years & 18 \\
+2025 rows flagged id\_\allowbreak{}collision (two people,\allowbreak{} one name,\allowbreak{} one row kept) & 1 \\
+rows flagged general\_\allowbreak{}rows\_\allowbreak{}differ (resubmitted with different answers) & 6 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}repeats\_\allowbreak{}coefs.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}repeats\_\allowbreak{}coefs.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.297\linewidth}>{\raggedleft\arraybackslash}p{0.031\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.063\linewidth}>{\raggedleft\arraybackslash}p{0.086\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}}
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}l2agi} & \textbf{OR\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{OR\_\allowbreak{}worc} & \textbf{OR\_\allowbreak{}woman} & \textbf{p\_\allowbreak{}l2agi} & \textbf{p\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{p\_\allowbreak{}worc} & \textbf{p\_\allowbreak{}woman} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}l2agi} & \textbf{OR\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{OR\_\allowbreak{}worc} & \textbf{OR\_\allowbreak{}woman} & \textbf{p\_\allowbreak{}l2agi} & \textbf{p\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{p\_\allowbreak{}worc} & \textbf{p\_\allowbreak{}woman} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+as reported (all rows,\allowbreak{} clustered by person) & 1602 & 0.8055 & 1.209 & 0.6773 & 0.9072 & 4.48e-06 & 5.26e-22 & 0.04669 & 0.4921 \\
+each person once (first year only) & 1575 & 0.7978 & 1.219 & 0.6429 & 0.915 & 1.74e-06 & 5.57e-23 & 0.02545 & 0.5295 \\
+drop name collision and inconsistent resubmissions & 1596 & 0.8063 & 1.21 & 0.6725 & 0.9038 & 5.20e-06 & 6.63e-22 & 0.04434 & 0.4761 \\
+\end{longtable}}
+{\footnotesize\color{gray}3 rows $\times$ 10 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}repeats\_\allowbreak{}oos.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}repeats\_\allowbreak{}oos.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.522\linewidth}>{\raggedleft\arraybackslash}p{0.082\linewidth}>{\raggedleft\arraybackslash}p{0.082\linewidth}>{\raggedleft\arraybackslash}p{0.151\linewidth}>{\raggedleft\arraybackslash}p{0.082\linewidth}}
+\toprule
+\textbf{test set} & \textbf{test\_\allowbreak{}n} & \textbf{brier} & \textbf{brier\_\allowbreak{}skill} & \textbf{auc} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{test set} & \textbf{test\_\allowbreak{}n} & \textbf{brier} & \textbf{brier\_\allowbreak{}skill} & \textbf{auc} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+all 2026 students & 827 & 0.145 & 0.1084 & 0.7216 \\
+2026 students NOT in 2025 (repeats removed from test) & 800 & 0.1425 & 0.1178 & 0.7356 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}rqr\_\allowbreak{}seeds.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}rqr\_\allowbreak{}seeds.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.807\linewidth}>{\raggedleft\arraybackslash}p{0.149\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+seeds & 500 \\
+sd min & 0.9526 \\
+sd max & 1.049 \\
+skew min & -0.1759 \\
+skew max & 0.1969 \\
+share Shapiro p \textless{} 0.05 & 0.058 \\
+share KS p \textless{} 0.05 & 0.008 \\
+(if the model is right,\allowbreak{} both shares are about 0.05) &  \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}year\_\allowbreak{}interactions.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}year\_\allowbreak{}interactions.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.394\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}>{\raggedleft\arraybackslash}p{0.051\linewidth}>{\raggedleft\arraybackslash}p{0.103\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}}
+\toprule
+\textbf{test} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{OR\_\allowbreak{}2025} & \textbf{OR\_\allowbreak{}2026} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{test} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{OR\_\allowbreak{}2025} & \textbf{OR\_\allowbreak{}2026} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+l2agi x 2026 & 0.2266 & 1 & 0.6341 & 0.7868 & 0.8231 \\
+n\_\allowbreak{}matched x 2026 & 1.379 & 1 & 0.2403 & 1.187 & 1.232 \\
+worc x 2026 & 0.8266 & 1 & 0.3633 & 0.5936 & 0.7694 \\
+woman x 2026 & 0.3611 & 1 & 0.5479 & 0.9882 & 0.8385 \\
+all four x 2026 (joint) & 2.459 & 4 & 0.6519 &  &  \\
+\end{longtable}}
+{\footnotesize\color{gray}5 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}zero\_\allowbreak{}match.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}assump\_\allowbreak{}zero\_\allowbreak{}match.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.166\linewidth}>{\raggedleft\arraybackslash}p{0.026\linewidth}>{\raggedleft\arraybackslash}p{0.051\linewidth}>{\raggedleft\arraybackslash}p{0.077\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.051\linewidth}>{\raggedleft\arraybackslash}p{0.051\linewidth}>{\raggedleft\arraybackslash}p{0.070\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.070\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}}
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}l2agi} & \textbf{OR\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{OR\_\allowbreak{}worc} & \textbf{OR\_\allowbreak{}woman} & \textbf{p\_\allowbreak{}l2agi} & \textbf{p\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{p\_\allowbreak{}worc} & \textbf{p\_\allowbreak{}woman} & \textbf{test\_\allowbreak{}n} & \textbf{brier} & \textbf{brier\_\allowbreak{}skill} & \textbf{auc} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{variant} & \textbf{n} & \textbf{OR\_\allowbreak{}l2agi} & \textbf{OR\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{OR\_\allowbreak{}worc} & \textbf{OR\_\allowbreak{}woman} & \textbf{p\_\allowbreak{}l2agi} & \textbf{p\_\allowbreak{}n\_\allowbreak{}matched} & \textbf{p\_\allowbreak{}worc} & \textbf{p\_\allowbreak{}woman} & \textbf{test\_\allowbreak{}n} & \textbf{brier} & \textbf{brier\_\allowbreak{}skill} & \textbf{auc} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+all students (as reported) & 1602 & 0.8055 & 1.209 & 0.6773 & 0.9072 & 4.48e-06 & 5.26e-22 & 0.04669 & 0.4921 & 827 & 0.145 & 0.1084 & 0.7216 \\
+1+ match only & 1527 & 0.8045 & 1.194 & 0.7056 & 0.911 & 4.39e-06 & 6.58e-18 & 0.0719 & 0.5106 & 777 & 0.1542 & 0.09424 & 0.7003 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 14 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}binned\_\allowbreak{}residuals.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}binned\_\allowbreak{}residuals.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.070\linewidth}>{\raggedleft\arraybackslash}p{0.210\linewidth}>{\raggedleft\arraybackslash}p{0.233\linewidth}>{\raggedleft\arraybackslash}p{0.070\linewidth}>{\raggedleft\arraybackslash}p{0.163\linewidth}>{\raggedright\arraybackslash}p{0.163\linewidth}}
+\toprule
+\textbf{} & \textbf{mean\_\allowbreak{}pred} & \textbf{mean\_\allowbreak{}resid} & \textbf{n} & \textbf{se2} & \textbf{outside} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{mean\_\allowbreak{}pred} & \textbf{mean\_\allowbreak{}resid} & \textbf{n} & \textbf{se2} & \textbf{outside} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 0.0433 & 0.005482 & 41 & 0.06357 & False \\
+1 & 0.05395 & -0.005165 & 41 & 0.07056 & False \\
+2 & 0.06251 & -0.03751 & 40 & 0.07655 & False \\
+3 & 0.0697 & 0.0303 & 40 & 0.08052 & False \\
+4 & 0.07726 & -0.02726 & 40 & 0.08443 & False \\
+5 & 0.08517 & -0.06017 & 40 & 0.08827 & False \\
+6 & 0.09109 & -0.04109 & 40 & 0.09099 & False \\
+7 & 0.09774 & 0.02726 & 40 & 0.09391 & False \\
+8 & 0.1033 & 0.0217 & 40 & 0.09624 & False \\
+9 & 0.1105 & -0.06052 & 40 & 0.09915 & False \\
+10 & 0.1173 & 0.03269 & 40 & 0.1018 & False \\
+11 & 0.1223 & 0.002719 & 40 & 0.1036 & False \\
+12 & 0.1283 & -0.0283 & 40 & 0.1058 & False \\
+13 & 0.1343 & -0.05935 & 40 & 0.1078 & False \\
+14 & 0.1396 & -0.01457 & 40 & 0.1096 & False \\
+15 & 0.1456 & 0.02935 & 40 & 0.1115 & False \\
+16 & 0.1529 & 0.04713 & 40 & 0.1138 & False \\
+17 & 0.1588 & 0.01618 & 40 & 0.1156 & False \\
+18 & 0.1653 & -0.09025 & 40 & 0.1174 & False \\
+19 & 0.1712 & 0.07885 & 40 & 0.1191 & False \\
+20 & 0.1758 & -0.02577 & 40 & 0.1204 & False \\
+21 & 0.183 & 0.01696 & 40 & 0.1223 & False \\
+22 & 0.1922 & 0.0578 & 40 & 0.1246 & False \\
+23 & 0.1992 & 0.02578 & 40 & 0.1263 & False \\
+24 & 0.2079 & -0.007861 & 40 & 0.1283 & False \\
+25 & 0.2169 & 0.05805 & 40 & 0.1303 & False \\
+26 & 0.2275 & 0.1225 & 40 & 0.1326 & False \\
+27 & 0.2381 & -0.08806 & 40 & 0.1347 & False \\
+28 & 0.249 & 0.02602 & 40 & 0.1367 & False \\
+29 & 0.2603 & 0.01472 & 40 & 0.1388 & False \\
+30 & 0.2763 & -0.001259 & 40 & 0.1414 & False \\
+31 & 0.2912 & -0.01624 & 40 & 0.1437 & False \\
+32 & 0.3102 & 0.1398 & 40 & 0.1463 & False \\
+33 & 0.3326 & 0.09241 & 40 & 0.149 & False \\
+34 & 0.3513 & -0.07633 & 40 & 0.151 & False \\
+35 & 0.3741 & -0.02409 & 40 & 0.153 & False \\
+36 & 0.4108 & -0.0608 & 40 & 0.1556 & False \\
+37 & 0.4541 & -0.05413 & 40 & 0.1574 & False \\
+38 & 0.509 & 0.01603 & 40 & 0.1581 & False \\
+39 & 0.6331 & -0.0831 & 40 & 0.1524 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}40 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}calibration.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}calibration.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.194\linewidth}>{\raggedleft\arraybackslash}p{0.116\linewidth}>{\raggedleft\arraybackslash}p{0.349\linewidth}>{\raggedleft\arraybackslash}p{0.272\linewidth}}
+\toprule
+\textbf{fifth} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{fifth} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Q1 & 166 & 0.06972 & 0.07229 \\
+Q2 & 165 & 0.1167 & 0.103 \\
+Q3 & 165 & 0.1606 & 0.1758 \\
+Q4 & 165 & 0.2202 & 0.2545 \\
+Q5 & 166 & 0.3766 & 0.4157 \\
+\end{longtable}}
+{\footnotesize\color{gray}5 rows $\times$ 4 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}corr.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}corr.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.230\linewidth}>{\raggedleft\arraybackslash}p{0.153\linewidth}>{\raggedleft\arraybackslash}p{0.230\linewidth}>{\raggedleft\arraybackslash}p{0.153\linewidth}>{\raggedleft\arraybackslash}p{0.153\linewidth}}
+\toprule
+\textbf{} & \textbf{l2agi} & \textbf{n\_\allowbreak{}matched} & \textbf{worc} & \textbf{woman} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{l2agi} & \textbf{n\_\allowbreak{}matched} & \textbf{worc} & \textbf{woman} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+l2agi & 1 & -0.086 & -0.308 & -0.046 \\
+n\_\allowbreak{}matched & -0.086 & 1 & 0.492 & 0.125 \\
+worc & -0.308 & 0.492 & 1 & 0.047 \\
+woman & -0.046 & 0.125 & 0.047 & 1 \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}drop\_\allowbreak{}one.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}drop\_\allowbreak{}one.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.249\linewidth}>{\raggedleft\arraybackslash}p{0.174\linewidth}>{\raggedleft\arraybackslash}p{0.075\linewidth}>{\raggedleft\arraybackslash}p{0.199\linewidth}>{\raggedleft\arraybackslash}p{0.224\linewidth}}
+\toprule
+\textbf{dropped} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{delta\_\allowbreak{}aic} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{dropped} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{delta\_\allowbreak{}aic} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI (log2) & 18.44 & 1 & 1.75e-05 & 16.44 \\
+matches & 113.4 & 1 & 1.80e-26 & 111.4 \\
+Worcester & 4.641 & 1 & 0.03121 & 2.641 \\
+woman & 0.4936 & 1 & 0.4823 & -1.506 \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}drop\_\allowbreak{}one\_\allowbreak{}brier.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}drop\_\allowbreak{}one\_\allowbreak{}brier.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.170\linewidth}>{\raggedleft\arraybackslash}p{0.187\linewidth}>{\raggedleft\arraybackslash}p{0.153\linewidth}>{\raggedleft\arraybackslash}p{0.136\linewidth}>{\raggedleft\arraybackslash}p{0.273\linewidth}}
+\toprule
+\textbf{dropped} & \textbf{delta\_\allowbreak{}brier} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} & \textbf{share\_\allowbreak{}boot\_\allowbreak{}helps} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{dropped} & \textbf{delta\_\allowbreak{}brier} & \textbf{ci\_\allowbreak{}low} & \textbf{ci\_\allowbreak{}high} & \textbf{share\_\allowbreak{}boot\_\allowbreak{}helps} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI (log2) & 0.001633 & -0.001146 & 0.004465 & 0.88 \\
+matches & 0.01329 & 0.008136 & 0.01852 & 1 \\
+Worcester & 0.0001811 & -0.001475 & 0.00192 & 0.5695 \\
+woman & -1.32e-05 & -3.99e-05 & 1.42e-05 & 0.1795 \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}effects\_\allowbreak{}prob.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}effects\_\allowbreak{}prob.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.087\linewidth}>{\raggedright\arraybackslash}p{0.262\linewidth}>{\raggedleft\arraybackslash}p{0.204\linewidth}>{\raggedleft\arraybackslash}p{0.379\linewidth}}
+\toprule
+\textbf{} & \textbf{predictor} & \textbf{set\_\allowbreak{}to} & \textbf{avg\_\allowbreak{}pred\_\allowbreak{}prob} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{predictor} & \textbf{set\_\allowbreak{}to} & \textbf{avg\_\allowbreak{}pred\_\allowbreak{}prob} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & AGI & 60,000 & 0.2374 \\
+1 & AGI & 140,000 & 0.1966 \\
+2 & AGI & 250,000 & 0.1716 \\
+3 & matches & 3 & 0.08633 \\
+4 & matches & 7 & 0.1668 \\
+5 & matches & 12 & 0.3375 \\
+6 & Worcester & 0 & 0.2257 \\
+7 & Worcester & 1 & 0.1719 \\
+8 & woman & 0 & 0.2174 \\
+9 & woman & 1 & 0.203 \\
+\end{longtable}}
+{\footnotesize\color{gray}10 rows $\times$ 4 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}full\_\allowbreak{}model.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}full\_\allowbreak{}model.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.134\linewidth}>{\raggedleft\arraybackslash}p{0.119\linewidth}>{\raggedleft\arraybackslash}p{0.149\linewidth}>{\raggedleft\arraybackslash}p{0.134\linewidth}>{\raggedleft\arraybackslash}p{0.149\linewidth}>{\raggedleft\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.119\linewidth}}
+\toprule
+\textbf{} & \textbf{coef} & \textbf{odds\_\allowbreak{}ratio} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}low} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}high} & \textbf{z} & \textbf{p} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{coef} & \textbf{odds\_\allowbreak{}ratio} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}low} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}high} & \textbf{z} & \textbf{p} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Intercept & 0.7667 & 2.153 & 0.4516 & 10.26 & 0.9623 & 0.3359 \\
+l2agi & -0.2163 & 0.8055 & 0.7344 & 0.8835 & -4.588 & 4.48e-06 \\
+n\_\allowbreak{}matched & 0.1899 & 1.209 & 1.163 & 1.257 & 9.643 & 5.26e-22 \\
+worc & -0.3897 & 0.6773 & 0.4613 & 0.9943 & -1.989 & 0.04669 \\
+woman & -0.09741 & 0.9072 & 0.6871 & 1.198 & -0.687 & 0.4921 \\
+yr26 & 0.1216 & 1.129 & 0.8759 & 1.456 & 0.9377 & 0.3484 \\
+\end{longtable}}
+{\footnotesize\color{gray}6 rows $\times$ 7 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}linearity.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}linearity.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.197\linewidth}>{\raggedleft\arraybackslash}p{0.138\linewidth}>{\raggedleft\arraybackslash}p{0.059\linewidth}>{\raggedleft\arraybackslash}p{0.158\linewidth}>{\raggedleft\arraybackslash}p{0.158\linewidth}>{\raggedleft\arraybackslash}p{0.197\linewidth}}
+\toprule
+\textbf{predictor} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{aic\_\allowbreak{}line} & \textbf{aic\_\allowbreak{}spline} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{predictor} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{aic\_\allowbreak{}line} & \textbf{aic\_\allowbreak{}spline} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI (log2) & 9.993 & 2 & 0.006761 & 1,492 & 1,486 \\
+matches & 6.028 & 2 & 0.04909 & 1,492 & 1,490 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}one\_\allowbreak{}predictor.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}one\_\allowbreak{}predictor.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.089\linewidth}>{\raggedleft\arraybackslash}p{0.062\linewidth}>{\raggedleft\arraybackslash}p{0.089\linewidth}>{\raggedleft\arraybackslash}p{0.080\linewidth}>{\raggedleft\arraybackslash}p{0.089\linewidth}>{\raggedleft\arraybackslash}p{0.054\linewidth}>{\raggedleft\arraybackslash}p{0.071\linewidth}>{\raggedleft\arraybackslash}p{0.062\linewidth}>{\raggedleft\arraybackslash}p{0.071\linewidth}>{\raggedleft\arraybackslash}p{0.080\linewidth}>{\raggedleft\arraybackslash}p{0.098\linewidth}}
+\toprule
+\textbf{predictor} & \textbf{coef} & \textbf{odds\_\allowbreak{}ratio} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}low} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}high} & \textbf{wald\_\allowbreak{}z} & \textbf{p\_\allowbreak{}wald} & \textbf{lr\_\allowbreak{}chi2} & \textbf{p\_\allowbreak{}lr} & \textbf{tjur\_\allowbreak{}r2} & \textbf{mcfadden\_\allowbreak{}r2} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{predictor} & \textbf{coef} & \textbf{odds\_\allowbreak{}ratio} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}low} & \textbf{or\_\allowbreak{}ci\_\allowbreak{}high} & \textbf{wald\_\allowbreak{}z} & \textbf{p\_\allowbreak{}wald} & \textbf{lr\_\allowbreak{}chi2} & \textbf{p\_\allowbreak{}lr} & \textbf{tjur\_\allowbreak{}r2} & \textbf{mcfadden\_\allowbreak{}r2} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI (log2) & -0.2201 & 0.8024 & 0.738 & 0.8725 & -5.156 & 2.52e-07 & 24.01 & 9.58e-07 & 0.0147 & 0.01466 \\
+matches & 0.1712 & 1.187 & 1.152 & 1.222 & 11.42 & 3.51e-30 & 138.4 & 6.00e-32 & 0.08868 & 0.08451 \\
+Worcester & 0.7848 & 2.192 & 1.679 & 2.862 & 5.764 & 8.19e-09 & 32.76 & 1.04e-08 & 0.02198 & 0.02 \\
+woman & 0.1515 & 1.164 & 0.8985 & 1.507 & 1.149 & 0.2508 & 1.377 & 0.2406 & 0.0009379 & 0.0008408 \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 11 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}out\_\allowbreak{}of\_\allowbreak{}sample.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}out\_\allowbreak{}of\_\allowbreak{}sample.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.421\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.172\linewidth}>{\raggedleft\arraybackslash}p{0.094\linewidth}>{\raggedleft\arraybackslash}p{0.140\linewidth}}
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}skill} & \textbf{auc} & \textbf{mean\_\allowbreak{}pred} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}skill} & \textbf{auc} & \textbf{mean\_\allowbreak{}pred} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+base rate (2025 award rate) & 0.1626 & 0 & 0.5 & 0.2116 \\
+only AGI (log2) & 0.1614 & 0.007662 & 0.6024 & 0.2113 \\
+only matches & 0.1466 & 0.09888 & 0.7183 & 0.1907 \\
+only Worcester & 0.1585 & 0.02579 & 0.5847 & 0.21 \\
+only woman & 0.1628 & -0.0009116 & 0.508 & 0.2108 \\
+all four & 0.145 & 0.1084 & 0.7216 & 0.1888 \\
+all four minus AGI (log2) & 0.1466 & 0.09835 & 0.717 & 0.1898 \\
+all four minus matches & 0.1583 & 0.02665 & 0.6197 & 0.2093 \\
+all four minus Worcester & 0.1452 & 0.1073 & 0.7231 & 0.1909 \\
+all four minus woman & 0.145 & 0.1085 & 0.7218 & 0.1888 \\
+\end{longtable}}
+{\footnotesize\color{gray}10 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}residual\_\allowbreak{}checks.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}residual\_\allowbreak{}checks.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.740\linewidth}>{\raggedleft\arraybackslash}p{0.216\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+rq\_\allowbreak{}mean & 0.0018 \\
+rq\_\allowbreak{}sd & 1.019 \\
+rq\_\allowbreak{}skew & 0.04284 \\
+rq\_\allowbreak{}excess\_\allowbreak{}kurtosis & 0.1182 \\
+ks\_\allowbreak{}p & 0.5258 \\
+shapiro\_\allowbreak{}p & 0.334 \\
+binned\_\allowbreak{}n\_\allowbreak{}bins & 40 \\
+binned\_\allowbreak{}share\_\allowbreak{}outside\_\allowbreak{}2se & 0 \\
+rq\_\allowbreak{}sd\_\allowbreak{}low\_\allowbreak{}third\_\allowbreak{}pred & 1.005 \\
+rq\_\allowbreak{}sd\_\allowbreak{}mid\_\allowbreak{}third\_\allowbreak{}pred & 1.031 \\
+rq\_\allowbreak{}sd\_\allowbreak{}top\_\allowbreak{}third\_\allowbreak{}pred & 1.022 \\
+\end{longtable}}
+{\footnotesize\color{gray}11 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}sample.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}sample.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.837\linewidth}>{\raggedleft\arraybackslash}p{0.119\linewidth}}
+\toprule
+\textbf{} & \textbf{n} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{n} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+2025–26 general applicants & 1692 \\
+dropped: AGI missing (below \$1,000) & 55 \\
+dropped: gender not Woman/\allowbreak{}Man & 35 \\
+model sample & 1602 \\
+  of whom 2025 & 775 \\
+  of whom 2026 & 827 \\
+award rate & 0.208 \\
+\end{longtable}}
+{\footnotesize\color{gray}7 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{m01\_\allowbreak{}vif.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m01\_\allowbreak{}vif.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.615\linewidth}>{\raggedleft\arraybackslash}p{0.341\linewidth}}
+\toprule
+\textbf{} & \textbf{vif} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{vif} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+l2agi & 1.114 \\
+n\_\allowbreak{}matched & 1.363 \\
+worc & 1.46 \\
+woman & 1.018 \\
+yr26 & 1.012 \\
+\end{longtable}}
+{\footnotesize\color{gray}5 rows $\times$ 2 columns.}
+
+\section{Model tables: model 02: person bootstrap (7 tables)}
+\subsection*{\texttt{m02\_\allowbreak{}coef\_\allowbreak{}2025.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m02\_\allowbreak{}coef\_\allowbreak{}2025.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.174\linewidth}>{\raggedleft\arraybackslash}p{0.193\linewidth}>{\raggedleft\arraybackslash}p{0.135\linewidth}>{\raggedleft\arraybackslash}p{0.135\linewidth}>{\raggedleft\arraybackslash}p{0.135\linewidth}>{\raggedleft\arraybackslash}p{0.135\linewidth}}
+\toprule
+\textbf{} & \textbf{odds\_\allowbreak{}ratio} & \textbf{wald\_\allowbreak{}lo} & \textbf{wald\_\allowbreak{}hi} & \textbf{boot\_\allowbreak{}lo} & \textbf{boot\_\allowbreak{}hi} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{odds\_\allowbreak{}ratio} & \textbf{wald\_\allowbreak{}lo} & \textbf{wald\_\allowbreak{}hi} & \textbf{boot\_\allowbreak{}lo} & \textbf{boot\_\allowbreak{}hi} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI & 0.7791 & 0.6765 & 0.8974 & 0.6686 & 0.8942 \\
+matches & 1.191 & 1.129 & 1.256 & 1.134 & 1.263 \\
+Worcester & 0.6206 & 0.3702 & 1.04 & 0.3435 & 1.037 \\
+woman & 1.007 & 0.6813 & 1.488 & 0.6767 & 1.518 \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{m02\_\allowbreak{}diffs\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m02\_\allowbreak{}diffs\_\allowbreak{}1plus.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.016\linewidth}>{\raggedright\arraybackslash}p{0.131\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.199\linewidth}>{\raggedleft\arraybackslash}p{0.047\linewidth}>{\raggedleft\arraybackslash}p{0.052\linewidth}>{\raggedleft\arraybackslash}p{0.047\linewidth}>{\raggedleft\arraybackslash}p{0.073\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedleft\arraybackslash}p{0.016\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedright\arraybackslash}p{0.057\linewidth}}
+\toprule
+\textbf{} & \textbf{bootstrap} & \textbf{family} & \textbf{comparison} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{bootstrap} & \textbf{family} & \textbf{comparison} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & person (refit) & vs base rate & Brier(base rate) − Brier(all four) & 0.01604 & 0.007651 & 0.02291 & 0.9999 & 0.0002 & 3 & 0.0006 & True \\
+1 & person (refit) & vs base rate & Brier(base rate) − Brier(only matches) & 0.01439 & 0.008063 & 0.02106 & 0.9999 & 0.0002 & 3 & 0.0006 & True \\
+2 & person (refit) & vs base rate & Brier(base rate) − Brier(only AGI) & 0.001754 & -0.003002 & 0.005048 & 0.8021 & 0.3958 & 3 & 1 & False \\
+3 & person (refit) & drop one & Brier(all four minus AGI) − Brier(all four) & 0.001789 & -0.002384 & 0.004687 & 0.832 & 0.336 & 4 & 1 & False \\
+4 & person (refit) & drop one & Brier(all four minus matches) − Brier(all four) & 0.01194 & 0.006211 & 0.01788 & 1 & 0.0001 & 4 & 0.0004 & True \\
+5 & person (refit) & drop one & Brier(all four minus Worcester) − Brier(all four) & 0.0001598 & -0.002769 & 0.001831 & 0.5346 & 0.9308 & 4 & 1 & False \\
+6 & person (refit) & drop one & Brier(all four minus woman) − Brier(all four) & -4.52e-05 & -0.002121 & 0.000858 & 0.3939 & 0.7878 & 4 & 1 & False \\
+7 & person (refit) & all four vs only matches & Brier(only matches) − Brier(all four) & 0.001652 & -0.003428 & 0.004557 & 0.7187 & 0.5626 & 1 & 0.5626 & False \\
+0 & town (refit) & vs base rate & Brier(base rate) − Brier(all four) & 0.01604 & 0.00811 & 0.02316 & 1 & 0.00025 & 3 & 0.00075 & True \\
+1 & town (refit) & vs base rate & Brier(base rate) − Brier(only matches) & 0.01439 & 0.00829 & 0.02138 & 1 & 0.00025 & 3 & 0.00075 & True \\
+2 & town (refit) & vs base rate & Brier(base rate) − Brier(only AGI) & 0.001754 & -0.003287 & 0.005397 & 0.783 & 0.434 & 3 & 1 & False \\
+3 & town (refit) & drop one & Brier(all four minus AGI) − Brier(all four) & 0.001789 & -0.002392 & 0.004784 & 0.8293 & 0.3415 & 4 & 1 & False \\
+4 & town (refit) & drop one & Brier(all four minus matches) − Brier(all four) & 0.01194 & 0.006196 & 0.01851 & 1 & 0.00025 & 4 & 0.001 & True \\
+5 & town (refit) & drop one & Brier(all four minus Worcester) − Brier(all four) & 0.0001598 & -0.002499 & 0.002072 & 0.5545 & 0.891 & 4 & 1 & False \\
+6 & town (refit) & drop one & Brier(all four minus woman) − Brier(all four) & -4.52e-05 & -0.001994 & 0.0007175 & 0.3955 & 0.791 & 4 & 1 & False \\
+7 & town (refit) & all four vs only matches & Brier(only matches) − Brier(all four) & 0.001652 & -0.003234 & 0.004808 & 0.7133 & 0.5735 & 1 & 0.5735 & False \\
+0 & old: test only,\allowbreak{} fit fixed & vs base rate & Brier(base rate) − Brier(all four) & 0.01604 & 0.009183 & 0.02321 & 1 & 0.0001 & 3 & 0.0003 & True \\
+1 & old: test only,\allowbreak{} fit fixed & vs base rate & Brier(base rate) − Brier(only matches) & 0.01439 & 0.008315 & 0.02074 & 1 & 0.0001 & 3 & 0.0003 & True \\
+2 & old: test only,\allowbreak{} fit fixed & vs base rate & Brier(base rate) − Brier(only AGI) & 0.001754 & -0.001708 & 0.005272 & 0.8401 & 0.3198 & 3 & 0.9594 & False \\
+3 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus AGI) − Brier(all four) & 0.001789 & -0.001174 & 0.004766 & 0.8821 & 0.2358 & 4 & 0.9432 & False \\
+4 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus matches) − Brier(all four) & 0.01194 & 0.006745 & 0.01731 & 1 & 0.0001 & 4 & 0.0004 & True \\
+5 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus Worcester) − Brier(all four) & 0.0001598 & -0.001438 & 0.001751 & 0.5711 & 0.8578 & 4 & 1 & False \\
+6 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus woman) − Brier(all four) & -4.52e-05 & -0.0001329 & 4.49e-05 & 0.1629 & 0.3258 & 4 & 1 & False \\
+7 & old: test only,\allowbreak{} fit fixed & all four vs only matches & Brier(only matches) − Brier(all four) & 0.001652 & -0.001469 & 0.004722 & 0.85 & 0.3 & 1 & 0.3 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}24 rows $\times$ 12 columns.}
+
+\subsection*{\texttt{m02\_\allowbreak{}diffs\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m02\_\allowbreak{}diffs\_\allowbreak{}all.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.016\linewidth}>{\raggedright\arraybackslash}p{0.131\linewidth}>{\raggedright\arraybackslash}p{0.126\linewidth}>{\raggedright\arraybackslash}p{0.200\linewidth}>{\raggedleft\arraybackslash}p{0.047\linewidth}>{\raggedleft\arraybackslash}p{0.047\linewidth}>{\raggedleft\arraybackslash}p{0.047\linewidth}>{\raggedleft\arraybackslash}p{0.074\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedleft\arraybackslash}p{0.016\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedright\arraybackslash}p{0.058\linewidth}}
+\toprule
+\textbf{} & \textbf{bootstrap} & \textbf{family} & \textbf{comparison} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{bootstrap} & \textbf{family} & \textbf{comparison} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & person (refit) & vs base rate & Brier(base rate) − Brier(all four) & 0.01763 & 0.009628 & 0.02456 & 1 & 0.0001 & 3 & 0.0003 & True \\
+1 & person (refit) & vs base rate & Brier(base rate) − Brier(only matches) & 0.01608 & 0.00978 & 0.02271 & 1 & 0.0001 & 3 & 0.0003 & True \\
+2 & person (refit) & vs base rate & Brier(base rate) − Brier(only AGI) & 0.001246 & -0.003475 & 0.004362 & 0.7388 & 0.5224 & 3 & 1 & False \\
+3 & person (refit) & drop one & Brier(all four minus AGI) − Brier(all four) & 0.001633 & -0.002289 & 0.004264 & 0.8275 & 0.345 & 4 & 1 & False \\
+4 & person (refit) & drop one & Brier(all four minus matches) − Brier(all four) & 0.01329 & 0.007797 & 0.01923 & 1 & 0.0001 & 4 & 0.0004 & True \\
+5 & person (refit) & drop one & Brier(all four minus Worcester) − Brier(all four) & 0.0001811 & -0.002618 & 0.001858 & 0.5445 & 0.911 & 4 & 1 & False \\
+6 & person (refit) & drop one & Brier(all four minus woman) − Brier(all four) & -1.32e-05 & -0.001926 & 0.000818 & 0.3968 & 0.7936 & 4 & 1 & False \\
+7 & person (refit) & all four vs only matches & Brier(only matches) − Brier(all four) & 0.001547 & -0.003373 & 0.004248 & 0.7192 & 0.5616 & 1 & 0.5616 & False \\
+0 & town (refit) & vs base rate & Brier(base rate) − Brier(all four) & 0.01763 & 0.009105 & 0.02467 & 1 & 0.00025 & 3 & 0.00075 & True \\
+1 & town (refit) & vs base rate & Brier(base rate) − Brier(only matches) & 0.01608 & 0.009493 & 0.02306 & 1 & 0.00025 & 3 & 0.00075 & True \\
+2 & town (refit) & vs base rate & Brier(base rate) − Brier(only AGI) & 0.001246 & -0.003908 & 0.004678 & 0.7298 & 0.5405 & 3 & 1 & False \\
+3 & town (refit) & drop one & Brier(all four minus AGI) − Brier(all four) & 0.001633 & -0.002328 & 0.004448 & 0.822 & 0.356 & 4 & 1 & False \\
+4 & town (refit) & drop one & Brier(all four minus matches) − Brier(all four) & 0.01329 & 0.007143 & 0.01983 & 1 & 0.00025 & 4 & 0.001 & True \\
+5 & town (refit) & drop one & Brier(all four minus Worcester) − Brier(all four) & 0.0001811 & -0.002383 & 0.002086 & 0.5575 & 0.885 & 4 & 1 & False \\
+6 & town (refit) & drop one & Brier(all four minus woman) − Brier(all four) & -1.32e-05 & -0.00167 & 0.0006876 & 0.3987 & 0.7975 & 4 & 1 & False \\
+7 & town (refit) & all four vs only matches & Brier(only matches) − Brier(all four) & 0.001547 & -0.003159 & 0.004386 & 0.716 & 0.568 & 1 & 0.568 & False \\
+0 & old: test only,\allowbreak{} fit fixed & vs base rate & Brier(base rate) − Brier(all four) & 0.01763 & 0.01093 & 0.02455 & 1 & 0.0001 & 3 & 0.0003 & True \\
+1 & old: test only,\allowbreak{} fit fixed & vs base rate & Brier(base rate) − Brier(only matches) & 0.01608 & 0.01009 & 0.02231 & 1 & 0.0001 & 3 & 0.0003 & True \\
+2 & old: test only,\allowbreak{} fit fixed & vs base rate & Brier(base rate) − Brier(only AGI) & 0.001246 & -0.001879 & 0.004556 & 0.7663 & 0.4674 & 3 & 1 & False \\
+3 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus AGI) − Brier(all four) & 0.001633 & -0.001048 & 0.004445 & 0.8713 & 0.2574 & 4 & 1 & False \\
+4 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus matches) − Brier(all four) & 0.01329 & 0.008036 & 0.01863 & 1 & 0.0001 & 4 & 0.0004 & True \\
+5 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus Worcester) − Brier(all four) & 0.0001811 & -0.001455 & 0.001793 & 0.587 & 0.826 & 4 & 1 & False \\
+6 & old: test only,\allowbreak{} fit fixed & drop one & Brier(all four minus woman) − Brier(all four) & -1.32e-05 & -4.16e-05 & 1.41e-05 & 0.1681 & 0.3362 & 4 & 1 & False \\
+7 & old: test only,\allowbreak{} fit fixed & all four vs only matches & Brier(only matches) − Brier(all four) & 0.001547 & -0.001307 & 0.004478 & 0.8488 & 0.3024 & 1 & 0.3024 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}24 rows $\times$ 12 columns.}
+
+\subsection*{\texttt{m02\_\allowbreak{}models\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m02\_\allowbreak{}models\_\allowbreak{}1plus.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.183\linewidth}>{\raggedleft\arraybackslash}p{0.046\linewidth}>{\raggedleft\arraybackslash}p{0.061\linewidth}>{\raggedleft\arraybackslash}p{0.061\linewidth}>{\raggedleft\arraybackslash}p{0.061\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}>{\raggedleft\arraybackslash}p{0.061\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}>{\raggedleft\arraybackslash}p{0.046\linewidth}>{\raggedleft\arraybackslash}p{0.046\linewidth}>{\raggedleft\arraybackslash}p{0.046\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}}
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+base rate & 0.1702 & 0.1541 & 0.1869 & 0.008331 & 0 & 0 & 0 & 0 & 0.5 & 0.5 & 0.5 & 0 \\
+only AGI & 0.1684 & 0.1528 & 0.1856 & 0.008323 & 0.0103 & -0.01785 & 0.02925 & 0.01161 & 0.6077 & 0.5621 & 0.6525 & 0.02328 \\
+only matches & 0.1558 & 0.1402 & 0.1724 & 0.008315 & 0.08453 & 0.04748 & 0.1229 & 0.01904 & 0.6951 & 0.6493 & 0.7396 & 0.02299 \\
+only Worcester & 0.1665 & 0.1508 & 0.1832 & 0.00825 & 0.02193 & 0.001448 & 0.04258 & 0.01043 & 0.5777 & 0.5392 & 0.6173 & 0.02013 \\
+all four & 0.1542 & 0.1389 & 0.1718 & 0.008439 & 0.09424 & 0.04546 & 0.1332 & 0.02227 & 0.7003 & 0.6471 & 0.7416 & 0.02412 \\
+all four minus AGI & 0.1559 & 0.1406 & 0.1732 & 0.008365 & 0.08373 & 0.04313 & 0.1197 & 0.01957 & 0.6937 & 0.6428 & 0.737 & 0.02394 \\
+all four minus matches & 0.1661 & 0.1509 & 0.184 & 0.008339 & 0.02406 & -0.01164 & 0.0473 & 0.01464 & 0.615 & 0.5581 & 0.6619 & 0.02618 \\
+all four minus Worcester & 0.1543 & 0.139 & 0.1718 & 0.008375 & 0.0933 & 0.04747 & 0.1327 & 0.02151 & 0.7009 & 0.6498 & 0.7432 & 0.02375 \\
+all four minus woman & 0.1541 & 0.1387 & 0.1716 & 0.008419 & 0.0945 & 0.04805 & 0.1336 & 0.02199 & 0.7007 & 0.6506 & 0.7436 & 0.02367 \\
+\end{longtable}}
+{\footnotesize\color{gray}9 rows $\times$ 13 columns.}
+
+\subsection*{\texttt{m02\_\allowbreak{}models\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m02\_\allowbreak{}models\_\allowbreak{}all.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.181\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.060\linewidth}>{\raggedleft\arraybackslash}p{0.060\linewidth}>{\raggedleft\arraybackslash}p{0.060\linewidth}>{\raggedleft\arraybackslash}p{0.060\linewidth}>{\raggedleft\arraybackslash}p{0.060\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.053\linewidth}}
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+base rate & 0.1626 & 0.1469 & 0.1786 & 0.008138 & 0 & 0 & 0 & 0 & 0.5 & 0.5 & 0.5 & 0 \\
+only AGI & 0.1614 & 0.1463 & 0.1779 & 0.008152 & 0.007662 & -0.02179 & 0.02631 & 0.01191 & 0.6024 & 0.5568 & 0.6485 & 0.0232 \\
+only matches & 0.1466 & 0.1311 & 0.1631 & 0.008151 & 0.09888 & 0.06057 & 0.1386 & 0.0198 & 0.7183 & 0.6756 & 0.7604 & 0.02151 \\
+only Worcester & 0.1585 & 0.1432 & 0.1746 & 0.008051 & 0.02579 & 0.004533 & 0.04789 & 0.01107 & 0.5847 & 0.5456 & 0.6243 & 0.02052 \\
+all four & 0.145 & 0.1303 & 0.1624 & 0.008267 & 0.1084 & 0.05993 & 0.1493 & 0.02272 & 0.7216 & 0.6716 & 0.7611 & 0.02283 \\
+all four minus AGI & 0.1466 & 0.1316 & 0.1636 & 0.008197 & 0.09835 & 0.05697 & 0.1362 & 0.02026 & 0.717 & 0.6696 & 0.7579 & 0.02246 \\
+all four minus matches & 0.1583 & 0.1436 & 0.1752 & 0.008143 & 0.02665 & -0.01003 & 0.05088 & 0.01515 & 0.6197 & 0.563 & 0.6658 & 0.02636 \\
+all four minus Worcester & 0.1452 & 0.1301 & 0.1623 & 0.008216 & 0.1073 & 0.06156 & 0.1484 & 0.02217 & 0.7231 & 0.675 & 0.7626 & 0.0225 \\
+all four minus woman & 0.145 & 0.13 & 0.1622 & 0.008245 & 0.1085 & 0.06149 & 0.1501 & 0.02242 & 0.7218 & 0.6748 & 0.7623 & 0.02243 \\
+\end{longtable}}
+{\footnotesize\color{gray}9 rows $\times$ 13 columns.}
+
+\subsection*{\texttt{m02\_\allowbreak{}widths\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m02\_\allowbreak{}widths\_\allowbreak{}1plus.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.303\linewidth}>{\raggedleft\arraybackslash}p{0.199\linewidth}>{\raggedleft\arraybackslash}p{0.112\linewidth}>{\raggedleft\arraybackslash}p{0.096\linewidth}>{\raggedleft\arraybackslash}p{0.096\linewidth}>{\raggedleft\arraybackslash}p{0.104\linewidth}}
+\toprule
+\textbf{comparison} & \textbf{old: test only,\allowbreak{} fit fixed} & \textbf{person (refit)} & \textbf{town (refit)} & \textbf{person ÷ old} & \textbf{town ÷ person} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{comparison} & \textbf{old: test only,\allowbreak{} fit fixed} & \textbf{person (refit)} & \textbf{town (refit)} & \textbf{person ÷ old} & \textbf{town ÷ person} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Brier(all four minus AGI) − Brier(all four) & 0.00594 & 0.00707 & 0.007176 & 1.19 & 1.015 \\
+Brier(all four minus Worcester) − Brier(all four) & 0.003188 & 0.004599 & 0.004571 & 1.443 & 0.9939 \\
+Brier(all four minus matches) − Brier(all four) & 0.01056 & 0.01167 & 0.01231 & 1.105 & 1.055 \\
+Brier(all four minus woman) − Brier(all four) & 0.0001778 & 0.002979 & 0.002711 & 16.76 & 0.9101 \\
+Brier(base rate) − Brier(all four) & 0.01403 & 0.01525 & 0.01505 & 1.088 & 0.9868 \\
+Brier(base rate) − Brier(only AGI) & 0.00698 & 0.00805 & 0.008685 & 1.153 & 1.079 \\
+Brier(base rate) − Brier(only matches) & 0.01243 & 0.013 & 0.01309 & 1.046 & 1.007 \\
+Brier(only matches) − Brier(all four) & 0.006191 & 0.007985 & 0.008042 & 1.29 & 1.007 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 6 columns.}
+
+\subsection*{\texttt{m02\_\allowbreak{}widths\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m02\_\allowbreak{}widths\_\allowbreak{}all.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.303\linewidth}>{\raggedleft\arraybackslash}p{0.199\linewidth}>{\raggedleft\arraybackslash}p{0.112\linewidth}>{\raggedleft\arraybackslash}p{0.096\linewidth}>{\raggedleft\arraybackslash}p{0.096\linewidth}>{\raggedleft\arraybackslash}p{0.104\linewidth}}
+\toprule
+\textbf{comparison} & \textbf{old: test only,\allowbreak{} fit fixed} & \textbf{person (refit)} & \textbf{town (refit)} & \textbf{person ÷ old} & \textbf{town ÷ person} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{comparison} & \textbf{old: test only,\allowbreak{} fit fixed} & \textbf{person (refit)} & \textbf{town (refit)} & \textbf{person ÷ old} & \textbf{town ÷ person} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Brier(all four minus AGI) − Brier(all four) & 0.005494 & 0.006553 & 0.006775 & 1.193 & 1.034 \\
+Brier(all four minus Worcester) − Brier(all four) & 0.003248 & 0.004476 & 0.004469 & 1.378 & 0.9985 \\
+Brier(all four minus matches) − Brier(all four) & 0.0106 & 0.01144 & 0.01269 & 1.079 & 1.109 \\
+Brier(all four minus woman) − Brier(all four) & 5.57e-05 & 0.002744 & 0.002357 & 49.28 & 0.859 \\
+Brier(base rate) − Brier(all four) & 0.01362 & 0.01493 & 0.01556 & 1.097 & 1.042 \\
+Brier(base rate) − Brier(only AGI) & 0.006435 & 0.007837 & 0.008587 & 1.218 & 1.096 \\
+Brier(base rate) − Brier(only matches) & 0.01222 & 0.01293 & 0.01357 & 1.058 & 1.049 \\
+Brier(only matches) − Brier(all four) & 0.005785 & 0.007621 & 0.007545 & 1.317 & 0.99 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 6 columns.}
+
+\section{Model tables: model 03: improved logistic model (13 tables)}
+\subsection*{\texttt{m03\_\allowbreak{}calibration.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}calibration.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.186\linewidth}>{\raggedleft\arraybackslash}p{0.112\linewidth}>{\raggedleft\arraybackslash}p{0.336\linewidth}>{\raggedleft\arraybackslash}p{0.298\linewidth}}
+\toprule
+\textbf{fifth} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{fifth} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Q1 & 166 & 0.02478 & 0.006024 \\
+Q2 & 165 & 0.06413 & 0.05455 \\
+Q3 & 165 & 0.1408 & 0.1091 \\
+Q4 & 165 & 0.292 & 0.297 \\
+Q5 & 166 & 0.6075 & 0.5542 \\
+\end{longtable}}
+{\footnotesize\color{gray}5 rows $\times$ 4 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}chosen\_\allowbreak{}model.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}chosen\_\allowbreak{}model.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedleft\arraybackslash}p{0.091\linewidth}>{\raggedleft\arraybackslash}p{0.130\linewidth}>{\raggedleft\arraybackslash}p{0.130\linewidth}>{\raggedleft\arraybackslash}p{0.117\linewidth}>{\raggedleft\arraybackslash}p{0.091\linewidth}>{\raggedleft\arraybackslash}p{0.078\linewidth}>{\raggedleft\arraybackslash}p{0.104\linewidth}}
+\toprule
+\textbf{} & \textbf{coef} & \textbf{se\_\allowbreak{}cluster} & \textbf{odds\_\allowbreak{}ratio} & \textbf{or\_\allowbreak{}lo95} & \textbf{or\_\allowbreak{}hi95} & \textbf{z} & \textbf{p} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{coef} & \textbf{se\_\allowbreak{}cluster} & \textbf{odds\_\allowbreak{}ratio} & \textbf{or\_\allowbreak{}lo95} & \textbf{or\_\allowbreak{}hi95} & \textbf{z} & \textbf{p} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+intercept & -6.086 & 1.296 & 0.002274 & 0.0001793 & 0.02884 & -4.696 & 2.65e-06 \\
+agi\_\allowbreak{}s1 & 1.463 & 1.533 & 4.317 & 0.2141 & 87.05 & 0.9542 & 0.34 \\
+agi\_\allowbreak{}s2 & 1.349 & 1.292 & 3.854 & 0.3064 & 48.47 & 1.044 & 0.2964 \\
+agi\_\allowbreak{}s3 & 0.7347 & 1.319 & 2.085 & 0.1572 & 27.64 & 0.5571 & 0.5775 \\
+sqrt\_\allowbreak{}ea & 5.624 & 0.3464 & 276.9 & 140.4 & 546 & 16.23 & 2.92e-59 \\
+gpa\_\allowbreak{}p & 1.754 & 0.3013 & 5.778 & 3.201 & 10.43 & 5.822 & 5.82e-09 \\
+gpa\_\allowbreak{}missing & 0.2589 & 0.1883 & 1.295 & 0.8956 & 1.874 & 1.375 & 0.1693 \\
+yr26 & -0.1636 & 0.1471 & 0.8491 & 0.6364 & 1.133 & -1.112 & 0.2663 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 8 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}cv\_\allowbreak{}2025.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}cv\_\allowbreak{}2025.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.411\linewidth}>{\raggedleft\arraybackslash}p{0.076\linewidth}>{\raggedleft\arraybackslash}p{0.087\linewidth}>{\raggedleft\arraybackslash}p{0.260\linewidth}>{\raggedleft\arraybackslash}p{0.087\linewidth}}
+\toprule
+\textbf{} & \textbf{n\_\allowbreak{}terms} & \textbf{cv\_\allowbreak{}brier} & \textbf{cv\_\allowbreak{}brier\_\allowbreak{}sd\_\allowbreak{}over\_\allowbreak{}repeats} & \textbf{cv\_\allowbreak{}skill} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{n\_\allowbreak{}terms} & \textbf{cv\_\allowbreak{}brier} & \textbf{cv\_\allowbreak{}brier\_\allowbreak{}sd\_\allowbreak{}over\_\allowbreak{}repeats} & \textbf{cv\_\allowbreak{}skill} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+A original four (AGI line) & 4 & 0.1552 & 0.001048 & 0.07292 \\
+B = A with AGI spline & 6 & 0.155 & 0.001084 & 0.07384 \\
+C spline + matches + expected awards & 5 & 0.1289 & 0.001206 & 0.2296 \\
+D = C + GPA + HS senior & 8 & 0.125 & 0.0009821 & 0.2533 \\
+E = D + Worcester + woman (everything) & 10 & 0.1259 & 0.001109 & 0.2476 \\
+F final: AGI spline + expected awards + GPA & 6 & 0.1245 & 0.0008587 & 0.2562 \\
+F with AGI line & 4 & 0.1236 & 0.0006632 & 0.2614 \\
+\end{longtable}}
+{\footnotesize\color{gray}7 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}diffs\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}diffs\_\allowbreak{}1plus.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.235\linewidth}>{\raggedright\arraybackslash}p{0.087\linewidth}>{\raggedright\arraybackslash}p{0.118\linewidth}>{\raggedleft\arraybackslash}p{0.056\linewidth}>{\raggedleft\arraybackslash}p{0.056\linewidth}>{\raggedleft\arraybackslash}p{0.050\linewidth}>{\raggedleft\arraybackslash}p{0.087\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedleft\arraybackslash}p{0.019\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedright\arraybackslash}p{0.068\linewidth}}
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Brier(A original four (AGI line)) − Brier(F final: AGI spline + expected awards + GPA) & person (refit) & final vs original & 0.02697 & 0.01225 & 0.03983 & 0.9996 & 0.0008 & 1 & 0.0008 & True \\
+Brier(A original four (AGI line)) − Brier(B = A with AGI spline) & person (refit) & what each step adds & 0.001773 & -0.001476 & 0.004405 & 0.8647 & 0.2706 & 4 & 1 & False \\
+Brier(B = A with AGI spline) − Brier(C spline + matches + expected awards) & person (refit) & what each step adds & 0.02269 & 0.01095 & 0.03406 & 0.9999 & 0.0002 & 4 & 0.0008 & True \\
+Brier(C spline + matches + expected awards) − Brier(D = C + GPA + HS senior) & person (refit) & what each step adds & 0.001352 & -0.006005 & 0.006372 & 0.6224 & 0.7552 & 4 & 1 & False \\
+Brier(D = C + GPA + HS senior) − Brier(E = D + Worcester + woman (everything)) & person (refit) & what each step adds & 0.0001392 & -0.003023 & 0.001444 & 0.3718 & 0.7436 & 4 & 1 & False \\
+Brier(E = D + Worcester + woman (everything)) − Brier(F final: AGI spline + expected awards + GPA) & person (refit) & final model checks & 0.001012 & -0.00101 & 0.006041 & 0.8799 & 0.2402 & 2 & 0.4804 & False \\
+Brier(F with AGI line) − Brier(F final: AGI spline + expected awards + GPA) & person (refit) & final model checks & 0.001737 & -0.002333 & 0.004294 & 0.8111 & 0.3778 & 2 & 0.7556 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}7 rows $\times$ 11 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}diffs\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}diffs\_\allowbreak{}all.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.235\linewidth}>{\raggedright\arraybackslash}p{0.087\linewidth}>{\raggedright\arraybackslash}p{0.118\linewidth}>{\raggedleft\arraybackslash}p{0.056\linewidth}>{\raggedleft\arraybackslash}p{0.056\linewidth}>{\raggedleft\arraybackslash}p{0.050\linewidth}>{\raggedleft\arraybackslash}p{0.087\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedleft\arraybackslash}p{0.019\linewidth}>{\raggedleft\arraybackslash}p{0.037\linewidth}>{\raggedright\arraybackslash}p{0.068\linewidth}}
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Brier(A original four (AGI line)) − Brier(F final: AGI spline + expected awards + GPA) & person (refit) & final vs original & 0.02546 & 0.01144 & 0.03752 & 0.9994 & 0.0012 & 1 & 0.0012 & True \\
+Brier(A original four (AGI line)) − Brier(B = A with AGI spline) & person (refit) & what each step adds & 0.001654 & -0.001432 & 0.004201 & 0.8658 & 0.2684 & 4 & 1 & False \\
+Brier(B = A with AGI spline) − Brier(C spline + matches + expected awards) & person (refit) & what each step adds & 0.02147 & 0.01071 & 0.03214 & 1 & 0.0001 & 4 & 0.0004 & True \\
+Brier(C spline + matches + expected awards) − Brier(D = C + GPA + HS senior) & person (refit) & what each step adds & 0.001287 & -0.005726 & 0.00592 & 0.6074 & 0.7852 & 4 & 1 & False \\
+Brier(D = C + GPA + HS senior) − Brier(E = D + Worcester + woman (everything)) & person (refit) & what each step adds & 0.0001488 & -0.002922 & 0.001418 & 0.3854 & 0.7708 & 4 & 1 & False \\
+Brier(E = D + Worcester + woman (everything)) − Brier(F final: AGI spline + expected awards + GPA) & person (refit) & final model checks & 0.0009014 & -0.001017 & 0.005686 & 0.8707 & 0.2586 & 2 & 0.5172 & False \\
+Brier(F with AGI line) − Brier(F final: AGI spline + expected awards + GPA) & person (refit) & final model checks & 0.001634 & -0.002236 & 0.004045 & 0.8107 & 0.3786 & 2 & 0.7572 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}7 rows $\times$ 11 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}drop\_\allowbreak{}tests.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}drop\_\allowbreak{}tests.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.431\linewidth}>{\raggedleft\arraybackslash}p{0.081\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.128\linewidth}}
+\toprule
+\textbf{term} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{term} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI (spline,\allowbreak{} 3 df) & 42.74 & 3 & 2.79e-09 & 8 & 2.23e-08 & True \\
+AGI bend (spline vs line,\allowbreak{} 2 df) & 10.17 & 2 & 0.006181 & 8 & 0.04944 & False \\
+matches count & 0.1217 & 1 & 0.7272 & 8 & 1 & False \\
+expected awards & 242.7 & 1 & 1.02e-54 & 8 & 8.17e-54 & True \\
+GPA (percentile + missing flag,\allowbreak{} 2 df) & 35.89 & 2 & 1.61e-08 & 8 & 1.29e-07 & True \\
+HS senior & 0.5725 & 1 & 0.4493 & 8 & 1 & False \\
+Worcester & 0.2415 & 1 & 0.6232 & 8 & 1 & False \\
+woman & 0.2441 & 1 & 0.6212 & 8 & 1 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 7 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}drop\_\allowbreak{}tests\_\allowbreak{}final.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}drop\_\allowbreak{}tests\_\allowbreak{}final.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.431\linewidth}>{\raggedleft\arraybackslash}p{0.081\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedleft\arraybackslash}p{0.035\linewidth}>{\raggedleft\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.128\linewidth}}
+\toprule
+\textbf{term} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{term} & \textbf{lr\_\allowbreak{}chi2} & \textbf{df} & \textbf{p} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI (spline,\allowbreak{} 3 df) & 47.31 & 3 & 2.99e-10 & 4 & 1.20e-09 & True \\
+AGI bend (spline vs line,\allowbreak{} 2 df) & 9.812 & 2 & 0.007402 & 4 & 0.02961 & False \\
+expected awards & 347 & 1 & 1.87e-77 & 4 & 7.47e-77 & True \\
+GPA (percentile + missing flag,\allowbreak{} 2 df) & 36.49 & 2 & 1.19e-08 & 4 & 4.76e-08 & True \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 7 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}effects\_\allowbreak{}prob.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}effects\_\allowbreak{}prob.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.436\linewidth}>{\raggedright\arraybackslash}p{0.272\linewidth}>{\raggedleft\arraybackslash}p{0.236\linewidth}}
+\toprule
+\textbf{predictor} & \textbf{set\_\allowbreak{}to} & \textbf{avg\_\allowbreak{}pred\_\allowbreak{}prob} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{predictor} & \textbf{set\_\allowbreak{}to} & \textbf{avg\_\allowbreak{}pred\_\allowbreak{}prob} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AGI & \$40K & 0.3043 \\
+AGI & \$80K & 0.2507 \\
+AGI & \$140K & 0.1908 \\
+AGI & \$200K & 0.1585 \\
+AGI & \$300K & 0.1342 \\
+expected awards & 0.04 (25th pct) & 0.05698 \\
+expected awards & 0.16 (median) & 0.1476 \\
+expected awards & 0.30 (75th pct) & 0.2719 \\
+expected awards & 0.53 (90th pct) & 0.4919 \\
+GPA percentile in school & 25th & 0.1483 \\
+GPA percentile in school & 50th & 0.1943 \\
+GPA percentile in school & 75th & 0.249 \\
+GPA percentile in school & 95th & 0.2987 \\
+\end{longtable}}
+{\footnotesize\color{gray}13 rows $\times$ 3 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}features.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}features.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.291\linewidth}>{\raggedleft\arraybackslash}p{0.136\linewidth}>{\raggedleft\arraybackslash}p{0.136\linewidth}>{\raggedleft\arraybackslash}p{0.369\linewidth}}
+\toprule
+\textbf{} & \textbf{2025} & \textbf{2026} & \textbf{corr\_\allowbreak{}with\_\allowbreak{}n\_\allowbreak{}matched} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{2025} & \textbf{2026} & \textbf{corr\_\allowbreak{}with\_\allowbreak{}n\_\allowbreak{}matched} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+n\_\allowbreak{}matched & 8.126 & 7.244 &  \\
+exp\_\allowbreak{}awards & 0.2236 & 0.2252 & 0.4668 \\
+gpa\_\allowbreak{}p & 0.4927 & 0.5344 & 0.1501 \\
+gpa\_\allowbreak{}missing & 0.2142 & 0.2926 & -0.3922 \\
+senior & 0.9303 & 0.8936 & 0.3577 \\
+share\_\allowbreak{}new\_\allowbreak{}funds & 0.01497 & 0.02862 & 0.0497 \\
+\end{longtable}}
+{\footnotesize\color{gray}6 rows $\times$ 4 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}models\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}models\_\allowbreak{}1plus.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.261\linewidth}>{\raggedleft\arraybackslash}p{0.041\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.041\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.041\linewidth}>{\raggedleft\arraybackslash}p{0.041\linewidth}>{\raggedleft\arraybackslash}p{0.041\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}}
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+base rate & 0.1702 & 0.154 & 0.1876 & 0.008482 & 0 & 0 & 0 & 0 & 0.5 & 0.5 & 0.5 & 0 \\
+A original four (AGI line) & 0.1542 & 0.1384 & 0.1729 & 0.008658 & 0.09424 & 0.04613 & 0.1352 & 0.02254 & 0.7003 & 0.6489 & 0.7431 & 0.02417 \\
+B = A with AGI spline & 0.1524 & 0.1372 & 0.1717 & 0.00865 & 0.1047 & 0.05206 & 0.1453 & 0.02344 & 0.7083 & 0.6542 & 0.7493 & 0.02441 \\
+C spline + matches + expected awards & 0.1297 & 0.1168 & 0.1464 & 0.007598 & 0.238 & 0.1582 & 0.2945 & 0.03437 & 0.8177 & 0.7767 & 0.8484 & 0.01831 \\
+D = C + GPA + HS senior & 0.1283 & 0.1154 & 0.1463 & 0.00786 & 0.2459 & 0.1512 & 0.3067 & 0.03948 & 0.8262 & 0.7853 & 0.855 & 0.0177 \\
+E = D + Worcester + woman (everything) & 0.1282 & 0.1157 & 0.1468 & 0.007948 & 0.2467 & 0.1487 & 0.3053 & 0.03988 & 0.8261 & 0.7829 & 0.8533 & 0.01802 \\
+F final: AGI spline + expected awards + GPA & 0.1272 & 0.1142 & 0.1444 & 0.007711 & 0.2527 & 0.162 & 0.3145 & 0.03841 & 0.8272 & 0.7886 & 0.8571 & 0.01754 \\
+F with AGI line & 0.1289 & 0.1155 & 0.1455 & 0.007684 & 0.2425 & 0.1568 & 0.308 & 0.03821 & 0.8227 & 0.7863 & 0.854 & 0.01729 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 13 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}models\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}models\_\allowbreak{}all.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.263\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}}
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+base rate & 0.1626 & 0.1471 & 0.1793 & 0.008221 & 0 & 0 & 0 & 0 & 0.5 & 0.5 & 0.5 & 0 \\
+A original four (AGI line) & 0.145 & 0.13 & 0.163 & 0.008272 & 0.1084 & 0.05872 & 0.1481 & 0.02291 & 0.7216 & 0.6714 & 0.7611 & 0.02295 \\
+B = A with AGI spline & 0.1434 & 0.1289 & 0.1613 & 0.00822 & 0.1186 & 0.06522 & 0.159 & 0.02389 & 0.728 & 0.6751 & 0.767 & 0.02345 \\
+C spline + matches + expected awards & 0.1219 & 0.1098 & 0.138 & 0.007168 & 0.2505 & 0.1725 & 0.3057 & 0.03393 & 0.8313 & 0.7926 & 0.8596 & 0.01715 \\
+D = C + GPA + HS senior & 0.1206 & 0.1087 & 0.1381 & 0.007437 & 0.2585 & 0.166 & 0.3168 & 0.03892 & 0.839 & 0.7994 & 0.8652 & 0.01671 \\
+E = D + Worcester + woman (everything) & 0.1205 & 0.1089 & 0.1386 & 0.007511 & 0.2594 & 0.1631 & 0.3162 & 0.03937 & 0.8388 & 0.7974 & 0.8644 & 0.01702 \\
+F final: AGI spline + expected awards + GPA & 0.1196 & 0.1075 & 0.1364 & 0.007314 & 0.2649 & 0.1766 & 0.3252 & 0.03811 & 0.8399 & 0.8025 & 0.8675 & 0.01652 \\
+F with AGI line & 0.1212 & 0.1087 & 0.1374 & 0.0073 & 0.2549 & 0.1705 & 0.3181 & 0.03773 & 0.8357 & 0.8012 & 0.8652 & 0.01626 \\
+\end{longtable}}
+{\footnotesize\color{gray}8 rows $\times$ 13 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}exp\_\allowbreak{}awards.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}exp\_\allowbreak{}awards.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.251\linewidth}>{\raggedleft\arraybackslash}p{0.050\linewidth}>{\raggedleft\arraybackslash}p{0.251\linewidth}>{\raggedleft\arraybackslash}p{0.201\linewidth}>{\raggedleft\arraybackslash}p{0.167\linewidth}}
+\toprule
+\textbf{exp\_\allowbreak{}awards} & \textbf{n} & \textbf{mean\_\allowbreak{}exp\_\allowbreak{}awards} & \textbf{mean\_\allowbreak{}matches} & \textbf{award\_\allowbreak{}rate} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{exp\_\allowbreak{}awards} & \textbf{n} & \textbf{mean\_\allowbreak{}exp\_\allowbreak{}awards} & \textbf{mean\_\allowbreak{}matches} & \textbf{award\_\allowbreak{}rate} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+(-0.001,\allowbreak{} 0.029] & 321 & 0.01188 & 2.548 & 0.01869 \\
+(0.029,\allowbreak{} 0.107] & 321 & 0.06398 & 6.028 & 0.05296 \\
+(0.107,\allowbreak{} 0.208] & 319 & 0.1599 & 8.323 & 0.1975 \\
+(0.208,\allowbreak{} 0.351] & 320 & 0.2673 & 10.75 & 0.2313 \\
+(0.351,\allowbreak{} 2.604] & 321 & 0.6189 & 10.72 & 0.5389 \\
+\end{longtable}}
+{\footnotesize\color{gray}5 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m03\_\allowbreak{}town\_\allowbreak{}residuals.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m03\_\allowbreak{}town\_\allowbreak{}residuals.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.117\linewidth}>{\raggedleft\arraybackslash}p{0.029\linewidth}>{\raggedleft\arraybackslash}p{0.078\linewidth}>{\raggedleft\arraybackslash}p{0.127\linewidth}>{\raggedleft\arraybackslash}p{0.088\linewidth}>{\raggedleft\arraybackslash}p{0.127\linewidth}>{\raggedleft\arraybackslash}p{0.088\linewidth}>{\raggedleft\arraybackslash}p{0.088\linewidth}>{\raggedleft\arraybackslash}p{0.088\linewidth}>{\raggedleft\arraybackslash}p{0.029\linewidth}}
+\toprule
+\textbf{town} & \textbf{n} & \textbf{observed} & \textbf{predicted\_\allowbreak{}old} & \textbf{z\_\allowbreak{}old} & \textbf{predicted\_\allowbreak{}new} & \textbf{z\_\allowbreak{}new} & \textbf{p\_\allowbreak{}adj\_\allowbreak{}old} & \textbf{p\_\allowbreak{}adj\_\allowbreak{}new} & \textbf{m} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{town} & \textbf{n} & \textbf{observed} & \textbf{predicted\_\allowbreak{}old} & \textbf{z\_\allowbreak{}old} & \textbf{predicted\_\allowbreak{}new} & \textbf{z\_\allowbreak{}new} & \textbf{p\_\allowbreak{}adj\_\allowbreak{}old} & \textbf{p\_\allowbreak{}adj\_\allowbreak{}new} & \textbf{m} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Dudley & 26 & 0.4615 & 0.1812 & 3.784 & 0.3849 & 1.055 & 0.003084 & 1 & 20 \\
+Douglas & 22 & 0.4545 & 0.168 & 3.67 & 0.487 & -0.3366 & 0.004844 & 1 & 20 \\
+Spencer & 22 & 0.4091 & 0.2332 & 2.023 & 0.3893 & 0.2337 & 0.8607 & 1 & 20 \\
+Webster & 39 & 0.3077 & 0.2254 & 1.263 & 0.3657 & -0.9341 & 1 & 1 & 20 \\
+Oxford & 34 & 0.2353 & 0.1783 & 0.887 & 0.2189 & 0.253 & 1 & 1 & 20 \\
+Westborough & 48 & 0.1458 & 0.1405 & 0.1083 & 0.1316 & 0.3325 & 1 & 1 & 20 \\
+Charlton & 34 & 0.1765 & 0.1737 & 0.04355 & 0.2371 & -0.9783 & 1 & 1 & 20 \\
+Worcester & 372 & 0.3172 & 0.3172 & -3.08e-15 & 0.3236 & -0.3003 & 1 & 1 & 20 \\
+Rutland & 22 & 0.1818 & 0.195 & -0.1597 & 0.1175 & 0.9894 & 1 & 1 & 20 \\
+Holden & 44 & 0.25 & 0.2605 & -0.1646 & 0.2017 & 0.8878 & 1 & 1 & 20 \\
+Shrewsbury & 66 & 0.1818 & 0.1944 & -0.2656 & 0.1393 & 1.065 & 1 & 1 & 20 \\
+Sutton & 57 & 0.2105 & 0.2253 & -0.2751 & 0.2106 & -0.000831 & 1 & 1 & 20 \\
+Grafton & 45 & 0.1778 & 0.1969 & -0.3313 & 0.1842 & -0.1279 & 1 & 1 & 20 \\
+Auburn & 53 & 0.2075 & 0.2419 & -0.5985 & 0.2622 & -0.9991 & 1 & 1 & 20 \\
+Westminster & 27 & 0.1111 & 0.1665 & -0.7935 & 0.08547 & 0.5 & 1 & 1 & 20 \\
+Milford & 22 & 0.09091 & 0.1564 & -0.8578 & 0.06699 & 0.4576 & 1 & 1 & 20 \\
+Leominster & 57 & 0.1053 & 0.16 & -1.15 & 0.07949 & 0.7755 & 1 & 1 & 20 \\
+Fitchburg & 27 & 0.07407 & 0.1611 & -1.243 & 0.07363 & 0.009002 & 1 & 1 & 20 \\
+Southborough & 41 & 0.04878 & 0.1176 & -1.379 & 0.05414 & -0.1688 & 1 & 1 & 20 \\
+Northborough & 53 & 0.0566 & 0.1217 & -1.463 & 0.05815 & -0.05138 & 1 & 1 & 20 \\
+\end{longtable}}
+{\footnotesize\color{gray}20 rows $\times$ 10 columns.}
+
+\section{Model tables: model 04: random forest (13 tables)}
+\subsection*{\texttt{m04\_\allowbreak{}calibration\_\allowbreak{}2026.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}calibration\_\allowbreak{}2026.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.045\linewidth}>{\raggedright\arraybackslash}p{0.573\linewidth}>{\raggedleft\arraybackslash}p{0.045\linewidth}>{\raggedleft\arraybackslash}p{0.136\linewidth}>{\raggedleft\arraybackslash}p{0.121\linewidth}}
+\toprule
+\textbf{} & \textbf{model} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{model} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Q1 & logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA) & 166 & 0.02478 & 0.006024 \\
+Q2 & logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA) & 165 & 0.06413 & 0.05455 \\
+Q3 & logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA) & 165 & 0.1408 & 0.1091 \\
+Q4 & logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA) & 165 & 0.292 & 0.297 \\
+Q5 & logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA) & 166 & 0.6075 & 0.5542 \\
+Q1 & forest A (same inputs as logistic) & 166 & 0.01255 & 0.0241 \\
+Q2 & forest A (same inputs as logistic) & 165 & 0.07402 & 0.03636 \\
+Q3 & forest A (same inputs as logistic) & 165 & 0.1615 & 0.1273 \\
+Q4 & forest A (same inputs as logistic) & 165 & 0.3013 & 0.2909 \\
+Q5 & forest A (same inputs as logistic) & 166 & 0.5679 & 0.5422 \\
+Q1 & forest B (all inputs) & 166 & 0.02058 & 0.01205 \\
+Q2 & forest B (all inputs) & 165 & 0.07231 & 0.06061 \\
+Q3 & forest B (all inputs) & 165 & 0.1703 & 0.1333 \\
+Q4 & forest B (all inputs) & 165 & 0.2949 & 0.2788 \\
+Q5 & forest B (all inputs) & 166 & 0.5369 & 0.5361 \\
+\end{longtable}}
+{\footnotesize\color{gray}15 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}diffs\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}diffs\_\allowbreak{}1plus.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.239\linewidth}>{\raggedright\arraybackslash}p{0.088\linewidth}>{\raggedright\arraybackslash}p{0.113\linewidth}>{\raggedleft\arraybackslash}p{0.057\linewidth}>{\raggedleft\arraybackslash}p{0.057\linewidth}>{\raggedleft\arraybackslash}p{0.050\linewidth}>{\raggedleft\arraybackslash}p{0.088\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.019\linewidth}>{\raggedleft\arraybackslash}p{0.031\linewidth}>{\raggedright\arraybackslash}p{0.069\linewidth}}
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Brier(logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA)) − Brier(forest A (same inputs as logistic)) & person (refit) & forest vs logistic & -0.004926 & -0.01328 & 0.002124 & 0.0705 & 0.141 & 3 & 0.423 & False \\
+Brier(logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA)) − Brier(forest B (all inputs)) & person (refit) & forest vs logistic & -0.004655 & -0.01149 & 0.003331 & 0.109 & 0.218 & 3 & 0.654 & False \\
+Brier(forest A (same inputs as logistic)) − Brier(forest B (all inputs)) & person (refit) & forest vs logistic & 0.0002716 & -0.001721 & 0.004366 & 0.768 & 0.464 & 3 & 1 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}3 rows $\times$ 11 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}diffs\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}diffs\_\allowbreak{}all.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.239\linewidth}>{\raggedright\arraybackslash}p{0.088\linewidth}>{\raggedright\arraybackslash}p{0.113\linewidth}>{\raggedleft\arraybackslash}p{0.057\linewidth}>{\raggedleft\arraybackslash}p{0.057\linewidth}>{\raggedleft\arraybackslash}p{0.050\linewidth}>{\raggedleft\arraybackslash}p{0.088\linewidth}>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.019\linewidth}>{\raggedleft\arraybackslash}p{0.031\linewidth}>{\raggedright\arraybackslash}p{0.069\linewidth}}
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{comparison} & \textbf{bootstrap} & \textbf{family} & \textbf{delta} & \textbf{lo} & \textbf{hi} & \textbf{share\_\allowbreak{}positive} & \textbf{p\_\allowbreak{}boot} & \textbf{m} & \textbf{p\_\allowbreak{}adj} & \textbf{significant} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Brier(logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA)) − Brier(forest A (same inputs as logistic)) & person (refit) & forest vs logistic & -0.004607 & -0.01307 & 0.001978 & 0.07 & 0.14 & 3 & 0.42 & False \\
+Brier(logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA)) − Brier(forest B (all inputs)) & person (refit) & forest vs logistic & -0.004522 & -0.01121 & 0.003064 & 0.111 & 0.222 & 3 & 0.666 & False \\
+Brier(forest A (same inputs as logistic)) − Brier(forest B (all inputs)) & person (refit) & forest vs logistic & 8.50e-05 & -0.001541 & 0.003849 & 0.757 & 0.486 & 3 & 1 & False \\
+\end{longtable}}
+{\footnotesize\color{gray}3 rows $\times$ 11 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}frozen\_\allowbreak{}settings.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}frozen\_\allowbreak{}settings.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.024\linewidth}>{\raggedright\arraybackslash}p{0.300\linewidth}>{\raggedleft\arraybackslash}p{0.126\linewidth}>{\raggedleft\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.039\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.150\linewidth}}
+\toprule
+\textbf{set} & \textbf{inputs} & \textbf{min\_\allowbreak{}samples\_\allowbreak{}leaf} & \textbf{max\_\allowbreak{}features} & \textbf{platt} & \textbf{n\_\allowbreak{}trees} & \textbf{random\_\allowbreak{}state} & \textbf{frozen\_\allowbreak{}at} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{set} & \textbf{inputs} & \textbf{min\_\allowbreak{}samples\_\allowbreak{}leaf} & \textbf{max\_\allowbreak{}features} & \textbf{platt} & \textbf{n\_\allowbreak{}trees} & \textbf{random\_\allowbreak{}state} & \textbf{frozen\_\allowbreak{}at} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+A & agi,\allowbreak{} exp\_\allowbreak{}awards,\allowbreak{} gpa\_\allowbreak{}p,\allowbreak{} gpa\_\allowbreak{}missing & 40 & 3 & False & 1000 & 20261119 & 2026-11-19T14:59:57 \\
+B & agi,\allowbreak{} exp\_\allowbreak{}awards,\allowbreak{} gpa\_\allowbreak{}p,\allowbreak{} gpa\_\allowbreak{}missing,\allowbreak{} n\_\allowbreak{}matched,\allowbreak{} worc,\allowbreak{} woman,\allowbreak{} senior,\allowbreak{} prior\_\allowbreak{}award & 40 & 5 & False & 1000 & 20261119 & 2026-11-19T14:59:57 \\
+\end{longtable}}
+{\footnotesize\color{gray}2 rows $\times$ 8 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}importance.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}importance.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.048\linewidth}>{\raggedright\arraybackslash}p{0.178\linewidth}>{\raggedleft\arraybackslash}p{0.307\linewidth}>{\raggedleft\arraybackslash}p{0.145\linewidth}>{\raggedleft\arraybackslash}p{0.242\linewidth}}
+\toprule
+\textbf{set} & \textbf{predictor} & \textbf{perm\_\allowbreak{}brier\_\allowbreak{}increase} & \textbf{perm\_\allowbreak{}sd} & \textbf{gini\_\allowbreak{}importance} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{set} & \textbf{predictor} & \textbf{perm\_\allowbreak{}brier\_\allowbreak{}increase} & \textbf{perm\_\allowbreak{}sd} & \textbf{gini\_\allowbreak{}importance} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+A & exp\_\allowbreak{}awards & 0.07339 & 0.006117 & 0.8483 \\
+A & agi & 0.005721 & 0.001425 & 0.09737 \\
+A & gpa\_\allowbreak{}p & 0.002144 & 0.0007272 & 0.05365 \\
+A & gpa\_\allowbreak{}missing & 2.42e-05 & 1.29e-05 & 0.0006649 \\
+B & exp\_\allowbreak{}awards & 0.05514 & 0.003893 & 0.7309 \\
+B & agi & 0.004295 & 0.0009553 & 0.09285 \\
+B & n\_\allowbreak{}matched & 0.002045 & 0.0006649 & 0.1268 \\
+B & gpa\_\allowbreak{}p & 0.001283 & 0.0004845 & 0.03883 \\
+B & worc & 0.0001515 & 8.08e-05 & 0.00851 \\
+B & gpa\_\allowbreak{}missing & 1.98e-05 & 1.43e-05 & 0.0008437 \\
+B & senior & 0 & 0 & 0 \\
+B & prior\_\allowbreak{}award & 0 & 0 & 0 \\
+B & woman & -3.09e-06 & 1.94e-05 & 0.001245 \\
+\end{longtable}}
+{\footnotesize\color{gray}13 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}models\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}models\_\allowbreak{}1plus.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.265\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.056\linewidth}>{\raggedleft\arraybackslash}p{0.056\linewidth}>{\raggedleft\arraybackslash}p{0.056\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.049\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.049\linewidth}}
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+base rate & 0.1702 & 0.1542 & 0.1863 & 0.008103 & 0 & 0 & 0 & 0 & 0.5 & 0.5 & 0.5 & 0 \\
+logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA) & 0.1272 & 0.1147 & 0.1446 & 0.007675 & 0.2527 & 0.1625 & 0.3134 & 0.03782 & 0.8272 & 0.7874 & 0.8557 & 0.01751 \\
+forest A (same inputs as logistic) & 0.1321 & 0.1207 & 0.15 & 0.007498 & 0.2237 & 0.1365 & 0.2766 & 0.03615 & 0.8177 & 0.7708 & 0.8462 & 0.01983 \\
+forest B (all inputs) & 0.1318 & 0.1204 & 0.1479 & 0.007107 & 0.2253 & 0.1545 & 0.276 & 0.03138 & 0.8167 & 0.7762 & 0.8471 & 0.01855 \\
+single tree (depth 3) & 0.1433 & 0.1263 & 0.1659 & 0.009936 & 0.1578 & 0.0359 & 0.2423 & 0.05276 & 0.7883 & 0.7124 & 0.82 & 0.02761 \\
+\end{longtable}}
+{\footnotesize\color{gray}5 rows $\times$ 13 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}models\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}models\_\allowbreak{}all.csv}}
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.263\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.042\linewidth}>{\raggedleft\arraybackslash}p{0.048\linewidth}}
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{model} & \textbf{brier} & \textbf{brier\_\allowbreak{}lo} & \textbf{brier\_\allowbreak{}hi} & \textbf{brier\_\allowbreak{}se} & \textbf{bss} & \textbf{bss\_\allowbreak{}lo} & \textbf{bss\_\allowbreak{}hi} & \textbf{bss\_\allowbreak{}se} & \textbf{auc} & \textbf{auc\_\allowbreak{}lo} & \textbf{auc\_\allowbreak{}hi} & \textbf{auc\_\allowbreak{}se} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+base rate & 0.1626 & 0.1468 & 0.1786 & 0.008244 & 0 & 0 & 0 & 0 & 0.5 & 0.5 & 0.5 & 0 \\
+logistic final (AGI spline,\allowbreak{} expected awards,\allowbreak{} GPA) & 0.1196 & 0.107 & 0.1365 & 0.007412 & 0.2649 & 0.175 & 0.3259 & 0.03836 & 0.8399 & 0.8012 & 0.868 & 0.01676 \\
+forest A (same inputs as logistic) & 0.1242 & 0.1133 & 0.141 & 0.007219 & 0.2366 & 0.1508 & 0.2894 & 0.03537 & 0.8297 & 0.7851 & 0.8571 & 0.01845 \\
+forest B (all inputs) & 0.1241 & 0.1126 & 0.1397 & 0.006932 & 0.2371 & 0.1675 & 0.2886 & 0.03114 & 0.8284 & 0.7904 & 0.858 & 0.01744 \\
+single tree (depth 3) & 0.1347 & 0.119 & 0.1556 & 0.009391 & 0.1717 & 0.05546 & 0.2553 & 0.0506 & 0.8004 & 0.7298 & 0.8336 & 0.02601 \\
+\end{longtable}}
+{\footnotesize\color{gray}5 rows $\times$ 13 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}oob\_\allowbreak{}calibration\_\allowbreak{}2025.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}oob\_\allowbreak{}calibration\_\allowbreak{}2025.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.426\linewidth}>{\raggedright\arraybackslash}p{0.067\linewidth}>{\raggedleft\arraybackslash}p{0.067\linewidth}>{\raggedleft\arraybackslash}p{0.202\linewidth}>{\raggedleft\arraybackslash}p{0.157\linewidth}}
+\toprule
+\textbf{} & \textbf{set} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{set} & \textbf{n} & \textbf{mean\_\allowbreak{}pred} & \textbf{actual} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Q1 & A & 155 & 0.01277 & 0.0129 \\
+Q2 & A & 155 & 0.06854 & 0.09677 \\
+Q3 & A & 155 & 0.1622 & 0.1355 \\
+Q4 & A & 155 & 0.2719 & 0.2645 \\
+Q5 & A & 155 & 0.5411 & 0.5484 \\
+(Brier raw |\allowbreak{} Platt) & A &  & 0.1273 & 0.1277 \\
+Q1 & B & 155 & 0.02271 & 0.0129 \\
+Q2 & B & 155 & 0.07681 & 0.07742 \\
+Q3 & B & 155 & 0.1723 & 0.1484 \\
+Q4 & B & 155 & 0.2711 & 0.2839 \\
+Q5 & B & 155 & 0.5153 & 0.5355 \\
+(Brier raw |\allowbreak{} Platt) & B &  & 0.1294 & 0.1296 \\
+\end{longtable}}
+{\footnotesize\color{gray}12 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}partial\_\allowbreak{}dependence.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}partial\_\allowbreak{}dependence.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.224\linewidth}>{\raggedleft\arraybackslash}p{0.157\linewidth}>{\raggedleft\arraybackslash}p{0.180\linewidth}>{\raggedleft\arraybackslash}p{0.180\linewidth}>{\raggedleft\arraybackslash}p{0.180\linewidth}}
+\toprule
+\textbf{input} & \textbf{value} & \textbf{logistic} & \textbf{forest\_\allowbreak{}A} & \textbf{forest\_\allowbreak{}B} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{input} & \textbf{value} & \textbf{logistic} & \textbf{forest\_\allowbreak{}A} & \textbf{forest\_\allowbreak{}B} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+agi & 15,000 & 0.3281 & 0.2816 & 0.267 \\
+agi & 16,488 & 0.3265 & 0.2816 & 0.267 \\
+agi & 18,124 & 0.3246 & 0.2816 & 0.267 \\
+agi & 19,922 & 0.3225 & 0.2816 & 0.267 \\
+agi & 21,898 & 0.32 & 0.2816 & 0.267 \\
+agi & 24,070 & 0.3173 & 0.2816 & 0.267 \\
+agi & 26,458 & 0.3142 & 0.2816 & 0.267 \\
+agi & 29,083 & 0.3107 & 0.2816 & 0.2668 \\
+agi & 31,968 & 0.307 & 0.2806 & 0.2664 \\
+agi & 35,140 & 0.3029 & 0.2798 & 0.2651 \\
+agi & 38,626 & 0.2984 & 0.2788 & 0.2645 \\
+agi & 42,457 & 0.2937 & 0.2793 & 0.2647 \\
+agi & 46,669 & 0.2885 & 0.2756 & 0.2623 \\
+agi & 51,299 & 0.283 & 0.2728 & 0.2599 \\
+agi & 56,388 & 0.2772 & 0.272 & 0.2594 \\
+agi & 61,982 & 0.271 & 0.2714 & 0.259 \\
+agi & 68,131 & 0.2645 & 0.2583 & 0.2459 \\
+agi & 74,890 & 0.2577 & 0.2539 & 0.2431 \\
+agi & 82,320 & 0.2506 & 0.2513 & 0.2401 \\
+agi & 90,486 & 0.2431 & 0.2515 & 0.2402 \\
+agi & 99,463 & 0.2354 & 0.2486 & 0.2384 \\
+agi & 109,330 & 0.2275 & 0.2443 & 0.2352 \\
+agi & 120,176 & 0.2195 & 0.2192 & 0.2216 \\
+agi & 132,098 & 0.2115 & 0.2103 & 0.2144 \\
+agi & 145,203 & 0.2036 & 0.2098 & 0.2127 \\
+agi & 159,607 & 0.196 & 0.1986 & 0.2007 \\
+agi & 175,441 & 0.1886 & 0.1951 & 0.1967 \\
+agi & 192,846 & 0.1815 & 0.1712 & 0.1795 \\
+agi & 211,977 & 0.1748 & 0.1663 & 0.1744 \\
+agi & 233,006 & 0.1685 & 0.1664 & 0.1744 \\
+agi & 256,121 & 0.1625 & 0.1663 & 0.1742 \\
+agi & 281,529 & 0.1568 & 0.166 & 0.1738 \\
+agi & 309,458 & 0.1514 & 0.1667 & 0.1741 \\
+agi & 340,158 & 0.1462 & 0.1668 & 0.1741 \\
+agi & 373,903 & 0.1413 & 0.1668 & 0.1741 \\
+agi & 410,996 & 0.1366 & 0.1668 & 0.1741 \\
+agi & 451,768 & 0.1322 & 0.1668 & 0.1741 \\
+agi & 496,586 & 0.1279 & 0.1668 & 0.1741 \\
+agi & 545,849 & 0.1238 & 0.1668 & 0.1741 \\
+agi & 600,000 & 0.1199 & 0.1668 & 0.1741 \\
+exp\_\allowbreak{}awards & 0 & 0.01967 & 0.03792 & 0.07871 \\
+exp\_\allowbreak{}awards & 0.02373 & 0.04583 & 0.04042 & 0.08153 \\
+exp\_\allowbreak{}awards & 0.04747 & 0.06435 & 0.05069 & 0.08723 \\
+exp\_\allowbreak{}awards & 0.0712 & 0.08295 & 0.05103 & 0.08788 \\
+exp\_\allowbreak{}awards & 0.09493 & 0.1022 & 0.05872 & 0.09093 \\
+exp\_\allowbreak{}awards & 0.1187 & 0.1222 & 0.1763 & 0.1631 \\
+exp\_\allowbreak{}awards & 0.1424 & 0.143 & 0.2258 & 0.2066 \\
+exp\_\allowbreak{}awards & 0.1661 & 0.1646 & 0.2342 & 0.2163 \\
+exp\_\allowbreak{}awards & 0.1899 & 0.1868 & 0.2145 & 0.2091 \\
+exp\_\allowbreak{}awards & 0.2136 & 0.2096 & 0.1985 & 0.2036 \\
+exp\_\allowbreak{}awards & 0.2373 & 0.233 & 0.2035 & 0.2145 \\
+exp\_\allowbreak{}awards & 0.2611 & 0.2567 & 0.2018 & 0.2142 \\
+exp\_\allowbreak{}awards & 0.2848 & 0.2806 & 0.2048 & 0.2179 \\
+exp\_\allowbreak{}awards & 0.3085 & 0.3048 & 0.3062 & 0.3031 \\
+exp\_\allowbreak{}awards & 0.3323 & 0.329 & 0.3421 & 0.3387 \\
+exp\_\allowbreak{}awards & 0.356 & 0.3533 & 0.3604 & 0.358 \\
+exp\_\allowbreak{}awards & 0.3797 & 0.3774 & 0.4184 & 0.4061 \\
+exp\_\allowbreak{}awards & 0.4035 & 0.4013 & 0.423 & 0.4098 \\
+exp\_\allowbreak{}awards & 0.4272 & 0.425 & 0.4256 & 0.4131 \\
+exp\_\allowbreak{}awards & 0.4509 & 0.4483 & 0.5397 & 0.5079 \\
+exp\_\allowbreak{}awards & 0.4747 & 0.4712 & 0.5449 & 0.512 \\
+exp\_\allowbreak{}awards & 0.4984 & 0.4936 & 0.5475 & 0.514 \\
+exp\_\allowbreak{}awards & 0.5221 & 0.5155 & 0.5611 & 0.523 \\
+exp\_\allowbreak{}awards & 0.5459 & 0.5369 & 0.5627 & 0.524 \\
+exp\_\allowbreak{}awards & 0.5696 & 0.5577 & 0.5729 & 0.5317 \\
+exp\_\allowbreak{}awards & 0.5933 & 0.5779 & 0.6388 & 0.5657 \\
+exp\_\allowbreak{}awards & 0.6171 & 0.5974 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.6408 & 0.6163 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.6645 & 0.6345 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.6883 & 0.652 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.712 & 0.6689 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.7357 & 0.6851 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.7595 & 0.7007 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.7832 & 0.7155 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.8069 & 0.7298 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.8307 & 0.7434 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.8544 & 0.7564 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.8781 & 0.7687 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.9019 & 0.7805 & 0.6431 & 0.5719 \\
+exp\_\allowbreak{}awards & 0.9256 & 0.7918 & 0.6431 & 0.5719 \\
+\end{longtable}}
+{\footnotesize\color{gray}80 rows $\times$ 5 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}sensitivity\_\allowbreak{}bestcv\_\allowbreak{}1plus.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}sensitivity\_\allowbreak{}bestcv\_\allowbreak{}1plus.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.149\linewidth}>{\raggedright\arraybackslash}p{0.807\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+setting & \{'min\_\allowbreak{}samples\_\allowbreak{}leaf': 20,\allowbreak{} 'max\_\allowbreak{}features': 2\} \\
+brier & 0.1308 \\
+bss & 0.2317 \\
+auc & 0.8198 \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}sensitivity\_\allowbreak{}bestcv\_\allowbreak{}all.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}sensitivity\_\allowbreak{}bestcv\_\allowbreak{}all.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.149\linewidth}>{\raggedright\arraybackslash}p{0.807\linewidth}}
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{value} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+setting & \{'min\_\allowbreak{}samples\_\allowbreak{}leaf': 20,\allowbreak{} 'max\_\allowbreak{}features': 2\} \\
+brier & 0.1229 \\
+bss & 0.2444 \\
+auc & 0.8322 \\
+\end{longtable}}
+{\footnotesize\color{gray}4 rows $\times$ 2 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}tuning\_\allowbreak{}A.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}tuning\_\allowbreak{}A.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.205\linewidth}>{\raggedleft\arraybackslash}p{0.154\linewidth}>{\raggedright\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.102\linewidth}>{\raggedleft\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.077\linewidth}>{\raggedleft\arraybackslash}p{0.102\linewidth}}
+\toprule
+\textbf{} & \textbf{min\_\allowbreak{}samples\_\allowbreak{}leaf} & \textbf{max\_\allowbreak{}features} & \textbf{bagging} & \textbf{cv\_\allowbreak{}brier} & \textbf{se} & \textbf{chosen} & \textbf{cv\_\allowbreak{}skill} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{min\_\allowbreak{}samples\_\allowbreak{}leaf} & \textbf{max\_\allowbreak{}features} & \textbf{bagging} & \textbf{cv\_\allowbreak{}brier} & \textbf{se} & \textbf{chosen} & \textbf{cv\_\allowbreak{}skill} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 5 & 1 & False & 0.1291 & 0.002659 & False & 0.2262 \\
+1 & 5 & 2 & False & 0.129 & 0.002941 & False & 0.2268 \\
+2 & 5 & 3 & False & 0.1311 & 0.002981 & False & 0.2143 \\
+3 & 5 & 4 & True & 0.132 & 0.00307 & False & 0.2086 \\
+4 & 10 & 1 & False & 0.1288 & 0.002237 & False & 0.2277 \\
+5 & 10 & 2 & False & 0.1269 & 0.002579 & False & 0.2393 \\
+6 & 10 & 3 & False & 0.1278 & 0.002797 & False & 0.2341 \\
+7 & 10 & 4 & True & 0.1288 & 0.002916 & False & 0.2281 \\
+8 & 20 & 1 & False & 0.1312 & 0.001834 & False & 0.2134 \\
+9 & 20 & 2 & False & 0.1266 & 0.002211 & False & 0.241 \\
+10 & 20 & 3 & False & 0.1267 & 0.002565 & False & 0.2406 \\
+11 & 20 & 4 & True & 0.1272 & 0.002738 & False & 0.2377 \\
+12 & 40 & 1 & False & 0.1363 & 0.001475 & False & 0.1831 \\
+13 & 40 & 2 & False & 0.1293 & 0.001852 & False & 0.2249 \\
+14 & 40 & 3 & False & 0.1284 & 0.002168 & True & 0.2302 \\
+15 & 40 & 4 & True & 0.1287 & 0.002309 & False & 0.2289 \\
+16 & 80 & 1 & False & 0.1438 & 0.0009963 & False & 0.138 \\
+17 & 80 & 2 & False & 0.1346 & 0.001463 & False & 0.1934 \\
+18 & 80 & 3 & False & 0.1322 & 0.001825 & False & 0.2078 \\
+19 & 80 & 4 & True & 0.1325 & 0.002138 & False & 0.2059 \\
+\end{longtable}}
+{\footnotesize\color{gray}20 rows $\times$ 8 columns.}
+
+\subsection*{\texttt{m04\_\allowbreak{}tuning\_\allowbreak{}B.csv}}
+\addcontentsline{toc}{subsection}{\texttt{m04\_\allowbreak{}tuning\_\allowbreak{}B.csv}}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{0.038\linewidth}>{\raggedleft\arraybackslash}p{0.205\linewidth}>{\raggedleft\arraybackslash}p{0.154\linewidth}>{\raggedright\arraybackslash}p{0.090\linewidth}>{\raggedleft\arraybackslash}p{0.102\linewidth}>{\raggedleft\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.077\linewidth}>{\raggedleft\arraybackslash}p{0.102\linewidth}}
+\toprule
+\textbf{} & \textbf{min\_\allowbreak{}samples\_\allowbreak{}leaf} & \textbf{max\_\allowbreak{}features} & \textbf{bagging} & \textbf{cv\_\allowbreak{}brier} & \textbf{se} & \textbf{chosen} & \textbf{cv\_\allowbreak{}skill} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{min\_\allowbreak{}samples\_\allowbreak{}leaf} & \textbf{max\_\allowbreak{}features} & \textbf{bagging} & \textbf{cv\_\allowbreak{}brier} & \textbf{se} & \textbf{chosen} & \textbf{cv\_\allowbreak{}skill} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 5 & 1 & False & 0.1335 & 0.001835 & False & 0.1995 \\
+1 & 5 & 3 & False & 0.1287 & 0.00246 & False & 0.2285 \\
+2 & 5 & 5 & False & 0.1297 & 0.00283 & False & 0.2225 \\
+3 & 5 & 9 & True & 0.1323 & 0.003041 & False & 0.207 \\
+4 & 10 & 1 & False & 0.1368 & 0.001394 & False & 0.1797 \\
+5 & 10 & 3 & False & 0.1288 & 0.002312 & False & 0.2277 \\
+6 & 10 & 5 & False & 0.1284 & 0.002598 & False & 0.2305 \\
+7 & 10 & 9 & True & 0.1298 & 0.002857 & False & 0.2222 \\
+8 & 20 & 1 & False & 0.1414 & 0.00102 & False & 0.1522 \\
+9 & 20 & 3 & False & 0.1297 & 0.001937 & False & 0.2227 \\
+10 & 20 & 5 & False & 0.1276 & 0.002333 & False & 0.235 \\
+11 & 20 & 9 & True & 0.1282 & 0.002689 & False & 0.2316 \\
+12 & 40 & 1 & False & 0.1482 & 0.0006961 & False & 0.1118 \\
+13 & 40 & 3 & False & 0.1335 & 0.001571 & False & 0.2 \\
+14 & 40 & 5 & False & 0.1299 & 0.002002 & True & 0.2214 \\
+15 & 40 & 9 & True & 0.1291 & 0.00233 & False & 0.2264 \\
+16 & 80 & 1 & False & 0.1525 & 0.0005276 & False & 0.08601 \\
+17 & 80 & 3 & False & 0.1395 & 0.001137 & False & 0.164 \\
+18 & 80 & 5 & False & 0.1342 & 0.001569 & False & 0.1954 \\
+19 & 80 & 9 & True & 0.1326 & 0.002151 & False & 0.205 \\
+\end{longtable}}
+{\footnotesize\color{gray}20 rows $\times$ 8 columns.}

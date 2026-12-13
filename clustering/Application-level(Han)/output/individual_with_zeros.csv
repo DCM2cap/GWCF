@@ -1,0 +1,4 @@
+cluster,records,mean_agi,median_agi,mean_log_agi,sd_log_agi,agi_q25,agi_q75,mean_household_size,median_household_size,pct_public_benefits,pct_records,profile_name,profile_detail
+1,50,26.640000000000008,0,0.8948823855807723,1.8788463609709671,0,0,3.88,4,44.00000000000001,2.81214848143982,AGI $0; HH 3.88; benefits 44.0%,"AGI $0; HH 3.88; benefits 44.0% — median AGI $0, mean HH 3.88, benefits 44.0%"
+2,259,65063.734749034746,44382,10.593803569531108,1.1053695705717084,27766.5,70197.5,4.096525096525097,4,100,14.566929133858268,"AGI $44,382; HH 4.10; benefits 100.0%","AGI $44,382; HH 4.10; benefits 100.0% — median AGI $44,382, mean HH 4.10, benefits 100.0%"
+3,1469,177692.46916269572,150000,11.818212114780934,0.8228696340545534,94263,216644,4.123893805309734,4,0,82.62092238470191,"AGI $150,000; HH 4.12; benefits 0.0%","AGI $150,000; HH 4.12; benefits 0.0% — median AGI $150,000, mean HH 4.12, benefits 0.0%"

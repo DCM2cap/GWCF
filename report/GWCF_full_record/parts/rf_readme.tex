@@ -1,0 +1,78 @@
+\chapter{Random Forest folder}\label{part:rf_readme}
+
+Prediction of award yes/no for 2025--26 general
+applicants: logistic regressions, then a random
+forest compared against the best of them. Result:
+the forest does not beat the logistic model.
+
+\textbf{Significance rule for every script}
+(\texttt{testing\_\allowbreak{}rules.py}): α = 0.003,
+two-sided, family-wise, Bonferroni within each
+family of tests. Tables carry the raw p, the
+family size m and the adjusted p.~Set on
+2026-11-11, replacing α = 0.05 with Holm; it was
+tightened after results had been seen at 0.05.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+read
+\end{minipage} &
+\begin{minipage}[b]{\linewidth}\raggedright
+script
+\end{minipage} &
+\begin{minipage}[b]{\linewidth}\raggedright
+what it is
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{model\_\allowbreak{}03\_\allowbreak{}improved.md} &
+\texttt{model\_\allowbreak{}03\_\allowbreak{}improved.py} & \textbf{Start
+here.} The final model: AGI spline + expected
+awards + GPA. Brier skill 0.265, AUC 0.84 on
+2026. \\
+\texttt{model\_\allowbreak{}04\_\allowbreak{}forest.md} &
+\texttt{model\_\allowbreak{}04\_\allowbreak{}forest.py} & The random forest
+(ISLP ch.~8), tuned inside 2025 and scored on 2026
+once. Skill 0.237, AUC 0.83: no better than the
+logistic model, and it finds no structure the
+logistic model missed. \\
+\texttt{model\_\allowbreak{}01\_\allowbreak{}methods.md} &
+\texttt{model\_\allowbreak{}01\_\allowbreak{}award.py} & The original
+four-predictor model: math, diagnostics, twelve
+assumption checks. Superseded as the bar, kept for
+the methods. \\
+\texttt{eda\_\allowbreak{}01\_\allowbreak{}regression.md} &
+\texttt{eda\_\allowbreak{}01\_\allowbreak{}regression.py} & Bivariate EDA
+and EDA on the original model (where it is wrong,
+influence, AGI shape). \\
+\texttt{model\_\allowbreak{}02\_\allowbreak{}bootstrap.md} &
+\texttt{model\_\allowbreak{}02\_\allowbreak{}bootstrap.py} & The
+person-level bootstrap with refitting, used for
+every out-of-sample comparison. \\
+\end{longtable}
+
+Run order, from the repo root (needs
+\texttt{statsmodels}, \texttt{scikit-learn},
+\texttt{patsy}, \texttt{matplotlib}):
+
+{\scriptsize
+\begin{verbatim}
+python "Random Forest/model_01_award.py"        # 1 min
+python "Random Forest/eda_01_regression.py"     # 1 min
+python "Random Forest/model_02_bootstrap.py"    # 15 min
+python "Random Forest/model_03_improved.py"     # 12 min
+python "Random Forest/model_04_forest.py"       # about 2 hours on 2 cores (the bootstrap)
+\end{verbatim}
+}
+
+\texttt{eda\_\allowbreak{}01}, \texttt{model\_\allowbreak{}03} and
+\texttt{model\_\allowbreak{}04} read tables or functions from
+the earlier scripts, so run in this order. Outputs
+go to \texttt{tables/\allowbreak{}} and \texttt{figures/\allowbreak{}} in
+this folder.

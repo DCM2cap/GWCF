@@ -1,0 +1,450 @@
+\chapter{Progress report --- talking points on
+income (AGI)}\label{part:talking-points}
+
+For the group to build the foundation progress
+report from. Written 2026-10-20. Every number
+traces to a table the pipeline writes
+(\texttt{python3\ run\_\allowbreak{}all.py}); the source is in
+brackets after each point. Background and
+reasoning for each choice:
+\texttt{docs/\allowbreak{}decision-log.md}.
+
+\textbf{Scope to say up front:} income (AGI) is
+only collected in the 2025 and 2026 exports, so
+everything about income covers two cycles, about
+1,640 applicants with a usable income. It is
+self-reported and unverified. These are patterns
+in who applies and who wins, not proof of why.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{The 30-second version}
+
+\begin{quote}
+Your applicants are a well-off pool: half report
+more than \$140,000. Within that pool, need
+clearly shapes outcomes. Lower-income applicants
+win more often and get larger awards, even though
+higher-income applicants have slightly better
+grades. Under-\$50K applicants are 16\% of the
+pool but receive 26\% of the dollars. That tilt
+doesn't come from which scholarships students are
+matched to; it happens when funds pick. In 2026 it
+shows up at the shortlist, and it's spread across
+most funds rather than a few. Separately,
+geography and student status work through
+matching: Worcester students and high-school
+seniors are matched to far more funds, and that's
+why they win more.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Headline findings}
+
+\subsection{1. The applicant pool skews well-off}
+
+\begin{itemize}
+\tightlist
+\item
+  Median reported household income:
+  \textbf{\$140,000}.
+\item
+  \textbf{47\%} report \$150,000 or more;
+  \textbf{17\%} report \$250,000 or more;
+  \textbf{15\%} report under \$50,000.
+\item
+  \emph{So what:} the question ``who gets money''
+  starts with ``who applies.'' If GWCF wants to
+  reach lower-income students, outreach may matter
+  as much as selection.
+\item
+  {[}\texttt{e05\_\allowbreak{}pool.csv}{]}
+\end{itemize}
+
+\subsection{2. Lower-income applicants win more
+often, despite slightly lower grades}
+
+\begin{itemize}
+\tightlist
+\item
+  The award rate is roughly flat at
+  \textbf{23--29\%} up to about \textbf{\$125,000}
+  (26\% overall below \$125K), then declines to
+  about \textbf{12\%} above \$200,000. It's a
+  gradual decline, not a cutoff at any income.
+\item
+  Holding GPA and number of matches equal,
+  \textbf{each doubling of income lowers the odds
+  of an award by about a quarter} (odds ratio
+  0.77, 95\% CI 0.70--0.85, n = 1,485 high-school
+  seniors).
+\item
+  Higher-income applicants actually have
+  \emph{higher} GPAs (correlation 0.20; median GPA
+  3.82 under \$50K vs 4.00 above \$100K). So the
+  income tilt isn't a grades effect in disguise.
+  It runs against grades.
+\item
+  The result holds under all 13 alternative
+  cleaning choices we tested (0.70--0.82).
+\item
+  {[}\texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}agi\_\allowbreak{}25k\_\allowbreak{}centred.csv},
+  \texttt{e01\_\allowbreak{}logit\_\allowbreak{}any\_\allowbreak{}award.csv},
+  \texttt{e05\_\allowbreak{}gpa\_\allowbreak{}by\_\allowbreak{}agi.csv},
+  \texttt{e04\_\allowbreak{}agi\_\allowbreak{}or\_\allowbreak{}by\_\allowbreak{}cleaning\_\allowbreak{}choice.csv}{]}
+\end{itemize}
+
+\subsection{3. Lower-income winners also get
+larger awards}
+
+\begin{itemize}
+\tightlist
+\item
+  Median award per winner: \textbf{\$4,000--5,200}
+  under \$150,000, vs \textbf{\$1,950} at
+  \$150--250K and \textbf{\$1,275} above \$250K.
+  The same pattern holds with Becker removed.
+\item
+  Dollars awarded per applicant: \textbf{\$2,065}
+  under \$50K vs \textbf{\$377} above \$250K,
+  about 5.5×.
+\item
+  Under-\$50K applicants: \textbf{16\%} of the
+  pool, \textbf{26\%} of the dollars. Over-\$250K:
+  15\% of the pool, 4\% of the dollars.
+\item
+  {[}\texttt{e05\_\allowbreak{}award\_\allowbreak{}size\_\allowbreak{}by\_\allowbreak{}agi.csv}{]}
+\end{itemize}
+
+\subsection{4. The tilt happens when funds choose,
+not in which funds students are matched to}
+
+\begin{itemize}
+\tightlist
+\item
+  Every income level is matched to about the same
+  number of scholarships (\textbf{7.0--8.4} on
+  average).
+\item
+  Of the 15-point gap in award rates between the
+  lowest and highest income groups, matching
+  explains about \textbf{3 points}; about
+  \textbf{12} arise at selection.
+\item
+  \textbf{New: in 2026, the gap opens at the
+  shortlist.} Half of applicants under \$150,000
+  reached the ``Evaluations Assigned'' stage at
+  one or more funds, vs \textbf{39\%} at
+  \$150--250K and \textbf{26\%} above \$250K. Once
+  shortlisted, income no longer predicts who wins
+  (odds ratio 0.91, p = 0.28).
+\item
+  \emph{Caveat to say aloud:} this depends on
+  ``Evaluations Assigned'' meaning a shortlist,
+  which we need GWCF to confirm. It's one year of
+  data.
+\item
+  {[}\texttt{e03\_\allowbreak{}matches\_\allowbreak{}by\_\allowbreak{}agi.csv},
+  \texttt{e03\_\allowbreak{}decomposition.csv},
+  \texttt{e05\_\allowbreak{}stages\_\allowbreak{}2026\_\allowbreak{}by\_\allowbreak{}agi.csv},
+  \texttt{e05\_\allowbreak{}stages\_\allowbreak{}2026\_\allowbreak{}models.csv}{]}
+\end{itemize}
+
+\subsection{5. It's spread across most funds, not
+driven by a few}
+
+\begin{itemize}
+\tightlist
+\item
+  In \textbf{25 of 31} funds, winners have lower
+  median income than the students the fund
+  considered (sign test p = 0.001).
+\item
+  But no single large fund stands out from chance.
+  The pattern looks like a shared tendency across
+  committees, not a few funds with income rules.
+\item
+  \emph{Don't} name individual funds as
+  ``need-based'' on this evidence.
+\item
+  {[}\texttt{e01\_\allowbreak{}fund\_\allowbreak{}need\_\allowbreak{}vs\_\allowbreak{}chance.csv}{]}
+\end{itemize}
+
+\subsection{6. Household size doesn't seem to
+factor in}
+
+\begin{itemize}
+\tightlist
+\item
+  Raw income predicts awards. Income per household
+  member does no better, and household size adds
+  nothing once income is known (p = 0.74).
+\item
+  \emph{So what:} a family of six at \$120,000
+  appears to be treated like a family of two at
+  \$120,000. Worth asking whether reviewers see
+  household size and whether they should.
+\item
+  {[}\texttt{e05\_\allowbreak{}household\_\allowbreak{}size.csv}{]}
+\end{itemize}
+
+\subsection{7. Reported income is broadly
+believable, but unverified and rough}
+
+\begin{itemize}
+\tightlist
+\item
+  Students reporting public benefits (SNAP,
+  Medicaid and so on) report a median income of
+  \textbf{\$45,000}, vs \textbf{\$151,000} for
+  others. The answers hang together.
+\item
+  But \textbf{47\%} of incomes are round thousands
+  (45 people report exactly \$150,000), 15
+  students report benefits alongside incomes over
+  \$150,000, and 55 incomes were unusable (zero,
+  negative or under \$1,000).
+\item
+  \emph{So what:} if income matters to decisions,
+  verifying it or asking for a range may be worth
+  considering.
+\item
+  {[}\texttt{e05\_\allowbreak{}benefits\_\allowbreak{}vs\_\allowbreak{}agi.csv},
+  \texttt{e03\_\allowbreak{}agi\_\allowbreak{}heaping\_\allowbreak{}top\_\allowbreak{}values.csv},
+  \texttt{CLEANING.md}{]}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Beyond income: matching drives geography
+and student status}
+
+\subsection{8. Worcester students win more because
+they're matched to more funds}
+
+\begin{itemize}
+\tightlist
+\item
+  Worcester high-school seniors: matched to
+  \textbf{12.9} funds on average vs \textbf{6.8}
+  elsewhere; win \textbf{34\%} vs \textbf{18\%}.
+\item
+  At the same number of matches, Worcester
+  students do slightly \emph{worse} (odds ratio
+  0.60, p = 0.01).
+\item
+  {[}\texttt{e02\_\allowbreak{}worcester\_\allowbreak{}summary.csv},
+  \texttt{e02\_\allowbreak{}logit\_\allowbreak{}town\_\allowbreak{}controls.csv}{]}
+\end{itemize}
+
+\subsection{9. College students win half as often,
+entirely because of matching}
+
+\begin{itemize}
+\tightlist
+\item
+  College students: matched to \textbf{2.7} funds
+  vs \textbf{8.1} for high-school seniors; win
+  \textbf{11\%} vs \textbf{22\%}, despite lower
+  median income (\$95K vs \$145K).
+\item
+  At the same income and number of matches,
+  there's no difference (odds ratio 1.15, p =
+  0.63).
+\item
+  \emph{So what:} if GWCF wants to support
+  students already in college, the lever is fund
+  eligibility, not review.
+\item
+  {[}\texttt{e05\_\allowbreak{}college\_\allowbreak{}students.csv}{]}
+\end{itemize}
+
+\subsection{10. Over five years, awards became
+harder to win, mostly for the best-matched
+students}
+
+\begin{itemize}
+\tightlist
+\item
+  Award rate: \textbf{24\% / 27\% / 21\% / 21\% /
+  20\%} (2022--26).
+\item
+  The most-matched fifth of applicants went from
+  winning \textbf{52--56\%} of the time (2022--23)
+  to \textbf{37--40\%} (2024--26); most others
+  changed far less.
+\item
+  A few broad funds began matching nearly everyone
+  (e.g.~one fund matched 667 of 870 students in
+  2026 for one award), which inflates match counts
+  without adding awards.
+\item
+  {[}\texttt{checks\_\allowbreak{}processed\_\allowbreak{}awards\_\allowbreak{}by\_\allowbreak{}year.csv},
+  \texttt{e01\_\allowbreak{}rate\_\allowbreak{}by\_\allowbreak{}match\_\allowbreak{}rank\_\allowbreak{}year.csv}{]}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Handle with care: race and ethnicity
+(preliminary, group decision)}
+
+The group hasn't decided whether to include this.
+If it goes in, present it as a question to
+investigate, not a finding, and present the whole
+pattern, not one group.
+
+\begin{itemize}
+\item
+  We ran the same model for each group (same
+  income, matches and GPA), comparing each to
+  everyone else:
+
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+    >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  group
+  \end{minipage} &
+  \begin{minipage}[b]{\linewidth}\raggedright
+  n
+  \end{minipage} &
+  \begin{minipage}[b]{\linewidth}\raggedright
+  odds of an award vs others
+  \end{minipage} &
+  \begin{minipage}[b]{\linewidth}\raggedright
+  p
+  \end{minipage} &
+  \begin{minipage}[b]{\linewidth}\raggedright
+  after correcting for 7 groups
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  White & 973 & \textbf{1.40×} & 0.03 & 0.18 \\
+  Hispanic/Latino & 200 & \textbf{0.60×} & 0.02 &
+  0.12 \\
+  Asian & 130 & 0.70× & 0.16 & 1.00 \\
+  Black & 182 & 0.78× & 0.25 & 1.00 \\
+  Two or more & 91 & 1.25× & 0.41 & 1.00 \\
+  Prefer not to respond & 83 & 0.49× & 0.03 &
+  0.24 \\
+  Women (vs men and others) & 914 & 0.92× & 0.53 &
+  1.00 \\
+  \end{longtable}
+\item
+  \textbf{What it suggests:} at the same income,
+  matches and GPA, White applicants win somewhat
+  more often than others, and Hispanic applicants
+  somewhat less. Hispanic applicants report much
+  lower incomes (median \textbf{\$69,000} vs
+  \textbf{\$150,000}), so given the income pattern
+  they'd be expected to win more (predicted 24\%),
+  yet they win \textbf{19\%}.
+\item
+  \textbf{Why it's preliminary:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    No group passes a strict correction for having
+    looked at seven groups.
+  \item
+    The Hispanic gap isn't statistically clear in
+    2026 alone or outside Worcester.
+  \item
+    GPA isn't fully comparable across schools, and
+    we can't see essays or recommendations.
+  \item
+    Hispanic is asked separately from race, so
+    these groups overlap.
+  \end{itemize}
+\item
+  \textbf{Possible explanations to rule out before
+  saying anything stronger:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    funds with citizenship or residency
+    requirements
+  \item
+    differences in which specific funds students
+    are matched to
+  \item
+    essay or recommendation components we can't
+    see
+  \end{itemize}
+\item
+  \emph{Suggested wording:} ``We saw a pattern by
+  race and ethnicity that we'd like to understand
+  better with your help,'' followed by the
+  question about fund eligibility requirements.
+\item
+  {[}\texttt{e05\_\allowbreak{}group\_\allowbreak{}scan.csv},
+  \texttt{e05\_\allowbreak{}hispanic\_\allowbreak{}descriptive.csv},
+  \texttt{e05\_\allowbreak{}hispanic\_\allowbreak{}robustness.csv},
+  \texttt{e05\_\allowbreak{}hispanic\_\allowbreak{}by\_\allowbreak{}agi\_\allowbreak{}bin.csv}{]}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{What not to say}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Not ``income causes'' anything.} These
+  are associations; committees may be weighing
+  need, or income may stand in for something
+  unobserved.
+\item
+  \textbf{No ``\$150,000 cutoff.''} There's no
+  threshold; the decline is gradual from about
+  \$125,000.
+\item
+  \textbf{No trend in income over time.} Only two
+  years have income data, and they're nearly
+  identical.
+\item
+  \textbf{No naming specific funds as
+  need-selective.} Individual funds can't be told
+  apart from chance.
+\item
+  \textbf{No GPA comparisons across schools.}
+  Schools report GPA on different scales.
+\item
+  \textbf{No single-group race or ethnicity
+  claims.} If the group raises it, show the whole
+  table above with its caveats.
+\end{itemize}
+
+\section{Questions to put to GWCF}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Does ``Evaluations Assigned'' (2026) mean a
+  shortlist? Who decides it, and do they see
+  income? \emph{(This decides how strongly we can
+  state finding 4.)}
+\item
+  Who decides awards, and is there a rubric
+  weighing need against merit?
+\item
+  Is reported income verified, and do reviewers
+  see household size?
+\item
+  Can we have each fund's eligibility criteria:
+  geography, income caps, school, citizenship or
+  residency, college vs high school?
+\item
+  Is the current applicant pool the pool you want?
+  Median reported income is \$140,000.
+\end{enumerate}

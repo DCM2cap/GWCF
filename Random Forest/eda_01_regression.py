@@ -200,7 +200,10 @@ def part3_where_wrong(a):
         # z for the mean residual: if the model is right, sum(y - p) ~ N(0, sum p(1-p))
         v = a.groupby(by, observed=True).p.apply(lambda s: (s * (1 - s)).sum())
         g["z"] = (g.mean_resid * g.n) / np.sqrt(v)
-        g = g[g.n >= min_n].sort_values("z")
+        g = g[g.n >= min_n]
+        # sort by z, ties broken by group name: z is rounded first, so groups whose z is zero by
+        # construction (rounding dust of either sign) sort the same way on every machine
+        g = g.loc[sorted(g.index, key=lambda k: (round(float(g.z[k]), 9), str(k)))]
         g["p"] = 2 * stats.norm.sf(g.z.abs())
         g["m"] = len(g); g["p_adj"] = adjust(g.p)       # family = the groups in this table
         g["significant"] = g.p_adj < ALPHA

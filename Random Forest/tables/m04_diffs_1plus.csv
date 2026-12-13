@@ -1,0 +1,4 @@
+comparison,bootstrap,family,delta,lo,hi,share_positive,p_boot,m,p_adj,significant
+"Brier(logistic final (AGI spline, expected awards, GPA)) − Brier(forest A (same inputs as logistic))",person (refit),forest vs logistic,-0.004926188405030146,-0.01328323423259136,0.0021236051282755497,0.0705,0.141,3,0.42299999999999993,False
+"Brier(logistic final (AGI spline, expected awards, GPA)) − Brier(forest B (all inputs))",person (refit),forest vs logistic,-0.004654548809759046,-0.011485118739387087,0.003330822263567828,0.109,0.218,3,0.654,False
+Brier(forest A (same inputs as logistic)) − Brier(forest B (all inputs)),person (refit),forest vs logistic,0.0002716395952711004,-0.0017209119492885671,0.004365641570754217,0.768,0.464,3,1.0,False

@@ -1,0 +1,3 @@
+set,inputs,min_samples_leaf,max_features,platt,n_trees,random_state,frozen_at
+A,"agi, exp_awards, gpa_p, gpa_missing",40,3,False,1000,20261119,2026-11-19T14:59:57
+B,"agi, exp_awards, gpa_p, gpa_missing, n_matched, worc, woman, senior, prior_award",40,5,False,1000,20261119,2026-11-19T14:59:57

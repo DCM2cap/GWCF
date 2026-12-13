@@ -1,0 +1,4 @@
+app_cluster,ind_cluster,centroid_distance,application_profile,individual_profile
+1,2,0.677810125451185,"Higher income, smaller households","Moderate income, smaller households"
+2,1,0.056357150314040844,"Lower income, public benefits","Lower income, public benefits"
+3,3,0.6414469090945902,"Higher income, larger households","Higher income, larger households"
